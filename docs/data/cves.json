@@ -1,143 +1,143 @@
 {
-  "totalResults": 5015,
+  "totalResults": 5073,
   "items": [
     {
-      "id": "CVE-2026-137567",
-      "published": "2026-11-26T14:17:24.800",
-      "description": "llama.cpp b11450 before b12658 contains an out-of-bounds write vulnerability in the ggml RPC server that allows unauthenticated attackers to write to arbitrary heap addresses via zero-element destination tensors. Attackers can learn buffer bases with BUFFER_GET_BASE, then send RPC_CMD_COPY_TENSOR with a destination pointer below the buffer base to crash the server or execute code.",
+      "id": "CVE-2026-59103",
+      "published": "2026-11-27T09:17:02.453",
+      "description": "MONEO ERP exposes the Ping method of its _slave JSON-RPC service over WebSocket as @rpc.openpublic, so it can be called without a valid session. The method's only guard compares the calling application name with \"_login\", but that value is taken from the client-controlled params.appname field of the request. When the check passes, Ping stores an attacker-chosen session ID, user number and company in the server session store, and subsequent session validation accepts that session. An unauthenticated remote attacker can therefore create a valid session as any user, including administrators, in any company (tenant) hosted on the server and invoke authenticated RPC methods with that user's privileges, gaining read and write access to that company's data.",
       "severity": "CRITICAL",
       "score": 9.8
     },
     {
-      "id": "CVE-2026-137566",
-      "published": "2026-11-26T14:17:24.630",
-      "description": "Argo Workflows 3.0.0 through 3.7.18, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 contains a path traversal vulnerability in the S3, GCS, and Azure Blob artifact drivers. Attackers who can write bucket objects or supply malicious artifact sources can use object keys containing ../ sequences to write arbitrary files in the executor pod, achieving code execution.",
-      "severity": "HIGH",
-      "score": 8.8
+      "id": "CVE-2026-133938",
+      "published": "2026-11-27T09:17:01.530",
+      "description": "The backend language switch action (quick_change_language) of the JTL-Shop administration backend is executed without a CSRF token check, and the supplied language value is neither validated against the installed backend languages nor encoded on output. The value is stored in the session and in the account data of the administrator and rendered without output encoding in JavaScript strings and HTML attributes of backend pages. An unauthenticated remote attacker can thereby cause script code to be executed in the browser of a logged-in administrator who opens a crafted web page; the code can perform actions with the privileges of that administrator.",
+      "severity": "CRITICAL",
+      "score": 9.3
     },
     {
-      "id": "CVE-2026-137403",
-      "published": "2026-11-26T14:17:24.420",
-      "description": "A vulnerability was determined in SourceCodester Online Food Ordering System 1.0. This affects an unknown function of the file /admin/update_food.php. Executing a manipulation of the argument price can lead to sql injection. The attack can be launched remotely. The exploit has been publicly disclosed and may be utilized.",
+      "id": "CVE-2026-133939",
+      "published": "2026-11-27T09:17:01.753",
+      "description": "The OPC (OnPage Composer) start menu, which JTL-Shop shows to logged-in backend users on storefront pages, writes the current page identifier (which contains the search term on search pages) and further values into single-quoted JavaScript strings without escaping. A single quote in the search term terminates the string. An unauthenticated remote attacker can thereby cause script code to be executed in the browser of a backend user who opens a crafted link while logged in to the backend in the same browser; the code runs with the privileges of that user and can use the backend session token contained in the same script to send requests to the backend. Visitors and customers do not receive the start menu and are not affected.",
+      "severity": "CRITICAL",
+      "score": 9.3
+    },
+    {
+      "id": "CVE-2026-133941",
+      "published": "2026-11-27T09:17:02.120",
+      "description": "The country manager page of the JTL-Shop administration backend (/admin/countries) writes the request parameter activeSortOrder without output encoding into a single-quoted JavaScript string and into HTML attributes. The overview page requires no CSRF token. An unauthenticated remote attacker can thereby cause script code to be executed in the browser of a logged-in backend user who opens a crafted link in the same browser (the session cookie carries no SameSite attribute by default); the code runs with the privileges of that user and can use the backend token of the same page to send requests to the backend. Visitors and customers are not affected.",
+      "severity": "CRITICAL",
+      "score": 9.3
+    },
+    {
+      "id": "CVE-2026-133842",
+      "published": "2026-11-27T09:17:01.180",
+      "description": "A flaw was found in Flatpak’s flatpak-system-helper. When a system-wide app, runtime, or extension uses the extra-data mechanism and its apply_extra logic creates a deeply nested directory tree, permission canonicalization can fail (for example with EMFILE). Affected Flatpak versions can still report success without clearing setuid/setgid bits, leaving a setuid-root executable under /var/lib/flatpak. A local attacker who can install or update such content system-wide, or who can already execute code as a local user in cooperation with that content, can escalate privileges to root.",
+      "severity": "HIGH",
+      "score": 8.2
+    },
+    {
+      "id": "CVE-2026-80268",
+      "published": "2026-11-27T09:17:03.140",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Exposure of Resource to Wrong Sphere vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-80448",
+      "published": "2026-11-27T09:17:03.407",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Server-Side Request Forgery (SSRF) vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
+      "severity": "HIGH",
+      "score": 7.7
+    },
+    {
+      "id": "CVE-2026-133845",
+      "published": "2026-11-27T09:17:01.363",
+      "description": "A flaw was found in Flatpak’s flatpak-portal. When a sandboxed application invokes Spawn() and maps two different file descriptors to the same handle, dup2() can fail. Affected Flatpak versions do not handle that failure, so a file descriptor that was open inside flatpak-portal (commonly the unfiltered D-Bus session bus) can be passed into the subsandbox. A malicious or compromised Flatpak app with no special privileges can use this to escape the sandbox.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-129071",
-      "published": "2026-11-26T14:17:21.917",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in RomanCode MapSVG mapsvg-lite-interactive-vector-maps allows Reflected XSS.This issue affects MapSVG: from n/a through 9.0.8.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-131590",
-      "published": "2026-11-26T14:17:23.500",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in hupe13 Extension for Leaflet Map extensions-leaflet-map allows Reflected XSS.This issue affects Extension for Leaflet Map: from n/a through 6.1.3.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-134474",
-      "published": "2026-11-26T14:17:23.650",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in OptiUser Opti-Behavior – Self-Hosted Heatmaps, Session Recordings, Funnels, A/B Testing &amp; Smart Insights opti-behavior allows DOM-Based XSS.This issue affects Opti-Behavior – Self-Hosted Heatmaps, Session Recordings, Funnels, A/B Testing &amp; Smart Insights: from n/a through 1.11.0.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-134711",
-      "published": "2026-11-26T14:17:23.800",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Webilia Inc. Listdom listdom allows Reflected XSS.This issue affects Listdom: from n/a through 6.4.0.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-135005",
-      "published": "2026-11-26T14:17:23.957",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Greg – SiteOrigin SiteOrigin Widgets Bundle so-widgets-bundle allows Stored XSS.This issue affects SiteOrigin Widgets Bundle: from n/a through 1.76.0.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-135027",
-      "published": "2026-11-26T14:17:24.110",
-      "description": "Missing Authorization vulnerability in Kitae Park Mang Board WP mangboard allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Mang Board WP: from n/a through 2.4.9.",
+      "id": "CVE-2026-115835",
+      "published": "2026-11-27T09:17:00.307",
+      "description": "A flaw was found in sequoia-openpgp. The ASCII-armor reader does not limit the length of a line. Parsing an armored message with a very long line can exhaust memory in the process. Memory use follows the input size, with a small constant factor, and is not a classic amplification.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-137570",
-      "published": "2026-11-26T14:17:25.320",
-      "description": "Open Policy Agent before 1.20.0 contains an insecure temporary file vulnerability that allows local users to overwrite files by abusing the fixed OCI store path used when persistence_directory is unset. Attackers can pre-create the opa/oci temp directory with index.json or oci-layout symlinks so OPA overwrites the target files with OCI JSON using its privileges.",
+      "id": "CVE-2026-80245",
+      "published": "2026-11-27T09:17:02.753",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Buffer Copy without Checking Size of Input ('Classic Buffer Overflow') vulnerability. A high privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
       "severity": "MEDIUM",
       "score": 6.3
     },
     {
-      "id": "CVE-2026-137568",
-      "published": "2026-11-26T14:17:24.980",
-      "description": "openFrameworks through 0.12.1 contains a path traversal vulnerability in the ofxAndroid OFZipUtil.extract helper that allows attackers to write files outside the extraction directory. Attackers can supply a crafted ZIP archive with entries like ../escaped.txt to write or overwrite files with the Android application's file permissions.",
+      "id": "CVE-2026-133940",
+      "published": "2026-11-27T09:17:01.970",
+      "description": "The access rules of JTL-Shop (export/.htaccess and export/backup/.htaccess) release files with the extensions gz and zip for the export directory without withdrawing this release in the subdirectory export/backup, in which the shop stores database dumps and file backups. As a result, backup files in this directory can be downloaded without authentication by anyone who knows or guesses the file name. Up to version 5.5.5 the names of database backups consist only of a timestamp; from version 5.6.0 they contain a random component, which does not replace access control. The backups contain the complete shop database (customer data, orders, password hashes) and, for file backups, files of the shop. The access rules are only evaluated by Apache. On installations where another web server, for example nginx, delivers static files such as gz and zip directly (including nginx in front of Apache), the files remain accessible even with the corrected rules, unless the directory is blocked at server level.",
       "severity": "MEDIUM",
       "score": 5.9
     },
     {
-      "id": "CVE-2026-137572",
-      "published": "2026-11-26T14:17:25.640",
-      "description": "Iceburg CRM through 5.0.0 contains a missing authorization vulnerability that allows any authenticated user to modify workflows by calling the workflow save and delete endpoints. Attackers can send an empty workflow array to /data/workflow/save or call DELETE /data/workflow/{id} to wipe or rewrite the module conversion workflow.",
+      "id": "CVE-2026-80244",
+      "published": "2026-11-27T09:17:02.623",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-137571",
-      "published": "2026-11-26T14:17:25.477",
-      "description": "Iceburg CRM through 5.0.0 contains an information disclosure vulnerability that allows unauthenticated attackers to view server configuration through public/v.php calling phpinfo(). Attackers can request v.php directly, bypassing Laravel routing, to obtain PHP version, extensions, INI settings, DOCUMENT_ROOT, and environment variables.",
+      "id": "CVE-2026-80248",
+      "published": "2026-11-27T09:17:03.010",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Cryptographic Key vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
+      "severity": "MEDIUM",
+      "score": 5.5
+    },
+    {
+      "id": "CVE-2026-115841",
+      "published": "2026-11-27T09:17:00.687",
+      "description": "A flaw was found in sequoia-openpgp. DSA signature verification does not reject a public key with generator 1 and public value 1 before calling the cryptographic backend. Upstream reports that the Nettle and OpenSSL backends, including the default Nettle build, accept this key. Under that key, a signature can verify for every message. Ordinary DSA keys are not affected. An application is exposed when that degenerate certificate is accepted as authoritative.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-137569",
-      "published": "2026-11-26T14:17:25.143",
-      "description": "Golift xtractr before 0.4.1 contains a path traversal vulnerability that allows attackers to write files outside the extraction root because a strings.HasPrefix output directory check lacks separator awareness. Attackers can supply ZIP, TAR, 7z, RAR, or other archives with entries like ../<outputdir>_evil/file to create or overwrite files in sibling directories.",
+      "id": "CVE-2026-80246",
+      "published": "2026-11-27T09:17:02.883",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Remote execution.",
       "severity": "MEDIUM",
-      "score": 4.3
+      "score": 5.1
     },
     {
-      "id": "CVE-2026-137573",
-      "published": "2026-11-26T14:17:25.787",
-      "description": "KodeRover Zadig before 5.1.0 contains a missing authorization vulnerability in aslan environment kube.go handlers that allows authenticated users to query Kubernetes clusters of other projects. Attackers can supply arbitrary clusterID and namespace values to /api/aslan/environment/kube/ routes to enumerate namespaces, nodes, deployments, workloads, canary mappings, and resource names.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-115836",
+      "published": "2026-11-27T09:17:00.497",
+      "description": "A flaw was found in sequoia-openpgp. The default ASCII-armor parser accepts Unicode dash characters in armor framing and ignores leading quote characters. A crafted byte stream can be parsed as one message by this tolerant parser and as a different message by a strict ASCII-armor parser. The strict mode is opt-in; the default parser remains tolerant.",
+      "severity": "LOW",
+      "score": 3.7
     },
     {
-      "id": "CVE-2026-137574",
-      "published": "2026-11-26T14:17:25.933",
-      "description": "Iceburg CRM through 5.0.0 contains a missing authorization vulnerability in the related_fields and related_field_name routes in routes/data.php that lets authenticated users read restricted module data. Attackers can enumerate field_id values to query related module tables without Permission::checkPermission checks, reading id and name pairs such as user names from ice_users.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-80449",
+      "published": "2026-11-27T09:17:03.550",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Script injection.",
+      "severity": "LOW",
+      "score": 3.6
     },
     {
-      "id": "CVE-2026-137575",
-      "published": "2026-11-26T14:17:26.130",
-      "description": "Listmonk 4.1.0 through 7.0.0-beta.2 contains an authorization bypass vulnerability in CSV subscriber import that allows list-scoped users to overwrite subscribers outside their permitted lists. Attackers holding subscribers:import and list:manage on one list can import CSV rows with victims' emails and overwrite enabled to modify names, attributes, and list memberships.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-80447",
+      "published": "2026-11-27T09:17:03.273",
+      "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Use of Validation Framework vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Script injection.",
+      "severity": "LOW",
+      "score": 3.3
     },
     {
-      "id": "CVE-2026-110699",
-      "published": "2026-11-26T14:17:19.730",
-      "description": "Chainlit is vulnerable to a file upload block bypass in the \"spontaneous_file_upload\" functionality. Disabling the feature with the \"enabled = false\" option only affects the frontend, while the backend upload endpoints remain active and can be abused directly. An attacker with a valid session ID can send requests to these backend endpoints to upload arbitrary file types and then generate a retrieval URL that is accessible to anyone who obtains the link. This allows the attacker to serve malicious content, such as a fake login pages, from the application's trusted domain, which can be used for phishing attacks against users.\n\n\n\n\nThe vulnerability has only been confirmed in versions 2.10.0 and 2.12.0 but may also affect other versions.",
+      "id": "CVE-2026-132890",
+      "published": "2026-11-27T09:17:01.030",
+      "description": "In Eclipse Dataspace Components (EDC) Connector 1.0.0-RC2 through 1.0.0-RC7, the HashiCorp Vault extension does not reject .. path segments in secret aliases. In a multi-participant (virtual) control plane where vault partitions share the runtime's Vault token, an authenticated participant can set a callback secret alias that escapes its own vault partition. The connector then reads secrets of other participants or of the runtime, such as STS client secrets or the encryption key, and sends them to an endpoint the attacker chooses.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-130637",
-      "published": "2026-11-26T14:17:23.373",
-      "description": "SEPPMAIL Secure E-Mail Gateway versions before 15.1.2 are affected by a pre-authentication server-side template injection vulnerability that allows unauthenticated remote attackers to disclose sensitive account information and reset account passwords, potentially enabling account takeover.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-136760",
-      "published": "2026-11-26T14:17:24.270",
-      "description": "When authenticating through the Web HMI or Desktop HMI with POSIX LDAP, an attacker can bypass some of Panorama Suite's injection protections. The attacker must know the username and password of a valid account in the LDAP directory. An authenticated attacker may then gain access to areas or business roles they are not authorized to use, or obtain unauthorized permissions in Panorama. Installations that do not use POSIX LDAP authentication are not affected. LDAP Active Directory authentication is not affected.\n\n\n\nAffected versions:\n\n  *  Panorama Suite 2020\n  *  Panorama Suite 2022-SP1\n  *  Panorama Suite 2023\n  *  Panorama Suite 2025\n  *  Panorama Suite 2025 Updated Dec. 25 (before update PS-2510-02-1317)\n\n\n\n\nRemediation: For Panorama Suite 2025 Updated Dec. 25, install update PS-2510-02-1317 or later. For the other affected versions, upgrade to Panorama Suite 2025 Updated Dec. 25 and install update PS-2510-02-1317 or later.\n\n\n\nPlease refer to security bulletin BS-040 on the Panorama CSIRT website:  https://my.codra.net/en-gb/csirt .",
+      "id": "CVE-2026-137609",
+      "published": "2026-11-27T09:17:02.297",
+      "description": "In Eclipse Krazo Extensions up to and including 3.0.0, AsciiDocViewEngine passes MVC model values to Asciidoctor as document attributes without encoding them. Asciidoctor substitutes attribute references after it escapes HTML special characters and before it processes inline macros. As a result, attacker-controlled model values end up in the output as raw HTML and can inject AsciiDoc inline macros. This allows cross-site scripting in applications that render untrusted data through AsciiDoc views.",
       "severity": "UNKNOWN",
       "score": null
     }
