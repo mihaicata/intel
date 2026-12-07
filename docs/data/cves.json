@@ -1,143 +1,143 @@
 {
-  "totalResults": 6284,
+  "totalResults": 6081,
   "items": [
     {
-      "id": "CVE-2026-138361",
-      "published": "2026-11-30T03:17:28.590",
-      "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.",
-      "severity": "CRITICAL",
-      "score": 10
+      "id": "CVE-2026-100016",
+      "published": "2026-11-30T14:17:15.643",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: compress: reject buffer geometry change on gapless next_track\n\nsnd_compr_set_params() is invoked from the gapless next_track\nre-entry path, which calls snd_compr_allocate_buffer() again and lets\nbuffer_size change while total_bytes_available and\ntotal_bytes_transferred still hold values computed for the previous\nbuffer. snd_compr_calc_avail() then derives an avail/count value from\nthose stale counters against the new buffer_size, and\nsnd_compr_write_data() copy_from_user()s that many bytes into the\nnew, potentially smaller buffer, overflowing it with user-controlled\nlength and content.\n\nThe buffer is set up once, with the initial SET_PARAMS, and neither the\ncore nor the DSP expects it to change for a gapless track transition.\nDo not call snd_compr_allocate_buffer() on the next_track path and\nreject a request that changes the buffer geometry, so that the codec\nparameters that the driver receives match the buffer in use.",
+      "severity": "HIGH",
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-138362",
-      "published": "2026-11-30T03:17:28.790",
-      "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
-      "severity": "CRITICAL",
-      "score": 10
+      "id": "CVE-2025-6622",
+      "published": "2026-11-30T14:17:12.840",
+      "description": "Improper Validation of Specified Quantity in Input vulnerability in ABB KNXnet/IP Interface IPS/S3.1.1.\n\nThis issue affects KNXnet/IP Interface IPS/S3.1.1: through 1.0.494.",
+      "severity": "LOW",
+      "score": 2
     },
     {
-      "id": "CVE-2026-138359",
-      "published": "2026-11-30T03:17:28.180",
-      "description": "A security flaw has been discovered in itsourcecode Stock Management System 1.0. This affects an unknown part of the file /php_action/editBrand.php. Performing a manipulation of the argument editBrandName results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks.",
-      "severity": "MEDIUM",
-      "score": 6.3
-    },
-    {
-      "id": "CVE-2026-138360",
-      "published": "2026-11-30T03:17:28.380",
-      "description": "A weakness has been identified in itsourcecode Stock Management System 1.0. This vulnerability affects unknown code of the file /php_action/editCategories.php. Executing a manipulation of the argument editCategoriesName can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks.",
-      "severity": "MEDIUM",
-      "score": 6.3
-    },
-    {
-      "id": "CVE-2026-138363",
-      "published": "2026-11-30T03:17:28.983",
-      "description": "A flaw has been found in Open5GS 2.8.0. The affected element is the function pcf_metrics_inst_by_slice_add of the file src/pcf/metrics.c of the component PCF. This manipulation of the argument allowedSnssais causes resource consumption. Remote exploitation of the attack is possible. The exploit has been published and may be used. Patch name: 48c0cc03740f1c36e5d868c94d21774a86bd8512. Applying a patch is the recommended action to fix this issue.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2025-33851",
-      "published": "2026-11-30T04:17:04.453",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100002",
+      "published": "2026-11-30T14:17:13.977",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: fail the mount when $MFT needs its own extent records\n\nMounting a crafted image hangs the mount process forever, unkillable at\n0% CPU.  Only the hung-task detector reports it:\n\n  INFO: task mount:74 blocked in I/O wait for more than 30 seconds.\n\n  folio_wait_bit_common      <- waits forever\n  filemap_read_folio\n  map_mft_record_folio\n  map_mft_record\n  ntfs_map_runlist_nolock\n  ntfs_attr_vcn_to_rl\n  __ntfs_read_iomap_begin\n  iomap_read_folio\n  ntfs_read_folio            <- already holds that folio's lock\n  ntfs_read_inode_mount\n  ntfs_fill_super\n\nntfs_read_inode_mount() assembles $MFT's runlist one $DATA extent at a\ntime, hoping, as its comment says, that it never needs a part of $MFT it\nhas not decoded yet.  If $MFT's attribute list puts one of its\nattributes or later $DATA extents in an extent record outside the\nrunlist decoded so far, reading that record re-enters\nntfs_map_runlist_nolock() for $MFT.  Depending on the layout, that waits\non the folio lock it already holds, as above, blocks on $MFT's runlist\nlock, or dereferences NULL in map_extent_mft_record().\n\nMark the volume for the whole $DATA enumeration and have\nntfs_map_runlist_nolock() refuse $MFT with -EIO while the mark is set.\nThe enumeration decodes each extent itself with\nntfs_mapping_pairs_decompress(), so it does not need that path.\n\nA validly placed record can trip the check too.  The driver puts an\nextent record for $MFT's own mapping pairs before the first vcn it\ndescribes, but with clusters smaller than a page, the folio holding it\ncan still run past the decoded runlist.  An unpatched kernel hangs on\nthat layout as well; with the check the mount fails.  The check then\nrefuses only the folio's tail, so this patch needs \"ntfs: do not map an\nunmappable runlist fragment as a hole\": without it the tail is\nzero-filled and the mount serves an all-zero mft record.  The mount now\nfails instead of hanging:\n\n  ntfs: (device vda): ntfs_map_runlist_nolock(): $MFT needs its own\n    extent records to describe itself; cannot mount.\n\nTested under qemu with KASAN, PROVE_LOCKING and the hung-task detector\non ntfs-next, with and without the whole series: six crafted images\nthat hang or crash an unpatched kernel fail to mount with the series,\nand nine images that mount without it still mount, three of them with\nthe same file listing and contents, among them a volume written by\nntfs-3g whose $MFT has its $DATA in three extent records.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33852",
-      "published": "2026-11-30T04:17:05.183",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100003",
+      "published": "2026-11-30T14:17:14.120",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: do not map an unmappable runlist fragment as a hole\n\nWhen the extent mft record holding part of a file's runlist cannot be\nread, ntfs_attr_vcn_to_rl() ignores the failed ntfs_map_runlist_nolock()\nretry and returns with *lcn == LCN_RL_NOT_MAPPED.  The iomap read path\nonly rejects lcn < LCN_ENOENT, so it maps the range as a hole and read()\nreturns zeros with no error.  The first read already does this:\nntfs_attr_map_whole_runlist() keeps the fragments it could read,\nreadahead drops its error, and the next lookup finds the unmapped tail.\n\nOn a file whose runlist is split between its base record (vcn 0-214) and\none extent record (vcn 215-1499), breaking only the extent record's FILE\nmagic makes the kernel log \"Failed to map extent mft record\", yet read()\nreturns 1285 clusters of zeros for vcn 215-1499.  A damaged attribute\nlist entry, which makes the retry fail with -ENOENT, gives the same\nzeros.\n\nReturn -ENOMEM if the retry ran out of memory and -EIO otherwise.  Both\ncallers already handle an ERR_PTR; other negative lcns, including\nLCN_ENOENT, are returned as before, and so is LCN_RL_NOT_MAPPED at or\nbeyond allocated_size, where nothing is mapped: the runlist ends there\nwith LCN_RL_NOT_MAPPED when only the last extent is mapped, as after a\nwrite into it, and with clusters smaller than a page every read of a\nfile's last folio looks up such vcns.\n\nReads of vcn 215-1499 now fail with -EIO.  An intact volume exercised\nwith buffered, mmap and O_DIRECT I/O, fallocate, truncate, sparse and\ncompressed files behaves as before.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33853",
-      "published": "2026-11-30T04:17:05.250",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100004",
+      "published": "2026-11-30T14:17:14.230",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: validate attribute-list sizes before allocation\n\nThe NULL point dereference could occur when an on-disk\n$ATTRIBUTE_LIST size was truncated before it was validated and allocated.\n\nTo fix this issue and prevent excessive memory allocation, limit the\n$ATTRIBUTE_LIST size to 256 KiB.\n\nThe following existing implementation and Windows test provide evidence\nfor this 256 KiB compatibility limit:\n\nNTFS already treats 256 KiB as the $ATTRIBUTE_LIST limit in its\nattribute-size checks and $MFT attribute list repack/expand paths.\n\nFor additional Windows testing, when $MFT's attribute-list data_size was\nabove 256 KiB, Windows attached the disk partition but did not mount a NTFS\nvolume and target access failed.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33854",
-      "published": "2026-11-30T04:17:05.317",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100005",
+      "published": "2026-11-30T14:17:14.340",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: include the final partial cluster in sync writes\n\nntfs_attrlist_repack() synchronously writes the replacement attribute\nlist before updating its mapping pairs and freeing the old run. With\n512-byte clusters, a 544-byte list submits a 512-byte bio, but the\nwrite returns 544 and repack accepts it as complete. If the later\nbuffered update does not reach disk, the replacement list lacks its\nfinal 32 bytes.\n\n__ntfs_inode_non_resident_attr_pwrite() converts attr_len to clusters\nwith ntfs_bytes_to_cluster(), which rounds down. Before repack, its\nsynchronous callers used either cluster-aligned lengths or lengths\nsmaller than one cluster, where max_t() selects one.\n\nRound attr_len up so repack writes the final partial cluster before\npublishing the new mapping pairs.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33855",
-      "published": "2026-11-30T04:17:05.377",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100006",
+      "published": "2026-11-30T14:17:14.457",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE\n\nntfs_reconfigure() currently ignores sync_filesystem() errors, allowing\na regular read-only remount to succeed even when dirty data was not\nsynced. Check the error and fail regular remounts, leaving the\nsuperblock read-write so ntfs_put_super() can retry at unmount.\n\nSB_FORCE does not wait for writers already in progress, so it must not\nclear the on-disk dirty bit. Warn and continue on sync errors for\nSB_FORCE. A forced remount updates the dirty state only when errors\nhave been recorded, and never clears the dirty bit. Skip the commit if\nthat state update fails, since the in-memory flags may be inconsistent.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33856",
-      "published": "2026-11-30T04:17:05.447",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100007",
+      "published": "2026-11-30T14:17:14.563",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: persist the dirty state after the final put_super() commits\n\nThe just-in-case mftmirr/mft commits and the final write_inode_now()\nin ntfs_put_super() can record NVolErrors() after the dirty state has\nbeen persisted, so errors from those points would leave the volume\nunmounted with a clean on-disk dirty bit - contradicting the \"cannot\nunmount clean\" guarantee ntfs_sync_volume_dirty_state() is meant to\nprovide.\n\nMove the persistence to the end of ntfs_put_super(): keep the gated\nre-commits and the tail commits where they are, run\nntfs_sync_volume_dirty_state() and the $Volume commit after the last\nwrite_inode_now(), and release vol->vol_ino only after the sync.\n\nThe release order of the special inodes matters for the $Volume\ncommit: writing the $Volume record mirrors it through\nntfs_sync_mft_mirror() (record number 3 is below vol->mftmirr_size),\nwhich fails with -EIO and leaves the mirror stale once\nvol->mftmirr_ino is gone, so the mirror inode is released only after\nthat commit.  vol->vol_ino is then put before vol->mft_ino is dropped:\nif the commit failed before it could clear the dirty flag,\nntfs_evict_big_inode() commits the inode again on its way out, and\n__ntfs_write_inode() resolves the runlist through vol->mft_ino.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33857",
-      "published": "2026-11-30T04:17:05.503",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100008",
+      "published": "2026-11-30T14:17:14.677",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: sync the volume dirty bit with the recorded error state\n\nThe runtime metadata-corruption paths in fs/ntfs only record the\nin-memory NVolErrors() flag; whether VOLUME_IS_DIRTY ever reaches disk\ndepends on ntfs_set_volume_flags() being called by some other path,\nwhich for most error sites never happens.  A volume can therefore\nunmount with a clean on-disk flag despite recorded corruption, and\nchkdsk will not run on the next mount.\n\nPersisting the dirty bit from the error paths themselves does not work:\nthey run under a wide variety of ntfs locks, and the dirty-bit write\ntakes the $Volume mrec_lock and maps the $Volume mft record, which on\nan $MFT page-cache miss takes the $MFT runlist lock for writing.  That\nis enough to self-deadlock or form ABBA cycles from several of them:\nthe $MFT extend undo paths hold the $MFT runlist lock and then take\nvol->lcnbmp_lock inside ntfs_cluster_free(); the cluster allocation and\nfree rollback paths hold vol->lcnbmp_lock; and the whole mft record\nallocation tree is reachable from ntfs_write_volume_label()'s\nattribute-list maintenance while it holds the $Volume mrec_lock itself.\n\nInstead, make the persistence a property of the sync paths, which run\nwithout ntfs locks held.  The new ntfs_sync_volume_dirty_state() sets\nVOLUME_IS_DIRTY when NVolErrors() is recorded and clears it otherwise,\nevaluating the error flag under the $Volume mrec_lock.  It is called\nfrom ntfs_sync_fs(), from the remount-to-read-only path of\nntfs_reconfigure(), and from ntfs_put_super(), which previously\nevaluated NVolErrors() outside the lock before clearing the dirty bit\nunconditionally, and which now also persists the dirty bit for volumes\nwith recorded errors so they unmount with chkdsk scheduled.  The\nntfs_clear_volume_flags() wrapper, whose last callers this patch\nreplaces, has no users left and is removed.\n\nThe guarantee this provides is eventual, not instantaneous: the error\npaths record NVolErrors() with a lock-free set_bit(), so a persistence\npoint that evaluates the flag just before an error is recorded can\nstill leave the on-disk bit clean until the next one.  This is sound\nbecause NVolErrors() is sticky for the lifetime of the mount and every\npersistence point re-derives the on-disk bit from it; the last one,\nntfs_put_super(), runs after evict_inodes() on a quiesced filesystem,\nso a volume that is read-write at unmount time cannot unmount clean.\nA volume that is already read-only when the error is recorded\n(errors=remount-ro flips the superblock on the first error, as does an\nearlier remount-ro) has no persistence point left and keeps whatever\non-disk bit it had; that behaviour is unchanged.  The residual window\nis a crash between the error and the next persistence point.\n\nThe persistence paths never write a hibernated volume: resuming Windows\nfrom a modified image corrupts it.  Record the mount-time hibernation\nverdict in the new NV_Hibernated volume flag and make\nntfs_sync_volume_dirty_state() a no-op while it is set, so the dirty\nbit is left exactly as it is on disk and only the in-memory error\nstate is kept.  Without this, an rw mount of a hibernated volume with\nthe default errors=continue would gain a filesystem-internal write on\nthe first sync, remount or unmount.  Other writes to such a mount,\nlike the mount-time logfile emptying, are pre-existing and unchanged.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33858",
-      "published": "2026-11-30T04:17:05.567",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100009",
+      "published": "2026-11-30T14:17:14.810",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: set the volume dirty bit unconditionally on metadata changes\n\nThe callers in file.c and namei.c skip ntfs_set_volume_flags() when\nthe in-memory vol_flags already show VOLUME_IS_DIRTY, but that check\nruns without any lock: if it observes the bit set and ntfs_sync_fs()\nclears it under the mrec_lock before the caller's metadata update\ncompletes, the set is skipped and the volume can end up clean on disk\ndespite the modification, so chkdsk will not run on the next mount.\n\nDrop the caller-side checks and call ntfs_set_volume_flags()\nunconditionally: ntfs_write_volume_flags() already skips the write\nunder the mrec_lock when the combined value is unchanged.  That\nunconditional call costs one mrec_lock acquisition per metadata\noperation even in the already-dirty steady state; it cannot be\navoided, because deciding to skip the call without the lock is itself\nwhat allows a concurrent ntfs_sync_fs() clear to lose the set.\n\nThe IOCB_NOWAIT path in ntfs_file_write_iter() goes through the same\nsleeping call: a RWF_NOWAIT write can block in the marking, as it\nalready could before this change whenever the volume appeared clean.\nGiving that path a non-blocking variant is left as follow-up work.\nThe callers keep the pre-existing behavior of proceeding when the\nmarking fails, so the dirty bit remains best-effort.\n\nThis closes the variant where the set is skipped outright.  A clear\nfor a concurrent, error-free sync can still land between the set and\nthe end of the metadata operation; that mark-at-start lifecycle is\npre-existing and is not changed by this patch.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33859",
-      "published": "2026-11-30T04:17:05.630",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100010",
+      "published": "2026-11-30T14:17:14.920",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: fix volume flag update races\n\nntfs_set_volume_flags() and ntfs_clear_volume_flags() both read\nvol->vol_flags outside any lock to compute the new value before handing\nit to ntfs_write_volume_flags(), which only takes ni->mrec_lock around\nthe actual write. The read-modify-write is therefore not atomic, and two\nconcurrent callers can lose an update: ntfs_sync_fs() may derive a\n\"clean\" value from vol->vol_flags while a writer concurrently records an\nerror and sets VOLUME_IS_DIRTY; the locked write then silently\noverwrites the freshly-set dirty bit. The on-disk volume looks clean\ndespite the recorded errors, so chkdsk will not run on the next mount\nand corrupted metadata can persist.\n\nFix by moving the read-modify-write inside the mrec_lock: pass the bits\nto set and to clear separately, and combine them with the current flag\nstate under the lock inside ntfs_write_volume_flags(). The set/clear\nhelpers pass only the bits to modify, not the complete flag state. The\nbit manipulation is done on CPU-endian values, and the result is\nconverted back to little-endian before storing it. The wrappers keep\ntheir signatures so callers are unchanged.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33860",
-      "published": "2026-11-30T04:17:05.693",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100011",
+      "published": "2026-11-30T14:17:15.027",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: avoid truncate and writeback deadlock\n\nntfs_non_resident_attr_shrink() drops page-cache folios after freeing\nclusters and truncating the runlist. The VFS truncate path calls it with\nmrec_lock held. A folio writeback can need the same lock to resolve its\niomap mapping, so truncate can wait for writeback while writeback waits\nfor mrec_lock.\n\nA hung-task call stack:\n\n    truncate: mrec_lock -> truncate_inode_pages() -> folio lock/writeback\n\n    writeback: folio lock/writeback -> ntfs_write_iomap_begin() ->\n               mrec_lock\n\nntfs_setattr_size() already calls truncate_setsize() before\nntfs_truncate_vfs() acquires mrec_lock. Reuse that page-cache truncation\nin the VFS path and skip the duplicate truncation under mrec_lock. Keep\nthe cleanup for internal attribute callers, which do not call\ntruncate_setsize(). This avoids synchronously flushing the whole\ndiscarded tail while preserving page-cache correctness.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33861",
-      "published": "2026-11-30T04:17:05.757",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100012",
+      "published": "2026-11-30T14:17:15.133",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: wait for attribute folio writeback before update\n\nntfs_inode_attr_pwrite() locks an attribute folio before copying a new\nattribute image into it, but taking the folio lock does not wait for an\nalready-running writeback BIO to complete. The writeback path can unlock\nthe folio while PG_writeback remains set and the BIO still references the\nfolio memory.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33862",
-      "published": "2026-11-30T04:17:05.820",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100013",
+      "published": "2026-11-30T14:17:15.250",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: write MFT records through containing I/O units\n\nUse the configured MFT I/O unit for direct writes, mirror updates, and\ngeneric folio writeback. On native 4Kn devices, multiple MFT records can\nshare a device block, so submit complete containing units while preserving\nunselected neighboring records.\n\nTrack selected records separately from records owned by direct inode\nwriteback, and retain the existing runlist and cluster-boundary checks.\nForce direct MFT writes to complete synchronously when the I/O unit is\nlarger than an individual record. the following patch restores\ncaller-controlled completion.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33863",
-      "published": "2026-11-30T04:17:05.873",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100014",
+      "published": "2026-11-30T14:17:15.353",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: read MFT writeback bounds under size_lock\n\nRead the MFT inode size and allocated size under the size_lock critical\nsection before deriving the folio writeback limits. This prevents\nwriteback from combining an old allocation boundary with a concurrently\nupdated file size while the MFT is extended.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33864",
-      "published": "2026-11-30T04:17:05.930",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100015",
+      "published": "2026-11-30T14:17:15.463",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nl2tp: snapshot sequencing state when building transmit headers\n\nUpdates to send_seq from netlink, PPP setsockopt and receive-side\nnegotiation race with packet transmission. The header length is updated\nseparately, while transmit reads both fields repeatedly without\nsynchronization.\n\nFor example, transmit can push a ten-byte L2TPv2 header, then a concurrent\nwriter clears send_seq before the header builder reads it. The builder\nwrites only six bytes, leaving four bytes of uninitialized skb headroom\nin the outgoing packet. The reverse mismatch overwrites the beginning of\nthe payload. A later hdr_len read can also make the UDP length disagree\nwith the skb length.\n\nKCSAN reported:\n\n  BUG: KCSAN: data-race in l2tp_session_set_header_len / l2tp_xmit_skb\n\n  write to 0xffff888100d0944a of 2 bytes by task 116 on cpu 1:\n   l2tp_session_set_header_len+0x81/0xc0\n   l2tp_nl_cmd_session_modify+0x122/0x2c0\n   genl_family_rcv_msg_doit+0x170/0x1d0\n\n  read to 0xffff888100d0944a of 2 bytes by task 115 on cpu 0:\n   l2tp_xmit_skb+0x9c/0xc80\n   pppol2tp_sendmsg+0x21c/0x2a0\n   __sys_sendto+0x28c/0x2a0\n\nThe bug can lead to leak kernel base address for KASLR bypass, the\ncorresponding reproducer can be provided per request.\n\nInitialize hdr_len to the maximum header size and leave it unchanged\nwhen sequencing is toggled. Snapshot send_seq once per packet and use\nthat snapshot for the actual header length and header construction,\nincluding the sequence flag. Use the same length for headroom, the header\npush and the UDP length. PPP callers can safely reserve the maximum size;\nL2TPv3 header sizes do not depend on sequencing.\n\nMake send_seq a separate bool so READ_ONCE() and WRITE_ONCE() can be used\nwithout sharing a bitfield storage unit with other configuration flags.\nPreserve the netlink attribute's existing low-bit truncation.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2025-33865",
-      "published": "2026-11-30T04:17:05.993",
-      "description": "Rejected reason: Rejected via bulk action",
+      "id": "CVE-2026-100017",
+      "published": "2026-11-30T14:17:16.740",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: gro: don't chain linear parts larger than gso_size into frag_list\n\nskb_gro_receive() chains an skb into the frag_list of the held packet\nwhen its payload cannot be attached as page frags: when its head is\nnot a page fragment and still holds payload, or when its head and\nfrags would overflow the frags[] array of the last packet. Since commit\n5eddb24901ee (\"gro: add support of (hw)gro packets to gro stack\"), that\nskb may itself be a GSO packet whose linear part holds several\ngso_size segments. skb_segment() cannot split the linear part of a\nfrag_list member across segments, so segmenting the aggregate in\nsoftware, e.g. when forwarding it to a device without NETIF_F_FRAGLIST,\nhits\n\n  BUG_ON(skb_headlen(list_skb) > len);\n\nFully linear GSO packets come from generic XDP. When the program does\nnot support frags, netif_skb_check_for_xdp() linearizes any nonlinear\nskb with pskb_expand_head() and skb_linearize() and keeps its GSO\nmetadata. GRO on the device runs before generic XDP, so each aggregate\npassed by the program carries all of its payload in a kmalloc'ed head.\nA tunnel that decapsulates these packets and runs GRO again through\ngro_cells then builds the bad frag_list. This was first seen on a\nrouter that forwards TCP received over VXLAN, with a non-frags XDP\nprogram attached in SKB mode to the underlying bond because one slave\nlacks native XDP:\n\n  kernel BUG at net/core/skbuff.c:4917!\n  RIP: 0010:skb_segment+0xbb6/0xf40\n  Call Trace:\n   tcp_gso_segment\n   ipv6_gso_segment\n   skb_mac_gso_segment\n   __skb_gso_segment\n   validate_xmit_skb\n   __dev_queue_xmit\n   ip6_output\n   ip6_sublist_rcv_finish\n   ipv6_list_rcv\n   netif_receive_skb_list_internal\n   gro_complete\n   dev_gro_receive\n   gro_receive_skb\n   gro_cell_poll\n   __napi_poll\n   net_rx_action\n\nIt reproduces with three network namespaces: TCP sent over VXLAN on an\nIPv6 veth link to a router namespace that has an XDP_PASS program\nwithout frags support attached to the underlay veth in generic mode\nand GRO enabled on its VXLAN device, and forwards to a veth with\ntx-scatter-gather-fraglist disabled.\n\nA program with frags support in generic mode gives similar packets.\nskb_pp_cow_data() rebuilds the skb with up to about a page of linear\ndata in a page_pool head_frag and keeps the GSO metadata, so once\nfrags[] is full the next such packet is chained through frag_list\nwith more than gso_size bytes in its head as well.\n\nRefuse the merge when the linear part to be chained exceeds the held\npacket's gso_size. tcp_gro_receive() then flushes the held packet and\nthe skb starts a new GRO packet as its head, whose linear length\nskb_segment() handles.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-100018",
+      "published": "2026-11-30T14:17:16.913",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetdevsim: reject cls_bpf programs bound to another device\n\nThe issue:\nnsim_bpf_setup_tc_block_cb() installs any device-bound SCHED_CLS program\nwithout checking that its offload device matches the target netdev.  The\ncore cls_bpf attach path rejects a mismatching program, but a netdev that\njoins a shared block later is replayed the stored filter by\ncls_bpf_reoffload() before it is inserted into block->ports, so the\nattach-time check cannot see it.  The driver callback is the\nauthoritative per-device acceptance boundary and must enforce the match\nitself, as nfp already does in nfp_net_bpf_offload().\n\nWithout the check, replaying a device-bound program onto a different\nbpf_offload_dev installs it into that device's netdevsim state, which\ntrips the WARN in nsim_bpf_uninit() (ns->bpf_offloaded set on a foreign\ndevice) and can dereference a NULL prog->aux->offload in\nnsim_prog_set_loaded().\n\nThe Fix:\nReject a device-bound program whose offload device does not match the\ntarget netdev, with -EINVAL and an extack so the rejected replay is not\nsilent.  The check is intentionally narrower than nfp's: it fires only\nfor a dev-bound program, so nsim's bpf_tc_non_bound_accept mode (which\nadmits an unbound program onto the device) is unaffected.  Teardown is\nnever blocked: the guard is on the program being installed and an unbind\npasses cls_bpf.prog = NULL.\n\nConditions to recreate the bug:\n  - CONFIG_NETDEVSIM=y, CONFIG_NET_CLS_BPF=y\n  - load and pin a dev-bound SCHED_CLS program for netdevsim device B\n  - install the program on a shared block owned by B\n  - add an independently backed netdevsim device C to that block; the\n    bind replays the filter to C's callback, and C's\n    ports/0/bpf_offloaded_id takes the B-bound program id.\n\nThe reported Sashiko review is at\nhttps://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260809094418.901607-1-jhs@mojatatu.com",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-100019",
+      "published": "2026-11-30T14:17:17.107",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncgroup: fix cgroup.kill for exited thread group leader\n\ncgroup.kill does not work in case a process' thread group leader is gone\nbut other threads are still running. This is because __cgroup_kill()\nonly walks the thread group leaders and sends SIGKILL to each of them\nwith send_sig(), which uses PIDTYPE_PID:\n\n1. The exited leader is still listed by CSS_TASK_ITER_PROCS as long as\n   the process has live threads, but a signal directed at a single\n   exiting task never takes effect: complete_signal() does not look for\n   another thread to deliver it to, and __send_signal_locked() now drops\n   it altogether.  The process keeps running.\n\n2. The live threads of such a process can be migrated to another cgroup\n   by writing any of their IDs to cgroup.procs, while the exited leader\n   stays behind.  The destination cgroup has no thread group leader to\n   iterate, so writing to its cgroup.kill does nothing at all.\n\nIn both cases the cgroup stays populated after cgroup.kill, and a\nprocess inside a container can use this to survive the container being\nkilled.  This also works with a private PID namespace when the init of\nthe container is the process, as the PID namespace is not torn down\nwhile init has live threads.\n\nCase 1 can be fixed by using do_send_sig_info(..., PIDTYPE_TGID) instead\nof send_sig(), so that the signal is taken by a live thread even if the\ntask found by the iterator is exiting. Note it was pointed out by Eric\nin [1] while reviewing v2 of cgroup.kill patchset, and v3 was meant to\nswitch to it, but the change was only made in cgroup_post_fork(),\nleaving __cgroup_kill() with send_sig().\n\nCase 2 can only be fixed by iterating over all threads, so this is what\nthe fix also does. Once a thread group is being killed, its other\nthreads are skipped since they already have a fatal signal pending.\n\nI ran some performance checks and the added cost is ~60 ns per every\nthread on my laptop (and less than a millisecond for 10K threads),\nwhich seems low. The time to \"populated 0\" seems unchanged.\n\nThe issue was found in crun by Anthropic's OSS Scanner, and crun is\ngetting a workaround for it [2] (which does what we needed to do\nbefore cgroup.kill was added).\n\n[1] https://lore.kernel.org/all/m1v97x6niq.fsf@fess.ebiederm.org/\n[2] https://github.com/containers/crun/pull/2351",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-100020",
+      "published": "2026-11-30T14:17:17.357",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Reset runnable_at when a task leaves its scheduler\n\nThe watchdog measures how long a task has been waiting from\np->scx.runnable_at, which set_task_runnable() resets when the task becomes\nrunnable after it last ran. ops_dequeue() never asks for a reset, as the\ndequeue of a waiting task is temporary, e.g. for a migration or an\nattribute change.\n\nLeaving the scheduler isn't temporary. A task which is switched out of\nSCHED_EXT while it's waiting keeps its runnable_at. When it's switched back\nand becomes runnable, its wait appears to have started before it left, and\nthe time it spent in another class counts towards the timeout. If the\nwatchdog checks before the task runs, it aborts the scheduler:\n\n  sched_ext: class_switch_stall: runner[418] failed to run for 3.010s\n\nHere, the task waited for a few milliseconds before it was switched to\nSCHED_OTHER, slept outside of SCHED_EXT for three seconds, and was charged\nfor all of it as soon as it woke up on SCHED_EXT again.\n\nThe same happens when scx_sub_enable_workfn() hands a waiting task over to\na new sub-scheduler, which can then be blamed for time the task waited\nunder the parent. scx_rehome_task() isn't affected, as it moves the task\nthrough SCX_TASK_INIT, which resets runnable_at. The stale runnable_at also\nskews the default core-sched ordering in scx_prio_less().\n\nReset runnable_at in scx_disable_task(), when the task leaves the control\nof its scheduler.",
       "severity": "UNKNOWN",
       "score": null
     }
