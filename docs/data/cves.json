@@ -1,145 +1,145 @@
 {
-  "totalResults": 5906,
+  "totalResults": 6284,
   "items": [
     {
-      "id": "CVE-2026-138445",
-      "published": "2026-11-29T23:17:01.870",
-      "description": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquoted into Postgres WHERE clauses, to read or modify data beyond the requested website.",
+      "id": "CVE-2026-138361",
+      "published": "2026-11-30T03:17:28.590",
+      "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used.",
       "severity": "CRITICAL",
-      "score": 9.9
+      "score": 10
     },
     {
-      "id": "CVE-2026-124294",
-      "published": "2026-11-30T00:17:58.000",
-      "description": "Net::Server versions through 2.018 for Perl admit unlisted clients when an allow rule contains top-level alternation, as allow_deny anchors only the first and last branch.\n\nEach allow and deny rule is matched against the peer address, and against the peer hostname under reverse_lookups, as /^$_$/. In a rule with an ungrouped |, the ^ binds to the first branch and the $ to the last, so the rule 10\\.0\\.0\\.1|10\\.0\\.0\\.2 matches any address that starts with 10.0.0.1 or ends with 10.0.0.2.\n\nA remote client at an address the operator never listed, such as 10.0.0.15 or 110.0.0.2, passes the allow check. Under double  reverse_lookups, a hostname rule of the same shape also admits a PTR name such as a.example.attacker.test.",
+      "id": "CVE-2026-138362",
+      "published": "2026-11-30T03:17:28.790",
+      "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used.",
       "severity": "CRITICAL",
-      "score": 9.8
+      "score": 10
     },
     {
-      "id": "CVE-2026-138258",
-      "published": "2026-11-29T23:17:00.477",
-      "description": "HTTP::Message::Signature versions before 0.1.1 for Perl download public keys from a client-named host without a response size limit.\n\nTo verify a request, the module fetches the signatures directory from the host named in the Signature-Agent header. The default user agent sets no maximum response size, so the whole response is read into memory.\n\nA remote client can send a signed request naming its own server, which then returns an arbitrarily large response and exhausts the verifier's memory.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-130488",
-      "published": "2026-11-29T22:18:15.110",
-      "description": "PAGI::FastAPI versions from 1.0.0 before 1.4.0 for Perl serve requests without registered authentication or CSRF middleware in applications built with to_app.\n\nadd_middleware keeps middleware objects in a separate stack. These include PAGI::Middleware classes such as Auth::Basic, and the CSRF middleware that enable_csrf installs. to_app, the entry point the documentation deploys with, never applies that stack, and nothing warns that the middleware does not run. Middleware registered as a code reference is unaffected.\n\nA remote attacker can call protected routes without credentials and forge cross-site state-changing requests.",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-138444",
-      "published": "2026-11-29T23:17:01.717",
-      "description": "CHGNet through 0.4.2 contains an insecure deserialization vulnerability that allows attackers to execute code because CHGNet.from_file() calls torch.load() with weights_only=False. Attackers can supply a crafted .pth.tar model file containing a pickle __reduce__ gadget to execute code with the privileges of the user loading it.",
-      "severity": "HIGH",
-      "score": 7.8
-    },
-    {
-      "id": "CVE-2026-124292",
-      "published": "2026-11-30T00:17:57.770",
-      "description": "Net::Server versions through 2.018 for Perl allow the run-as account to take ownership of any file via a symlink at the log or pid file path, which is opened and chowned as root at startup.\n\nA server started as root with a user to drop to opens log_file, pid_file and, in Net::Server::HTTP, access_log_file before the drop, then chowns each path to the run-as user. Both the open and the chown follow a symlink. Root creates a missing target, or opens an existing one for the log files, and the chown hands it to the run-as account.\n\nAn account that can write to the directory holding these files, typically the run-as account itself, gains ownership of any file it links to at the next start as root.",
-      "severity": "HIGH",
-      "score": 7.8
-    },
-    {
-      "id": "CVE-2026-138257",
-      "published": "2026-11-29T23:17:00.347",
-      "description": "HTTP::Message::Signature versions before 0.0.4 for Perl do not limit the number of public keys read from a signatures directory.\n\nThe directory is fetched from the host named in the request's Signature-Agent header. Every key in it is decoded and kept, and verify searches all of them for the signature's keyid.\n\nA remote client can point the verifier at a directory holding a very large number of keys, using memory and CPU for each request it verifies.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-138259",
-      "published": "2026-11-29T23:17:00.597",
-      "description": "HTTP::Message::Signature versions from 0.1.0 before 0.1.1 for Perl decompress a downloaded signatures directory without a size limit.\n\nThe directory is fetched from the host named in the request's Signature-Agent header and decoded according to the response's Content-Encoding, with no limit on the decoded size.\n\nA remote client can name a server that returns a small compressed response which expands to exhaust the verifier's memory.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-138331",
-      "published": "2026-11-29T23:17:01.123",
-      "description": "A security flaw has been discovered in GopeedLab Gopeed up to 2.0.0-beta.3. The affected element is the function DoProxy of the file pkg/rest/api.go of the component Web Proxy Endpoint. Performing a manipulation of the argument X-Target-Uri results in server-side request forgery. The attack may be initiated remotely. Upgrading to version 2.0.0-beta.4 is sufficient to fix this issue. The patch is named 4214765d3966e72e1315b8d78eca23d47fe36a27. It is recommended to upgrade the affected component.",
-      "severity": "HIGH",
-      "score": 7.3
-    },
-    {
-      "id": "CVE-2026-138332",
-      "published": "2026-11-29T23:17:01.340",
-      "description": "A weakness has been identified in xlang-ai OpenAgents up to ff2e46440699af1324eb25655b622c4a131265bb. The impacted element is the function run_program_local of the file real_agents/data_agent/evaluation/python_evaluator.py of the component Data Agent. Executing a manipulation can lead to code injection. The attack may be launched remotely. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. This patch is called ff2e46440699af1324eb25655b622c4a131265bb. Applying a patch is advised to resolve this issue. The pull request to fix this issue awaits acceptance.",
-      "severity": "HIGH",
-      "score": 7.3
-    },
-    {
-      "id": "CVE-2026-124293",
-      "published": "2026-11-30T00:17:57.887",
-      "description": "Net::Server::Thread versions through 2.018 for Perl start a handler thread for every connection regardless of max_servers and exit when thread creation fails.\n\nThe accept loop waits while threads->list() exceeds max_servers, but each handler thread is detached as soon as it is created, and threads->list() does not count detached threads. The count stays near zero, so the limit never applies. When thread creation fails, the loop calls detach on an undefined value and dies.\n\nA remote client that holds connections open makes the server clone a Perl interpreter for each one until memory or thread limits are reached, and the server process then exits.",
-      "severity": "MEDIUM",
-      "score": 6.5
-    },
-    {
-      "id": "CVE-2026-138314",
-      "published": "2026-11-29T22:18:15.243",
-      "description": "A flaw has been found in RT-Thread up to 5.3.0. Affected by this issue is the function msix_table_remap of the file components/drivers/pci/msi/msi.c of the component PCI MSI Driver/MSI-X Driver. Executing a manipulation can lead to improper validation of array index. The attack requires local access. The exploit has been published and may be used. This patch is called f6857f9fb0f8e1a7e6064ed3078e21587d497ea5. A patch should be applied to remediate this issue.",
+      "id": "CVE-2026-138359",
+      "published": "2026-11-30T03:17:28.180",
+      "description": "A security flaw has been discovered in itsourcecode Stock Management System 1.0. This affects an unknown part of the file /php_action/editBrand.php. Performing a manipulation of the argument editBrandName results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be used for attacks.",
       "severity": "MEDIUM",
       "score": 6.3
     },
     {
-      "id": "CVE-2026-138328",
-      "published": "2026-11-29T22:18:15.633",
-      "description": "A vulnerability was found in chenhg5 cc-connect up to 1.5.1-beta.3. This vulnerability affects the function handleUserMessage of the file platform/wps-agentspace/wpsagentspace.go of the component WPS Agentspace Platform Adapter. The manipulation results in missing authorization. It is possible to launch the attack remotely. The exploit has been made public and could be used. Upgrading to version 1.5.1-beta.4 is able to resolve this issue. The patch is identified as 3c3158303bde48d44af642906633f7673584f9e4. The affected component should be upgraded.",
+      "id": "CVE-2026-138360",
+      "published": "2026-11-30T03:17:28.380",
+      "description": "A weakness has been identified in itsourcecode Stock Management System 1.0. This vulnerability affects unknown code of the file /php_action/editCategories.php. Executing a manipulation of the argument editCategoriesName can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks.",
       "severity": "MEDIUM",
       "score": 6.3
     },
     {
-      "id": "CVE-2026-124290",
-      "published": "2026-11-30T00:17:57.517",
-      "description": "Net::Server versions through 2.018 for Perl allow CPU exhaustion via a read_until loop that keeps reading after the client disconnects.\n\nread_until reads one byte per iteration and leaves the loop only once it has the requested number of bytes or a match for the end pattern. Nothing checks the return value of read(), so once the peer has closed the connection every read returns 0 and the loop spins at full CPU. The TCP, UNIX and SSL protocol classes and Net::Server::INET share this loop. The SSLEAY protocol class is not affected.\n\nNet::Server::HTTP reads every request header through read_until, so a client that connects and closes before ending its headers holds a worker at full CPU until timeout_header (15 seconds by default) fires. A stream of such short-lived connections keeps every worker busy. Other callers of read_until without their own timeout spin indefinitely.",
-      "severity": "MEDIUM",
-      "score": 5.9
-    },
-    {
-      "id": "CVE-2026-138329",
-      "published": "2026-11-29T23:17:00.720",
-      "description": "A vulnerability was determined in jackwener OpenCLI up to 1.8.8. This issue affects the function installSinglePlugin/installLocalPlugin/installMonorepo/uninstallPlugin of the file src/plugin.ts of the component Plugin Handler. This manipulation of the argument Name causes path traversal. The attack can be initiated remotely. Upgrading to version 2.0.0 is capable of addressing this issue. Patch name: 3653906d3ee882f7ce08bcb1dc51774c202efc5f. It is suggested to upgrade the affected component.",
-      "severity": "MEDIUM",
-      "score": 5.4
-    },
-    {
-      "id": "CVE-2026-138330",
-      "published": "2026-11-29T23:17:00.920",
-      "description": "A vulnerability was identified in Anil-matcha open-duet up to 0.8.1. Impacted is the function classify_bash_command of the file backend/app/services/github_classifier.py of the component Git Risk Classifier. Such manipulation leads to improper input validation. Local access is required to approach this attack. The exploit is publicly available and might be used. Upgrading to version 0.8.2 is recommended to address this issue. The name of the patch is de582316ae62fee59bbf523718b33b698b1799fd. Upgrading the affected component is recommended.",
+      "id": "CVE-2026-138363",
+      "published": "2026-11-30T03:17:28.983",
+      "description": "A flaw has been found in Open5GS 2.8.0. The affected element is the function pcf_metrics_inst_by_slice_add of the file src/pcf/metrics.c of the component PCF. This manipulation of the argument allowedSnssais causes resource consumption. Remote exploitation of the attack is possible. The exploit has been published and may be used. Patch name: 48c0cc03740f1c36e5d868c94d21774a86bd8512. Applying a patch is the recommended action to fix this issue.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-40558",
-      "published": "2026-11-29T23:17:02.033",
-      "description": "Net::FTP versions before 3.17 for Perl connect the passive data channel to the address named in the server's PASV reply.\n\nThe pasv method uses the IP address from the server's 227 reply for the data connection and never compares it with the control connection's peer.\n\nA malicious FTP server can make the client open TCP connections to arbitrary hosts and ports, including internal addresses reachable only from the client.",
-      "severity": "MEDIUM",
-      "score": 5.3
+      "id": "CVE-2025-33851",
+      "published": "2026-11-30T04:17:04.453",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-138315",
-      "published": "2026-11-29T22:18:15.447",
-      "description": "A vulnerability has been found in CodeAstro Student Management System 1.0.1. This affects an unknown part of the file sms/api.py of the component REST API. The manipulation of the argument student leads to authorization bypass. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2025-33852",
+      "published": "2026-11-30T04:17:05.183",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-124291",
-      "published": "2026-11-30T00:17:57.647",
-      "description": "Net::Server::Proto::SSL versions through 2.018 for Perl allow clients to hold server processes indefinitely via a TLS handshake that has no timeout and runs before allow/deny checks.\n\nThe handshake runs in post_accept, before the client address is read and the allow/deny rules are applied. The listening socket is created without a timeout, so the handshake blocks until the client speaks. A failed handshake dies, and nothing in the server loop catches it without re-throwing it.\n\nA remote client, including one the allow/deny rules reject, can hold a server process with an idle connection, so enough idle connections stop the server from answering. A client that sends plaintext ends a PreFork child process, or stops a Single server.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2025-33853",
+      "published": "2026-11-30T04:17:05.250",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-138443",
-      "published": "2026-11-29T23:17:01.557",
-      "description": "uvwt agentdock through 1.2.0 contains a missing authentication vulnerability in the GET /context endpoint that allows attackers to read the capability index without Host or Origin validation. Attackers can use DNS rebinding against default tokenless loopback setups or reach exposed tunnels to disclose filesystem paths, plugin inventory, and memory metadata.",
-      "severity": "LOW",
-      "score": 3.1
+      "id": "CVE-2025-33854",
+      "published": "2026-11-30T04:17:05.317",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33855",
+      "published": "2026-11-30T04:17:05.377",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33856",
+      "published": "2026-11-30T04:17:05.447",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33857",
+      "published": "2026-11-30T04:17:05.503",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33858",
+      "published": "2026-11-30T04:17:05.567",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33859",
+      "published": "2026-11-30T04:17:05.630",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33860",
+      "published": "2026-11-30T04:17:05.693",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33861",
+      "published": "2026-11-30T04:17:05.757",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33862",
+      "published": "2026-11-30T04:17:05.820",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33863",
+      "published": "2026-11-30T04:17:05.873",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33864",
+      "published": "2026-11-30T04:17:05.930",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2025-33865",
+      "published": "2026-11-30T04:17:05.993",
+      "description": "Rejected reason: Rejected via bulk action",
+      "severity": "UNKNOWN",
+      "score": null
     }
   ]
 }
