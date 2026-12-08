@@ -1,145 +1,145 @@
 {
-  "totalResults": 4940,
+  "totalResults": 5188,
   "items": [
     {
-      "id": "CVE-2026-140040",
-      "published": "2026-12-01T04:17:20.420",
-      "description": "A vulnerability was detected in WAVLINK WL-WN530BE1-A M30BE1_V251117. The affected element is the function port_forward of the file /protocol.csp of the component ioos. Performing a manipulation of the argument Name results in os command injection. Remote exploitation of the attack is possible. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "severity": "CRITICAL",
-      "score": 9.9
-    },
-    {
-      "id": "CVE-2026-140042",
-      "published": "2026-12-01T05:18:40.367",
-      "description": "A vulnerability has been found in WAVLINK WL-WN530BE1-A M30BE1_V251117. This affects the function FUN_0001f94c of the file /protocol.csp of the component ioos. The manipulation of the argument device_name leads to stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "severity": "CRITICAL",
-      "score": 9.9
-    },
-    {
-      "id": "CVE-2026-140041",
-      "published": "2026-12-01T04:17:20.630",
-      "description": "A flaw has been found in WAVLINK WL-WN530BE1-A M30BE1_V251117. The impacted element is the function FUN_0001f94c of the file /protocol.csp of the component ioos. Executing a manipulation of the argument mac can lead to os command injection. It is possible to launch the attack on the local host. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-135485",
+      "published": "2026-12-01T16:18:15.200",
+      "description": "Comodo Internet Security through 13.0.0.8190 with Cleaning Essentials or Kill Switch installed contains a local privilege escalation vulnerability in the ccekrnl.sys kernel driver (all versions before 13.0.1.8194, shipped as ccekrnl.dat), which creates the \\Device\\CCEKrnl device without a security descriptor and exposes IOCTL 0x22e01f, which calls ZwOpenProcess from kernel mode with a caller-supplied process ID and access mask and returns the handle to the caller. Any authenticated local user can open the device and obtain a PROCESS_ALL_ACCESS handle to any process, bypassing all access checks including Protected Process Light. An attacker can use the returned handle to terminate any process on the system, including PPL-protected security software such as antivirus and EDR agents, by calling NtTerminateProcess. The same handle also enables full privilege escalation to SYSTEM, for example through parent process spoofing. The vulnerability is fixed in Comodo Internet Security 13.0.1.8194 (ccekrnl.sys 13.0.1.8194). The affected component was also shipped in Xcitium Client Security, from which it was removed by November 5, 2026, and the signed vulnerable driver can be loaded on other Windows hosts.",
       "severity": "HIGH",
-      "score": 8.8
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-119001",
-      "published": "2026-12-01T04:17:18.313",
-      "description": "OOB write vulnerability in the image processing module. Impact: Successful exploitation of this vulnerability may affect availability.",
+      "id": "CVE-2026-104015",
+      "published": "2026-12-01T16:18:06.827",
+      "description": "In jackson-dataformat-avro, decodeBytes() in both the default native decoder (JacksonAvroParserImpl) and the Apache-decoder variant (ApacheAvroParserImpl) allocates a byte[] directly from the attacker-controlled length prefix of an Avro bytes value, without checking it against the remaining input or any limit. A payload of about 5 bytes can force an allocation of up to about 2 GB before any data is read, causing an OutOfMemoryError and denial of service. Decimal fields decoded through decodeBytesDecimal are affected the same way. This affects com.fasterxml.jackson.dataformat:jackson-dataformat-avro 2.9.0 through 2.18.11, 2.19.0 through 2.21.7 and 2.22.0 through 2.22.3, and tools.jackson.dataformat:jackson-dataformat-avro 3.0.0 through 3.1.7 and 3.2.0 through 3.2.3. It is fixed in 2.18.12, 2.21.8, 2.22.4, 3.1.8 and 3.2.4.",
       "severity": "HIGH",
-      "score": 8.4
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-119002",
-      "published": "2026-12-01T04:17:18.437",
-      "description": "OOB read vulnerability in the image processing module. Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
+      "id": "CVE-2026-104017",
+      "published": "2026-12-01T16:18:06.983",
+      "description": "In jackson-dataformat-protobuf, ProtobufParser._finishBytes() allocates a byte[] from the attacker-controlled length prefix of a length-delimited bytes field before reading the body, without checking the length against the remaining input or the enclosing message. A message of about 6 bytes can force an allocation of about 2 GB, causing an OutOfMemoryError that escapes the parser and crashes the request thread (denial of service). This affects com.fasterxml.jackson.dataformat:jackson-dataformat-protobuf 2.8.0 through 2.18.11, 2.19.0 through 2.21.7 and 2.22.0 through 2.22.3, and tools.jackson.dataformat:jackson-dataformat-protobuf 3.0.0 through 3.1.7 and 3.2.0 through 3.2.3. It is fixed in 2.18.12, 2.21.8, 2.22.4, 3.1.8 and 3.2.4.",
       "severity": "HIGH",
-      "score": 8.4
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-139983",
-      "published": "2026-12-01T04:17:19.927",
-      "description": "A vulnerability was identified in walinejs Waline up to 1.43.4. This issue affects some unknown processing. Such manipulation of the argument mail leads to sql injection. The attack can be executed remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
+      "id": "CVE-2026-140424",
+      "published": "2026-12-01T16:18:21.130",
+      "description": "markdownify-mcp before 1.2.0 contains a path traversal vulnerability in isWithinDirectory() that allows attackers to bypass MD_ALLOWED_PATHS and MD_SHARE_DIR restrictions. Attackers invoking local-file conversion tools directly or via prompt injection can target sibling directories sharing an allowed prefix to read files outside the allowlist.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-139984",
-      "published": "2026-12-01T04:17:20.227",
-      "description": "A weakness has been identified in walinejs Waline up to 1.43.6. The affected element is an unknown function of the component OAuth Login Callback Handler. Executing a manipulation of the argument Type can lead to improper input validation. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure.",
+      "id": "CVE-2026-140427",
+      "published": "2026-12-01T16:18:21.603",
+      "description": "Durable Workflow 2.0.0-alpha.1 before 2.46.1 contains a missing authorization vulnerability that allows worker API callers to act on tasks leased by other workers by supplying only a task id. Attackers can use task ids exposed through the poll endpoint to complete, fail, or heartbeat another worker's task, injecting their own commands into workflow runs or hijacking leases.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.1
     },
     {
-      "id": "CVE-2026-119008",
-      "published": "2026-12-01T05:18:24.623",
-      "description": "Vulnerability of improper data management in the location service module. Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
+      "id": "CVE-2026-141311",
+      "published": "2026-12-01T16:18:22.767",
+      "description": "Zr.Admin.NET before 4.0.0 contains a path traversal vulnerability that allows any authenticated user to write files outside the upload directory by supplying crafted fileName and fileDir parameters to /common/UploadFile. Attackers can use parent-directory segments or rooted paths to write or overwrite files anywhere the process can write, including the static web root.",
+      "severity": "HIGH",
+      "score": 7.1
+    },
+    {
+      "id": "CVE-2026-140425",
+      "published": "2026-12-01T16:18:21.290",
+      "description": "Hermes Agent 0.16.0 before 0.22.7 contains a permissive CORS and WebSocket origin check that lets other local-port pages steal the dashboard session token. Attacker content on another localhost port reads the token from GET /, opens /api/ws, calls shell.exec to run OS commands, and reads files via /api/files/download.",
+      "severity": "HIGH",
+      "score": 7
+    },
+    {
+      "id": "CVE-2026-141307",
+      "published": "2026-12-01T16:18:22.127",
+      "description": "AiSOC 7.2.0 before 24.0.1 contains an authorization bypass vulnerability that allows authenticated MSSP parent-tenant users to link other tenants' detection rules into their own rule packs by UUID. Attackers can assign the pack to a child tenant and query the effective-rules endpoint to read the foreign rule's name, body, severity and category.",
       "severity": "MEDIUM",
-      "score": 6.2
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-119007",
-      "published": "2026-12-01T05:18:24.500",
-      "description": "Race condition vulnerability in the location service module. Impact: Successful exploitation of this vulnerability will affect availability.",
+      "id": "CVE-2026-141308",
+      "published": "2026-12-01T16:18:22.287",
+      "description": "BeikeShop 1.5.6.6 through 2.0.0.32 contains an insecure direct object reference vulnerability in the Wintopay payment plugin's POST /wtp/{id} route that lets unauthenticated visitors pay for other customers' orders. Attackers can submit sequential order IDs to move victims' unpaid orders to paying or paid states, blocking the owners and sending their personal details to the gateway.",
       "severity": "MEDIUM",
-      "score": 5.9
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-119010",
-      "published": "2026-12-01T04:17:18.563",
-      "description": "Race condition vulnerability in the DSoftBus module. Impact: Successful exploitation of this vulnerability will affect availability.",
+      "id": "CVE-2026-141315",
+      "published": "2026-12-01T16:18:23.447",
+      "description": "Invidious through 2.20261114.0 contains a server-side request forgery vulnerability in the /videoplayback route that allows unauthenticated attackers to bypass host validation via an unanchored regular expression. Attackers can supply a host parameter like evil.googlevideo.com.attacker.net to make the server fetch and relay HTTPS responses from attacker-chosen hosts.",
+      "severity": "MEDIUM",
+      "score": 5.8
+    },
+    {
+      "id": "CVE-2026-140423",
+      "published": "2026-12-01T16:18:20.973",
+      "description": "Haraka before 3.4.2 contains a header injection vulnerability in plugins/auth/auth_base.js check_user() that writes failed SMTP AUTH usernames into Authentication-Results. Unauthenticated SMTP clients can inject clauses like dkim=pass, spf=pass and dmarc=pass under the server's authserv-id, spoofing authentication results for every later message in the session.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-140043",
-      "published": "2026-12-01T05:18:40.660",
-      "description": "A vulnerability was found in frangoteam FUXA up to 1.3.5. This impacts the function updateDeviceValues of the file server/runtime/index.js of the component Socket.IO Runtime. The manipulation results in denial of service. The attack may be performed from remote. The exploit has been made public and could be used. Upgrading to version 1.3.6 will fix this issue. The patch is identified as 6f8a0dfd00a23279160a8711a44940ef38ea6a3c. Upgrading the affected component is recommended.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2025-7377",
-      "published": "2026-12-01T05:18:21.350",
-      "description": "Information Exposure Vulnerability in Storage Virtualization OS.\n\nThis issue affects Hitachi Virtual Storage Platform 5100, 5500, 5100H, 5500H, 5200, 5600, 5200H, 5600H: before GUM Ver. 90-09-28/00, SVP Ver. 90-09-28/00; Hitachi Virtual Storage Platform E390, E590, E790, E990, E1090, E390H, E590H, E790H, E1090H: before GUM Ver. 93-07-27/00，SVP Ver. 93-07-27-X0/00; Hitachi Virtual Storage Platform G130, G150, G350, G370, G700, G900, F350, F370, F700, F900: before GUM Ver. 88-08-21/00, SVP Ver. 88-08-19-XX/00; Hitachi Virtual Storage Platform G100, G200, G400, G600, G800: before SVP Ver. 83-06-28-X0/00; Hitachi Virtual Storage Platform G1000, F1000, F1500: before SVP Ver. 80-06-95/00; Hitachi Virtual Storage Platform One Block 23, One Block 24, One Block 26, One Block 28: before ESM Ver. A3-04-21/00.",
-      "severity": "MEDIUM",
-      "score": 5.2
-    },
-    {
-      "id": "CVE-2026-119003",
-      "published": "2026-12-01T05:18:24.233",
-      "description": "OOB read vulnerability in the image processing module. Impact: Successful exploitation of this vulnerability may affect service confidentiality.",
-      "severity": "MEDIUM",
-      "score": 5.1
-    },
-    {
-      "id": "CVE-2026-119006",
-      "published": "2026-12-01T05:18:24.367",
-      "description": "Permission control vulnerability in the network management module. Impact: Successful exploitation of this vulnerability may affect availability.",
-      "severity": "MEDIUM",
-      "score": 5.1
-    },
-    {
-      "id": "CVE-2026-119000",
-      "published": "2026-12-01T04:17:18.160",
-      "description": "DoS vulnerability in the image codec module. Impact: Successful exploitation of this vulnerability may affect availability.",
-      "severity": "MEDIUM",
-      "score": 5
-    },
-    {
-      "id": "CVE-2026-11550",
-      "published": "2026-12-01T05:18:24.753",
-      "description": "Insertion of Sensitive Information into Log File in Hitachi Disk Array Systems.\n\nThis issue affects Hitachi Virtual Storage Platform One Block 28: before DKC MAIN A3-05-42-x0/00, ESM A3-05-42/00; Hitachi Virtual Storage Platform One Block 26: before DKC MAIN A3-05-42-x0/00, ESM A3-05-42/00; Hitachi Virtual Storage Platform One Block 24: before DKC MAIN A3-05-42-x0/00, ESM A3-05-42/00.",
+      "id": "CVE-2026-135494",
+      "published": "2026-12-01T16:18:15.353",
+      "description": "Sliver versions 1.5.27 through 1.7.9, fixed in commit cfc3f58, contain an unchecked type assertion in the multiplayer gRPC audit interceptor that allows an authenticated operator to crash the entire teamserver. The getActiveTarget function in server/transport/middleware.go asserts that the top-level Request field of each JSON-marshaled unary request is an object, but clientpb.BeaconTask.Request is a byte array that marshals to a base64 string, so a GetBeaconTaskContent or CancelBeaconTask call with a non-empty Request field triggers a panic. No interceptor recovers the panic, so the teamserver process exits, disconnecting all operators and dropping every session and beacon connection, and the request can be repeated.",
       "severity": "MEDIUM",
       "score": 4.9
     },
     {
-      "id": "CVE-2026-121475",
-      "published": "2026-12-01T04:17:19.087",
-      "description": "A flaw was found in openpgp-cert-d. When acquiring a write lock, the application opens and truncates the lock file without verifying whether it is a symbolic link (a reference pointing to another file). In environments where a certificate directory is shared among multiple users, a local attacker can replace the write lock file with a symbolic link targeting another file. When a different user subsequently updates the certificate store, the targeted file is truncated, leading to unintended data loss or corruption.",
-      "severity": "LOW",
-      "score": 3.8
+      "id": "CVE-2026-141313",
+      "published": "2026-12-01T16:18:23.113",
+      "description": "Higress 2.0.0 before 2.2.4 contains an authentication bypass vulnerability in the Go jwt-auth Wasm plugin that allows remote unauthenticated attackers to reach JWT-protected routes via a malformed Cookie header. Attackers can send the configured cookie name without an equals sign, triggering an index-out-of-range panic in findCookie that returns ActionContinue so Envoy forwards the request upstream.",
+      "severity": "MEDIUM",
+      "score": 4.8
     },
     {
-      "id": "CVE-2026-121476",
-      "published": "2026-12-01T04:17:19.243",
-      "description": "A flaw was found in openpgp-cert-d. When updating a certificate, the application opens the certificate file for writing without checking for symbolic links (symlinks). In environments where a certificate directory is shared between users, a local attacker could replace a certificate file with a symlink pointing to an arbitrary file. This can lead to unauthorized file modification, causing another user updating the certificate store to inadvertently overwrite or alter files of the attacker's choice.",
-      "severity": "LOW",
-      "score": 3.8
+      "id": "CVE-2026-140426",
+      "published": "2026-12-01T16:18:21.450",
+      "description": "Zereight gitlab-mcp 2.1.26 before 3.0.0 contains an authorization bypass vulnerability that allows restricted MCP clients to escape project allowlists via the get_ci_catalog_resource and list_ci_catalog_resources tools. Attackers can issue GraphQL queries with the server's GitLab token to enumerate instance-wide CI/CD catalog resources and read other projects' metadata, component specifications and README content.",
+      "severity": "MEDIUM",
+      "score": 4.3
     },
     {
-      "id": "CVE-2026-121477",
-      "published": "2026-12-01T04:17:19.397",
-      "description": "A flaw was found in openpgp-cert-d. When reading a certificate, the component opens and reads the certificate file without verifying whether it is a symbolic link. In an environment where a certificate directory is shared between users, a local attacker could create a symbolic link pointing to a file outside the directory. When another user reads that certificate, this can lead to unauthorized information disclosure of the targeted file's contents.",
-      "severity": "LOW",
-      "score": 3.8
+      "id": "CVE-2026-141309",
+      "published": "2026-12-01T16:18:22.457",
+      "description": "ZenTao PMS through 22.7 contains a missing authorization vulnerability in bug::edit that allows authenticated users to modify arbitrary bugs by processing POST updates before the checkBugExecutionPriv object-level check. Attackers holding the default bug edit privilege can submit crafted POST requests by bug id to overwrite fields of bugs in products and executions they do not belong to.",
+      "severity": "MEDIUM",
+      "score": 4.3
     },
     {
-      "id": "CVE-2026-121474",
-      "published": "2026-12-01T04:17:18.930",
-      "description": "A flaw was found in sequoia-net. When inserting a certificate into a Web Key Directory (WKD) or creating a policy file, the application opens and writes to destination files without checking for symbolic links. In environments where certificate directories are shared between users, a local attacker could create a symbolic link, causing another user updating the certificate store to overwrite or truncate arbitrary files.",
+      "id": "CVE-2026-141310",
+      "published": "2026-12-01T16:18:22.617",
+      "description": "ZenTao PMS through 22.7 contains a missing authorization vulnerability in bug::view that allows authenticated users to read bugs of private products they cannot access. Because bugZen::checkBugExecutionPriv returns true for product-level bugs without checking product membership, attackers can request bug ids to disclose full bug contents.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-141312",
+      "published": "2026-12-01T16:18:22.940",
+      "description": "Zr.Admin.NET through 4.0.0 contains a missing authorization vulnerability that allows any authenticated back-office user to access user and role data because GetExcludeUsers and role GetInfo lack the ActionPermissionFilter attribute. Attackers can page through /system/userRole/GetExcludeUsers and iterate roleId on /system/role/{roleId} to harvest user emails, phone numbers, login IPs, and role menu permissions.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-141314",
+      "published": "2026-12-01T16:18:23.297",
+      "description": "Zephyr Project Manager before 3.3.301 contains an insecure direct object reference vulnerability in the get_project() and getProjectPanelHTML() handlers that lets authenticated users read projects without access checks. Attackers with Contributor-level access can submit sequential project_id values with the zpm_nonce to enumerate private projects, exposing descriptions, team members, comments and attachments.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-110729",
+      "published": "2026-12-01T16:18:08.440",
+      "description": "In jackson-core 3.2.0 through 3.2.3, the non-blocking (async) JSON parser does not check the length of a hexadecimal number when an input chunk ends in the middle of it. The fix for CVE-2026-18401 (GHSA-72hv-8253-57qq) added a maxNumberLength check at the chunk-boundary yield points for integer, fraction and exponent digits, but missed _finishHexDigits(). When JsonReadFeature.ALLOW_HEXADECIMAL_NUMBERS is enabled (it is off by default), a hex literal split across input chunks can grow past StreamReadConstraints.maxNumberLength before a later check rejects it, which allows limited excess memory use. This affects tools.jackson.core:jackson-core 3.2.0 through 3.2.3 and is fixed in 3.2.4. Jackson 2.x and 3.0 and 3.1 are not affected, as they do not support hexadecimal numbers.",
       "severity": "LOW",
-      "score": 3.3
+      "score": 3.7
+    },
+    {
+      "id": "CVE-2026-140013",
+      "published": "2026-12-01T16:18:17.040",
+      "description": "Rejected reason: Further research determined the issue is not a vulnerability.",
+      "severity": "UNKNOWN",
+      "score": null
     }
   ]
 }
