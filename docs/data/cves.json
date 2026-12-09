@@ -1,143 +1,143 @@
 {
-  "totalResults": 5188,
+  "totalResults": 6719,
   "items": [
     {
-      "id": "CVE-2026-135485",
-      "published": "2026-12-01T16:18:15.200",
-      "description": "Comodo Internet Security through 13.0.0.8190 with Cleaning Essentials or Kill Switch installed contains a local privilege escalation vulnerability in the ccekrnl.sys kernel driver (all versions before 13.0.1.8194, shipped as ccekrnl.dat), which creates the \\Device\\CCEKrnl device without a security descriptor and exposes IOCTL 0x22e01f, which calls ZwOpenProcess from kernel mode with a caller-supplied process ID and access mask and returns the handle to the caller. Any authenticated local user can open the device and obtain a PROCESS_ALL_ACCESS handle to any process, bypassing all access checks including Protected Process Light. An attacker can use the returned handle to terminate any process on the system, including PPL-protected security software such as antivirus and EDR agents, by calling NtTerminateProcess. The same handle also enables full privilege escalation to SYSTEM, for example through parent process spoofing. The vulnerability is fixed in Comodo Internet Security 13.0.1.8194 (ccekrnl.sys 13.0.1.8194). The affected component was also shipped in Xcitium Client Security, from which it was removed by November 5, 2026, and the signed vulnerable driver can be loaded on other Windows hosts.",
+      "id": "CVE-2026-119067",
+      "published": "2026-12-02T03:16:46.740",
+      "description": "The Uploadcare File Uploader and Adaptive Delivery plugin for WordPress is vulnerable to Arbitrary File Upload in versions up to, and including, 3.1.0. This is due to missing capability checks on the Uploadcare attachment-registration and cloud-to-local transfer actions. This makes it possible for authenticated attackers, with Subscriber-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-141591",
+      "published": "2026-12-02T02:17:42.013",
+      "description": "mcp-fetch-server 1.1.0 before 1.2.0 contains a server-side request forgery vulnerability in validateUrl and validateResolvedIp that fails to block IPv4-mapped IPv6 addresses. Attackers controlling URLs passed to fetch tools can use hex-form IPv6 literals, trailing-dot localhost, or *.localhost names to reach loopback services, internal hosts, and cloud metadata endpoints.",
+      "severity": "HIGH",
+      "score": 8.6
+    },
+    {
+      "id": "CVE-2026-141599",
+      "published": "2026-12-02T02:17:43.357",
+      "description": "Trigger.dev 4.5.1 before 4.8.10 contains an improper authorization vulnerability in the /resources/taskruns/:runParam/debug loader that discloses plaintext environment API keys to organization members. Members who know a run ID can obtain root and parent environment API keys, including other members' development environments, to read and write through that environment's API.",
+      "severity": "HIGH",
+      "score": 8.3
+    },
+    {
+      "id": "CVE-2026-141590",
+      "published": "2026-12-02T02:17:41.803",
+      "description": "LimeSurvey 6.16.0 before 7.10.0 contains an authorization bypass vulnerability in the participant table restore function of Tokens.php that allows authenticated users to copy other surveys' participant tables. Attackers can post restoretable=Y with oldtable set to tokens_<victim survey id> to steal names, emails, attributes and valid access tokens for submitting responses.",
+      "severity": "HIGH",
+      "score": 8.1
+    },
+    {
+      "id": "CVE-2026-141592",
+      "published": "2026-12-02T02:17:42.177",
+      "description": "Kangas before 2.4.12 contains an eval injection vulnerability that allows attackers to execute Python code by embedding malicious .show() arguments in DataGrid About text. Attackers can distribute crafted .datagrid files whose About text or filter expressions escape the replaced __builtins__ sandbox via attribute traversal in parse_args_kwargs(), running code as the Kangas server process.",
       "severity": "HIGH",
       "score": 7.8
     },
     {
-      "id": "CVE-2026-104015",
-      "published": "2026-12-01T16:18:06.827",
-      "description": "In jackson-dataformat-avro, decodeBytes() in both the default native decoder (JacksonAvroParserImpl) and the Apache-decoder variant (ApacheAvroParserImpl) allocates a byte[] directly from the attacker-controlled length prefix of an Avro bytes value, without checking it against the remaining input or any limit. A payload of about 5 bytes can force an allocation of up to about 2 GB before any data is read, causing an OutOfMemoryError and denial of service. Decimal fields decoded through decodeBytesDecimal are affected the same way. This affects com.fasterxml.jackson.dataformat:jackson-dataformat-avro 2.9.0 through 2.18.11, 2.19.0 through 2.21.7 and 2.22.0 through 2.22.3, and tools.jackson.dataformat:jackson-dataformat-avro 3.0.0 through 3.1.7 and 3.2.0 through 3.2.3. It is fixed in 2.18.12, 2.21.8, 2.22.4, 3.1.8 and 3.2.4.",
+      "id": "CVE-2026-141593",
+      "published": "2026-12-02T02:17:42.337",
+      "description": "HENDRICS 6.0 through 8.5.1 contains an eval injection vulnerability in read_from_netcdf() in hendrics/io.py that passes NetCDF boolean string values to eval(). Attackers can craft a .nc file whose variable value is \"__bool__\" followed by a Python expression to execute code when users load it via load_data(), load_events(), or HEN* tools.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-141594",
+      "published": "2026-12-02T02:17:42.490",
+      "description": "kafe2 through 2.11.0 contains an unsafe deserialization vulnerability in YamlReaderMixin that allows attackers to execute Python code by supplying crafted YAML fit or data files. Attackers can embed python/object/apply tags parsed by yaml.load() via kafe2go or from_file() to run code with the victim's privileges.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-141595",
+      "published": "2026-12-02T02:17:42.647",
+      "description": "libexpat through 2.11.0 contains a denial of service vulnerability in storeAtts() in lib/xmlparse.c that scans valueless default attribute declarations for every start tag. Attackers can supply XML with an internal DTD declaring many #IMPLIED attributes for one element followed by many start tags, causing quadratic CPU consumption.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-104017",
-      "published": "2026-12-01T16:18:06.983",
-      "description": "In jackson-dataformat-protobuf, ProtobufParser._finishBytes() allocates a byte[] from the attacker-controlled length prefix of a length-delimited bytes field before reading the body, without checking the length against the remaining input or the enclosing message. A message of about 6 bytes can force an allocation of about 2 GB, causing an OutOfMemoryError that escapes the parser and crashes the request thread (denial of service). This affects com.fasterxml.jackson.dataformat:jackson-dataformat-protobuf 2.8.0 through 2.18.11, 2.19.0 through 2.21.7 and 2.22.0 through 2.22.3, and tools.jackson.dataformat:jackson-dataformat-protobuf 3.0.0 through 3.1.7 and 3.2.0 through 3.2.3. It is fixed in 2.18.12, 2.21.8, 2.22.4, 3.1.8 and 3.2.4.",
+      "id": "CVE-2026-141600",
+      "published": "2026-12-02T02:17:43.530",
+      "description": "CyberPanel 2.4.2 before 3.0.12 contains an OS command injection vulnerability in the AI Scanner worker file API in aiScanner/api.py that allows holders of a scan file-access token or scanner API key to execute shell commands. Attackers can supply a path containing double quotes and command substitution to the list, content, or file handlers, bypassing secure_path_check and running commands as the website's Linux user.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-140424",
-      "published": "2026-12-01T16:18:21.130",
-      "description": "markdownify-mcp before 1.2.0 contains a path traversal vulnerability in isWithinDirectory() that allows attackers to bypass MD_ALLOWED_PATHS and MD_SHARE_DIR restrictions. Attackers invoking local-file conversion tools directly or via prompt injection can target sibling directories sharing an allowed prefix to read files outside the allowlist.",
+      "id": "CVE-2026-116526",
+      "published": "2026-12-02T03:16:46.420",
+      "description": "The Open Links In New Tab plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment_content (href attribute of an <a> tag)' parameter in all versions up to, and including, 1.2.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Comment moderation serves as a soft barrier on default WordPress installations, as a first-time attacker comment requires admin approval before the payload is served to visitors; however, subsequent comments from the same approved commenter and sites configured for auto-approval are exploitable without any administrative action.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-140427",
-      "published": "2026-12-01T16:18:21.603",
-      "description": "Durable Workflow 2.0.0-alpha.1 before 2.46.1 contains a missing authorization vulnerability that allows worker API callers to act on tasks leased by other workers by supplying only a task id. Attackers can use task ids exposed through the poll endpoint to complete, fail, or heartbeat another worker's task, injecting their own commands into workflow runs or hijacking leases.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-141311",
-      "published": "2026-12-01T16:18:22.767",
-      "description": "Zr.Admin.NET before 4.0.0 contains a path traversal vulnerability that allows any authenticated user to write files outside the upload directory by supplying crafted fileName and fileDir parameters to /common/UploadFile. Attackers can use parent-directory segments or rooted paths to write or overwrite files anywhere the process can write, including the static web root.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-140425",
-      "published": "2026-12-01T16:18:21.290",
-      "description": "Hermes Agent 0.16.0 before 0.22.7 contains a permissive CORS and WebSocket origin check that lets other local-port pages steal the dashboard session token. Attacker content on another localhost port reads the token from GET /, opens /api/ws, calls shell.exec to run OS commands, and reads files via /api/files/download.",
-      "severity": "HIGH",
-      "score": 7
-    },
-    {
-      "id": "CVE-2026-141307",
-      "published": "2026-12-01T16:18:22.127",
-      "description": "AiSOC 7.2.0 before 24.0.1 contains an authorization bypass vulnerability that allows authenticated MSSP parent-tenant users to link other tenants' detection rules into their own rule packs by UUID. Attackers can assign the pack to a child tenant and query the effective-rules endpoint to read the foreign rule's name, body, severity and category.",
+      "id": "CVE-2026-109591",
+      "published": "2026-12-02T03:16:45.263",
+      "description": "The Ultimate WordPress Auction plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'wdm-image-1' parameter in all versions up to, and including, 4.3.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The extension gate can be bypassed by appending a recognized image extension such as '.jpg' to the payload, and the broken wdm_get_mime_type() function means only the file-extension check stands between the stored value and the DOM sink, while the self-referential nonces in the rendering path provide no real authentication barrier.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-141308",
-      "published": "2026-12-01T16:18:22.287",
-      "description": "BeikeShop 1.5.6.6 through 2.0.0.32 contains an insecure direct object reference vulnerability in the Wintopay payment plugin's POST /wtp/{id} route that lets unauthenticated visitors pay for other customers' orders. Attackers can submit sequential order IDs to move victims' unpaid orders to paying or paid states, blocking the owners and sending their personal details to the gateway.",
+      "id": "CVE-2026-116529",
+      "published": "2026-12-02T03:16:46.580",
+      "description": "The WP Typograph Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.3.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by unauthenticated attackers because the plugin replaces WordPress's default comment_text filter chain — including the core make_clickable function that applies esc_url — with its own unescaped handler, and WordPress's comment-save sanitization does not strip the embedded double-quote characters that enable attribute breakout.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-141315",
-      "published": "2026-12-01T16:18:23.447",
-      "description": "Invidious through 2.20261114.0 contains a server-side request forgery vulnerability in the /videoplayback route that allows unauthenticated attackers to bypass host validation via an unanchored regular expression. Attackers can supply a host parameter like evil.googlevideo.com.attacker.net to make the server fetch and relay HTTPS responses from attacker-chosen hosts.",
+      "id": "CVE-2026-141596",
+      "published": "2026-12-02T02:17:42.857",
+      "description": "libexpat through 2.11.0 contains a NULL pointer dereference vulnerability in doContent() in lib/xmlparse.c that mishandles parser suspension inside CDATA sections within internal general entities. Attackers can supply a crafted XML document to applications whose handlers suspend the parser inside the CDATA section, corrupting parser state and causing a crash.",
       "severity": "MEDIUM",
-      "score": 5.8
+      "score": 5.9
     },
     {
-      "id": "CVE-2026-140423",
-      "published": "2026-12-01T16:18:20.973",
-      "description": "Haraka before 3.4.2 contains a header injection vulnerability in plugins/auth/auth_base.js check_user() that writes failed SMTP AUTH usernames into Authentication-Results. Unauthenticated SMTP clients can inject clauses like dkim=pass, spf=pass and dmarc=pass under the server's authserv-id, spoofing authentication results for every later message in the session.",
+      "id": "CVE-2026-141598",
+      "published": "2026-12-02T02:17:43.200",
+      "description": "wcmatch before 13.0 contains a regular expression denial of service vulnerability that allows attackers to exhaust CPU by matching paths against patterns with three or more globstar segments. Attackers can supply a few KB of non-matching path to glob.globmatch, glob.globfilter, glob.compile matchers or pathlib.PurePath.globmatch, triggering roughly O(n^k) backtracking that consumes a CPU core for minutes.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-141601",
+      "published": "2026-12-02T02:17:43.700",
+      "description": "Snarkdown through 2.0.0 contains a denial of service vulnerability in parse() in src/index.js that rescans the entire accumulated HTML output for each link. Attackers can supply crafted Markdown with many links or deeply nested '[' brackets to cause quadratic processing time, blocking the JavaScript event loop.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-135494",
-      "published": "2026-12-01T16:18:15.353",
-      "description": "Sliver versions 1.5.27 through 1.7.9, fixed in commit cfc3f58, contain an unchecked type assertion in the multiplayer gRPC audit interceptor that allows an authenticated operator to crash the entire teamserver. The getActiveTarget function in server/transport/middleware.go asserts that the top-level Request field of each JSON-marshaled unary request is an object, but clientpb.BeaconTask.Request is a byte array that marshals to a base64 string, so a GetBeaconTaskContent or CancelBeaconTask call with a non-empty Request field triggers a panic. No interceptor recovers the panic, so the teamserver process exits, disconnecting all operators and dropping every session and beacon connection, and the request can be repeated.",
-      "severity": "MEDIUM",
-      "score": 4.9
-    },
-    {
-      "id": "CVE-2026-141313",
-      "published": "2026-12-01T16:18:23.113",
-      "description": "Higress 2.0.0 before 2.2.4 contains an authentication bypass vulnerability in the Go jwt-auth Wasm plugin that allows remote unauthenticated attackers to reach JWT-protected routes via a malformed Cookie header. Attackers can send the configured cookie name without an equals sign, triggering an index-out-of-range panic in findCookie that returns ActionContinue so Envoy forwards the request upstream.",
+      "id": "CVE-2026-141597",
+      "published": "2026-12-02T02:17:43.027",
+      "description": "Typemill 2.24.0 before 2.28.1 contains a stored cross-site scripting vulnerability that allows users with the manager role to inject script through the authpagerightcontent setting rendered unsafely by the markdown() Twig function. Attackers can submit markdown link attribute blocks with event-handler attributes via the settings API to execute script in browsers of login page visitors, including administrators.",
       "severity": "MEDIUM",
       "score": 4.8
     },
     {
-      "id": "CVE-2026-140426",
-      "published": "2026-12-01T16:18:21.450",
-      "description": "Zereight gitlab-mcp 2.1.26 before 3.0.0 contains an authorization bypass vulnerability that allows restricted MCP clients to escape project allowlists via the get_ci_catalog_resource and list_ci_catalog_resources tools. Attackers can issue GraphQL queries with the server's GitLab token to enumerate instance-wide CI/CD catalog resources and read other projects' metadata, component specifications and README content.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-122995",
+      "published": "2026-12-02T02:17:39.903",
+      "description": "Use of hard-coded cryptographic key in ASUS Tinker Board 3N firmware: cryptographic key material used for the device’s SSH server identity is embedded in the firmware and is shared by devices running this firmware. An attacker who obtains this key material can impersonate the device’s SSH server to clients that rely on its host identity.\n\n\nRefer to the '\nSecurity Update for ASUS Tinker Board 3N  ' section on the ASUS Security Advisory for more information.",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-141309",
-      "published": "2026-12-01T16:18:22.457",
-      "description": "ZenTao PMS through 22.7 contains a missing authorization vulnerability in bug::edit that allows authenticated users to modify arbitrary bugs by processing POST updates before the checkBugExecutionPriv object-level check. Attackers holding the default bug edit privilege can submit crafted POST requests by bug id to overwrite fields of bugs in products and executions they do not belong to.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-122998",
+      "published": "2026-12-02T02:17:41.530",
+      "description": "An improper verification of source of a communication channel vulnerability in ASUS System Control Interface v3 and System Control Interface  , allows a local, low-privileged user to be accepted as a trusted caller and gain access to restricted RPC commands. Through this trusted channel, the user can reach the package-update RPC handler and execute arbitrary commands with SYSTEM privileges via a crafted package file name.\n\nRefer to the '\nSecurity Update for ASUS System Control Interface  ' section on the ASUS Security Advisory for more information.",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-141310",
-      "published": "2026-12-01T16:18:22.617",
-      "description": "ZenTao PMS through 22.7 contains a missing authorization vulnerability in bug::view that allows authenticated users to read bugs of private products they cannot access. Because bugZen::checkBugExecutionPriv returns true for product-level bugs without checking product membership, attackers can request bug ids to disclose full bug contents.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-124614",
+      "published": "2026-12-02T02:17:41.670",
+      "description": "Stack-based Buffer Overflow in ASUS Router firmware allows an unauthenticated user on the adjacent network to cause a denial of service via a crafted UDP packet sent to a specific port.  \nRefer to the ' Security Update for ASUS Router Firmware ' section on the ASUS Security Advisory for more information.",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-141312",
-      "published": "2026-12-01T16:18:22.940",
-      "description": "Zr.Admin.NET through 4.0.0 contains a missing authorization vulnerability that allows any authenticated back-office user to access user and role data because GetExcludeUsers and role GetInfo lack the ActionPermissionFilter attribute. Attackers can page through /system/userRole/GetExcludeUsers and iterate roleId on /system/role/{roleId} to harvest user emails, phone numbers, login IPs, and role menu permissions.",
-      "severity": "MEDIUM",
-      "score": 4.3
-    },
-    {
-      "id": "CVE-2026-141314",
-      "published": "2026-12-01T16:18:23.297",
-      "description": "Zephyr Project Manager before 3.3.301 contains an insecure direct object reference vulnerability in the get_project() and getProjectPanelHTML() handlers that lets authenticated users read projects without access checks. Attackers with Contributor-level access can submit sequential project_id values with the zpm_nonce to enumerate private projects, exposing descriptions, team members, comments and attachments.",
-      "severity": "MEDIUM",
-      "score": 4.3
-    },
-    {
-      "id": "CVE-2026-110729",
-      "published": "2026-12-01T16:18:08.440",
-      "description": "In jackson-core 3.2.0 through 3.2.3, the non-blocking (async) JSON parser does not check the length of a hexadecimal number when an input chunk ends in the middle of it. The fix for CVE-2026-18401 (GHSA-72hv-8253-57qq) added a maxNumberLength check at the chunk-boundary yield points for integer, fraction and exponent digits, but missed _finishHexDigits(). When JsonReadFeature.ALLOW_HEXADECIMAL_NUMBERS is enabled (it is off by default), a hex literal split across input chunks can grow past StreamReadConstraints.maxNumberLength before a later check rejects it, which allows limited excess memory use. This affects tools.jackson.core:jackson-core 3.2.0 through 3.2.3 and is fixed in 3.2.4. Jackson 2.x and 3.0 and 3.1 are not affected, as they do not support hexadecimal numbers.",
-      "severity": "LOW",
-      "score": 3.7
-    },
-    {
-      "id": "CVE-2026-140013",
-      "published": "2026-12-01T16:18:17.040",
-      "description": "Rejected reason: Further research determined the issue is not a vulnerability.",
+      "id": "CVE-2026-16688",
+      "published": "2026-12-02T02:17:43.850",
+      "description": "Missing\nAuthentication for Critical Function in certain ASUS router firmware allows an\nunauthenticated adjacent attacker to modify internal router files via an HTTP\nrequest, which can cause device names to be displayed incorrectly.\nRefer to the ' Security Update for ASUS Router Firmware ' section on the ASUS Security Advisory for more information.",
       "severity": "UNKNOWN",
       "score": null
     }
