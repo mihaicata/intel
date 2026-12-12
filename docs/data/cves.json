@@ -1,145 +1,145 @@
 {
-  "totalResults": 6673,
+  "totalResults": 6375,
   "items": [
     {
-      "id": "CVE-2026-89272",
-      "published": "2026-12-05T06:16:43.523",
-      "description": "The WP-BusinessDirectory  WordPress plugin through 4.0.2 does not perform authorization or nonce checks on one of its request handlers and does not sanitise request input used in a SQL statement, allowing unauthenticated attackers to reassign ownership of business listings and to extract sensitive data from the database via SQL injection.",
-      "severity": "CRITICAL",
-      "score": 9.3
-    },
-    {
-      "id": "CVE-2026-116527",
-      "published": "2026-12-05T06:16:42.497",
-      "description": "The A2Reviews WordPress plugin before 1.3.0 does not properly verify authorization on its bootstrap command, relying on a signature derived from public information and an authorization code that is empty or absent in the default state, allowing unauthenticated attackers to create a WooCommerce REST API key with read and write access bound to an administrator.",
+      "id": "CVE-2026-125429",
+      "published": "2026-12-05T23:18:30.630",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify.\n\nThe signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data followed by the signature's own trailer, so a user ID certification, subkey binding, direct key or revocation signature verifies over a document consisting of the key and user ID material it covers.\n\nAn attacker holding any signature a key has issued, such as the self-certification on a published key, can pair it with that document, and verify reports a valid signature by the key.",
       "severity": "CRITICAL",
       "score": 9.1
     },
     {
-      "id": "CVE-2026-123045",
-      "published": "2026-12-05T06:16:42.587",
-      "description": "The Mori Chatbot WordPress plugin before 3.7.4 does not correctly restrict a REST API authentication filter, disabling WordPress's REST nonce protection for the whole site and allowing unauthenticated attackers to perform any cookie-authenticated REST action, including creating a new administrator account, by tricking a logged-in administrator into opening a crafted page (CSRF).",
+      "id": "CVE-2026-134727",
+      "published": "2026-12-05T23:18:32.223",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected.\n\nWhether the plaintext is checked against a modification detection code is decided by the type of the encrypted data packet in the message. A Symmetrically Encrypted Data packet carries none, and decrypt, and handle which calls it, accept one with no option to require the code. encrypt produces this packet type unless MDC is set.\n\nAn attacker who can alter a message before it is decrypted can flip chosen bits of the plaintext, as the data is encrypted in CFB mode, and the caller gets the changed plaintext with no error.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-137701",
+      "published": "2026-12-06T00:17:24.963",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a user ID as the signer without checking its self-certification, so a rewritten user ID names the signer of a genuine signature.\n\nA key block's primary user ID is the first user ID packet in the block, whatever it says. A user ID is tied to the key by a certification signature the primary key makes over both, and nothing checks for one. verify returns the primary user ID as its result for a good signature, and sign, encrypt and decrypt attach it to the key as its owner.\n\nAn attacker who can change a keyring file or supply a key block for import can rewrite a key's user ID without touching key material, and a genuine signature by that key then verifies with the attacker's text returned as the signer.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-145581",
+      "published": "2026-12-06T01:18:10.153",
+      "description": "Dockhand before 1.0.43 contains a missing authorization vulnerability in the server.js WebSocket terminal handler that allows low-privilege users to bypass the containers:exec permission check. Attackers with any environment role can open a WebSocket upgrade to /api/containers/{id}/exec with user=root to obtain an interactive root shell inside containers.",
       "severity": "HIGH",
       "score": 8.8
     },
     {
-      "id": "CVE-2026-89273",
-      "published": "2026-12-05T06:16:43.617",
-      "description": "The WP-BusinessDirectory  WordPress plugin through 4.0.2 does not sanitise and escape a parameter before using it in a SQL query, allowing unauthenticated attackers to append additional SQL queries and extract sensitive information from the database.",
+      "id": "CVE-2026-145578",
+      "published": "2026-12-06T01:18:09.620",
+      "description": "Dockhand from 1.0.18 before 1.0.50 contains a command injection vulnerability that allows non-administrator users to execute shell commands by crafting Docker network names evaluated by the self-update helper. In the Enterprise edition, users granted networks:create and networks:connect can attach a malicious network to the Dockhand container, executing commands with Docker socket access when an administrator runs self-update.",
       "severity": "HIGH",
-      "score": 8.6
+      "score": 8
     },
     {
-      "id": "CVE-2026-92988",
-      "published": "2026-12-05T06:16:43.710",
-      "description": "The SendPress Newsletters WordPress plugin through 1.26.1.20 does not sanitise a value taken from an unauthenticated request before using it in a SQL query, allowing unauthenticated attackers to extract data from the database through SQL injection.",
+      "id": "CVE-2026-107442",
+      "published": "2026-12-05T23:18:27.367",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress.\n\nA compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in it is parsed. Both handle and verify inflate a leading compressed packet before any signature is checked. After decryption, decrypt inflates one too, and with public-key encryption anyone holding the recipient's public key can produce a message that decrypts.\n\nA remote attacker who supplies a message to handle, verify or decrypt can exhaust the process's memory with a small packet.",
       "severity": "HIGH",
-      "score": 8.6
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-144912",
-      "published": "2026-12-05T07:17:32.340",
-      "description": "A vulnerability was detected in SourceCodester Online Clothing Store 1.0. This vulnerability affects unknown code of the file check.php. Performing a manipulation of the argument hello results in sql injection. The attack is possible to be carried out remotely. The exploit is now public and may be used.",
+      "id": "CVE-2026-134622",
+      "published": "2026-12-05T23:18:32.120",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify.\n\nfind_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the full 8-byte key ID has no match. The key server lookup cuts the key ID to its last 4 bytes before querying and takes the first key returned. No lookup compares a fingerprint.\n\nencrypt treats a Recipients entry of 8 hex digits as a 4-byte key ID and encrypts to every key in the keyring whose ID ends in those bytes. verify fetches the signer's key from the key server by its last 4 bytes when AutoKeyRetrieve is set and the keyring has no match.\n\nAn attacker who places a key with a colliding 32-bit key ID in the keyring or on the key server in use gets a copy of each message encrypted to the short ID, and has signatures made with that key reported valid under a user ID of their choosing.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-116760",
-      "published": "2026-12-05T09:17:10.273",
-      "description": "The The Plus Addons for Elementor – Mega Menu, Header Footer, Post Grid, AI Widgets & Templates plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'replytocom' parameter in all versions up to, and including, 6.6.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The attacker-supplied payload is stored unauthenticated by exploiting WordPress core's pingback auto-approval mechanism, which allows a crafted XML-RPC pingback to persist a format-specifier-bearing string as the comment_author field without any capability check or nonce verification.",
+      "id": "CVE-2026-134728",
+      "published": "2026-12-05T23:18:32.333",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner.\n\nA key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key by a binding signature the primary key makes over both, and nothing checks for one. key_by_id, signing_key and encrypting_key return such a subkey, and find_keyblock_by_keyid matches a key block through it.\n\nAn attacker who can change a keyring file or a key server's response can add a subkey of their own to another key block. A message signed with it then verifies as signed by that key's owner, and a message encrypted to the owner can go to the attacker's subkey when the primary key cannot encrypt.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-129138",
-      "published": "2026-12-05T09:17:11.983",
-      "description": "The Fluent Forms – Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via context-insensitive SmartCode substitution in same-page payment confirmation messages in all versions up to, and including, 6.2.17 due to insufficient sanitization of the composed confirmation message. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses the reusable Stripe hosted-checkout success URL that re-renders the stored submission. This requires the Pro Payments module with Stripe Hosted Checkout enabled (Embedded Checkout disabled) and a same-page confirmation message that places an {inputs.*} SmartCode inside an HTML attribute.",
+      "id": "CVE-2026-134725",
+      "published": "2026-12-06T00:17:23.643",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error.\n\nverify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature with no issuer subpacket, a one-pass signature packet with no signature after it, a message or decrypted content with no data packet where one is expected, a session key packet with an unsupported or mismatched algorithm, and a signature that names a key that cannot sign each make Perl die rather than return an error. These are reached before any cryptographic check, or with no more than the recipient's public key.\n\nThe documented contract is to return undef and set errstr, so a remote attacker who supplies such a message ends a process that calls verify, decrypt or handle without eval.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-94248",
-      "published": "2026-12-05T06:16:43.803",
-      "description": "The Membership For WooCommerce WordPress plugin before 3.1.4 does not validate or restrict the data it deserialises from membership settings, allowing users with the contributor role and above to inject arbitrary PHP objects. No POP chain is present in the Membership For WooCommerce WordPress plugin before 3.1.4 itself, however one may be present in another Membership For WooCommerce WordPress plugin before 3.1.4 or  installed on the site, which could lead to remote code execution.",
-      "severity": "MEDIUM",
-      "score": 6.6
+      "id": "CVE-2026-134729",
+      "published": "2026-12-06T00:17:24.633",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it.\n\nFor a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signature if either hash matches. Whether the data is hashed as text follows the mode of the literal data packet, which the signature does not cover, rather than the signature type. A binary signature over data that text canonicalisation leaves unchanged therefore accepts the same addition once the packet is marked as text.\n\nAn attacker who can alter a signed message can add whitespace at the end of any line, and verify still reports the signature valid.",
+      "severity": "HIGH",
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-137271",
-      "published": "2026-12-05T08:16:49.047",
-      "description": "The NEX-Forms – Ultimate WordPress Form Builder plugin for WordPress is vulnerable to SQL Injection via the 'search_params' parameter of the get_table_records AJAX action in all versions up to, and including, 9.3.4. This is due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query — the parameter is JSON-decoded after str_replace() strips every backslash added by esc_sql(), and the resulting array elements are interpolated between backtick identifier delimiters that esc_sql() does not escape, allowing an attacker to break out of the identifier context. This makes it possible for authenticated attackers, with Administrator-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "id": "CVE-2026-134760",
+      "published": "2026-12-06T00:17:24.743",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own.\n\nverify, and handle which calls it, hash the data carried next to the signature whenever the input has any. Data or Files given with a signature that is not detached are ignored in favour of the data inside the signed message. When the signature block of a clear-signed message holds a whole signed message or a compressed packet, the packets in the block are verified and the displayed text is ignored. Message parsing looks for armour anywhere in the input, including in decompressed data, so armoured text inside a binary packet is parsed and verified in place of the packets around it.\n\nAn attacker who supplies the signature input and holds any signed message from a key the verifier trusts can have an arbitrary file or arbitrary displayed text reported as signed by that key.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-134869",
+      "published": "2026-12-06T00:17:24.853",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl exit pgplet --decrypt with status 0 and no warning when the signature on a signed and encrypted message cannot be verified.\n\npgplet --decrypt prints the text decrypt returns, which it does whether or not the signature on it is good. The warning for a signature that could not be verified compares errstr, which ends in a newline, against a bare string, so it never fires. A signature that verifies as bad is reported, but with exit status 0, the same as a good one. pgplet run on the file with no command refuses a message whose signature cannot be verified.\n\nAn attacker with the recipient's public key and any signed message from the claimed sender can alter the signed text and encrypt it to the recipient, and pgplet --decrypt prints it with nothing to tell it from text that was never signed.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-145582",
+      "published": "2026-12-06T01:18:10.353",
+      "description": "Crawl4AI before 0.9.6 contains a denial of service vulnerability that allows authenticated API clients to exhaust browser page permits by setting an unbounded screenshot_wait_for value. Attackers can send 40 POST /screenshot requests with huge wait times to block all crawls, screenshots, and PDFs for days while health checks pass.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-144035",
-      "published": "2026-12-05T08:16:49.337",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in A.H.C. Waasdorp Simple Google Calendar Outlook Events Block Widget simple-google-icalendar-widget allows Stored XSS.This issue affects Simple Google Calendar Outlook Events Block Widget: from n/a before 3.3.0.",
+      "id": "CVE-2026-145584",
+      "published": "2026-12-06T01:18:10.747",
+      "description": "Crawl4AI before 0.9.6 contains a denial of service vulnerability that allows authenticated API clients to stall the Docker server by setting fetch_ssl_certificate in crawl requests. SSLCertificate.from_url() runs blocking socket and TLS handshake calls on the single asyncio event loop, so crawls targeting unresponsive hosts freeze all requests, including health checks, for about 10 seconds each.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-125772",
-      "published": "2026-12-05T09:17:11.387",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VillaTheme WPBulky wpbulky-wp-bulk-edit-post-types allows Stored XSS.This issue affects WPBulky: from n/a before 1.2.8.",
+      "id": "CVE-2026-145363",
+      "published": "2026-12-06T01:18:09.267",
+      "description": "VideoLAN libdca through 0.0.7 contains an out-of-bounds read vulnerability in bitstream_fill_current() because the bitstream reader lacks end-of-buffer tracking. Attackers can supply a crafted DTS frame whose header fields demand excess bits, causing heap over-reads in dca_subframe_header() and dca_block() that crash the decoder.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-128324",
-      "published": "2026-12-05T09:17:11.797",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Melapress MelaPress Login Security melapress-login-security allows DOM-Based XSS.This issue affects MelaPress Login Security: from n/a before 2.4.4.",
-      "severity": "MEDIUM",
-      "score": 6.5
-    },
-    {
-      "id": "CVE-2026-128105",
-      "published": "2026-12-05T09:17:11.580",
-      "description": "The Forumax – AI Powered Advanced Community Forum Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'nickname' parameter in all versions up to, and including, 2.5.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload bypasses sanitize_text_field by using HTML entity encoding (e.g., &lt;img&gt;), which the sanitizer preserves, and the mXSS sink then decodes and executes at render time without any additional user interaction beyond page load.",
-      "severity": "MEDIUM",
-      "score": 6.4
-    },
-    {
-      "id": "CVE-2026-144895",
-      "published": "2026-12-05T06:16:42.780",
-      "description": "A security flaw has been discovered in vgmstream up to r2117. The affected element is the function decode_key of the file src/util/m2_psb.c of the component PSB File Handler. Performing a manipulation results in out-of-bounds write. The attack is possible to be carried out remotely. Upgrading to version r2168 is sufficient to fix this issue. The patch is named 7eb768e134d23d74e65e69b07103da2ce5f62d99. The affected component should be upgraded.",
-      "severity": "MEDIUM",
-      "score": 6.3
-    },
-    {
-      "id": "CVE-2026-144911",
-      "published": "2026-12-05T07:17:31.990",
-      "description": "A security vulnerability has been detected in Bytedance DeerFlow 2.1.0/2.2.0. This affects the function safe_app_config of the file backend/packages/harness/deerflow/authz/sandbox_authz.py of the component Sandbox Authorization Gate. Such manipulation leads to improper authorization. The attack can be executed remotely. The exploit has been disclosed publicly and may be used. The name of the patch is ae871431a2e38febba5567c37a27b644febbd7d4. It is best practice to apply a patch to resolve this issue.",
-      "severity": "MEDIUM",
-      "score": 6.3
-    },
-    {
-      "id": "CVE-2026-137773",
-      "published": "2026-12-05T06:16:42.680",
-      "description": "The Quick Download Button WordPress plugin before 1.4.1 does not validate a user-supplied URL before redirecting to it on its public download page, allowing unauthenticated attackers to redirect visitors to arbitrary external sites.",
-      "severity": "MEDIUM",
-      "score": 4.7
-    },
-    {
-      "id": "CVE-2026-103328",
-      "published": "2026-12-05T06:16:41.187",
-      "description": "The WooCommerce WordPress plugin before 11.3.1 does not remove the plaintext password of newly registered customers from the background email jobs it queues when its deferred emails feature is enabled, leaving the password stored in the database for weeks after the email is sent and readable by users with the Shop Manager role and above.",
+      "id": "CVE-2026-145362",
+      "published": "2026-12-06T01:18:09.067",
+      "description": "VideoLAN libdca through 0.0.7 contains an out-of-bounds read vulnerability in dca_subframe_header() in parse.c that allows attackers to read outside the scale_factor_quant6 table via unchecked differential scale sums. Attackers can supply a crafted DTS frame driving scale_sum above 63 or below 0 to crash the decoder or leak adjacent read-only memory into decoded audio.",
       "severity": "MEDIUM",
       "score": 4.4
     },
     {
-      "id": "CVE-2026-144913",
-      "published": "2026-12-05T07:17:32.687",
-      "description": "A flaw has been found in Youzan ZanProxy 5.0/5.1.0. This issue affects the function init of the file src/core/manager/controller/socket.ts of the component Manager Service. Executing a manipulation can lead to information disclosure. The attack may be performed from remote. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2025-71479",
+      "published": "2026-12-06T01:17:10.143",
+      "description": "pyLoad before 0.5.0b3.dev89 contains a log injection vulnerability in the /json/add_package API because newline characters in the add_name parameter are not escaped when the 'Added package' log entry is written. Authenticated users with add packages permission can embed newline-delimited fake entries in a package name to inject arbitrary forged lines into pyLoad's logs.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-144910",
-      "published": "2026-12-05T07:17:30.087",
-      "description": "A weakness has been identified in AIPentest CyberStrikeAI up to 1.8.2. Affected by this issue is the function DecideJev of the file internal/hitl/jev.go of the component HITL Approval Audit Agent. This manipulation causes incorrect authorization. Remote exploitation of the attack is possible.",
-      "severity": "LOW",
-      "score": 2.7
+      "id": "CVE-2026-145583",
+      "published": "2026-12-06T01:18:10.557",
+      "description": "Crawl4AI before 0.9.6 contains a resource exhaustion vulnerability in its Docker API server that allows authenticated clients to grow server memory without limit by sending rejected /crawl requests. Attackers can repeatedly submit POST /crawl requests for blocked URLs whose active-request records are never removed, permanently bloating memory and slowing /monitor/requests responses.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-145579",
+      "published": "2026-12-06T01:18:09.800",
+      "description": "Dockhand before 1.0.58 contains a server-side request forgery vulnerability that allows attackers with settings:edit access to bypass URL safety checks by using hostnames resolving to private addresses. Attackers can configure webhook, ntfy, Gotify, or Apprise channels with a rebinding hostname to reach cloud metadata endpoints and internal services on the Docker host network.",
+      "severity": "MEDIUM",
+      "score": 4.1
+    },
+    {
+      "id": "CVE-2026-145580",
+      "published": "2026-12-06T01:18:09.980",
+      "description": "Dockhand before 1.0.58 contains a server-side request forgery vulnerability that allows users with settings:edit permission to reach internal hosts by supplying unvalidated SMTP hosts. Attackers can set the SMTP host in src/lib/server/notifications/smtp.ts to internal or cloud metadata addresses, leaking service responses and IAM credentials through SMTP error logs.",
+      "severity": "MEDIUM",
+      "score": 4.1
     }
   ]
 }
