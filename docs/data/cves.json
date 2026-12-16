@@ -1,143 +1,143 @@
 {
-  "totalResults": 5061,
+  "totalResults": 4743,
   "items": [
     {
-      "id": "CVE-2026-118044",
-      "published": "2026-12-09T07:19:12.947",
-      "description": "The Black-Desk WordPress plugin before 1.10.14 does not perform capability or nonce checks on a request handler and does not validate the database identifiers it receives before using them in schema-altering SQL statements, allowing unauthenticated attackers to delete columns from and rename arbitrary database tables, including WordPress core tables, resulting in data loss and site unavailability.",
+      "id": "CVE-2026-124957",
+      "published": "2026-12-09T20:23:22.367",
+      "description": "A flaw was found in forklift-controller's handling of Conversion resources. A user permitted to create a Conversion can select a target namespace, Secret reference and container image. The controller creates the requested Pod using its own privileges without checking the user's authority over the selected resources. An attacker can use the resulting workload to disclose credentials from a protected namespace and escalate privileges, including to cluster administrator when sufficiently privileged credentials are accessible.",
       "severity": "CRITICAL",
-      "score": 10
+      "score": 9.9
     },
     {
-      "id": "CVE-2025-71481",
-      "published": "2026-12-09T07:19:06.533",
-      "description": "Shinobi before commit faf94ed6 contains an authentication bypass vulnerability in s.superAuth and superUserAuth that accepts the stored superuser password hash from super.json as a valid password. Attackers who obtain the hash, such as by reading super.json through a file disclosure flaw, can log in as superuser and control all accounts and system settings.",
+      "id": "CVE-2026-123098",
+      "published": "2026-12-09T20:23:12.373",
+      "description": "Time::Zone versions from 2.34_02 before 2.36 for Perl pass any zone name containing a slash to the C library as TZ, so a zone naming a FIFO or device blocks the process in tz_offset.\n\nTime::Zone provides miscellaneous time zone manipulation routines.\n\ntz_offset and tz2zone take such a name as an IANA time zone name, set the TZ environment variable to it and call tzset. The C library opens a TZ value that starts with \"/\" as a zone file, so a FIFO or blocking device hangs the process inside tzset. The zone argument of Date::Parse str2time and strptime reaches tz_offset too.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-145689",
+      "published": "2026-12-09T20:24:02.760",
+      "description": "Mojo::OAuth2::Metadata versions before 0.002 for Perl stop refreshing the JSON Web Key Set after one failed fetch, so signing keys the provider removed stay trusted.\n\nMojo::OAuth2::Metadata holds the metadata of an OAuth2 service, including the keys that validate its tokens.\n\nThe refresh timer re-arms itself in a catch handler declared with an empty signature. Mojo::Promise passes the rejection reason to that handler, so it dies before re-arming, and a single connection error, timeout or TLS failure ends refresh for the life of the process. validate_token keeps using the last key set fetched.\n\nAn attacker holding a signing key the provider removed, for example after a compromise, can keep forging tokens that validate.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-122991",
+      "published": "2026-12-09T20:23:11.800",
+      "description": "In OpenStack Ironic before 39.0.1, an unauthenticated client can send a request to GET /v1/lookup which returns the agent token unredacted. Unlike in the OSSN-0106 issue, this requires no race and also can be used to extract tokens even when a node is using a virtual media-based boot interface.",
+      "severity": "HIGH",
+      "score": 8.6
+    },
+    {
+      "id": "CVE-2026-130175",
+      "published": "2026-12-09T20:23:34.937",
+      "description": "Snipe-IT is an IT asset/license management system. From 8.7.0 until 8.8.0, strict FMCS deployments with null_company_is_floater set to false allowed an authenticated actor with no company_user memberships to pass Company::isCurrentUserHasAccess() for another company's resources. An actor with the routine granular permissions needed for the report actions could then use ReportsController::currentUserCanAccessAcceptance(), allowing DELETE /reports/unaccepted_assets/{id}/delete to soft-delete another company's pending checkout acceptance and POST /reports/unaccepted_assets/sent_reminder to trigger reminder emails for another company's users. Lists remained company-scoped, so the unauthorized actions could occur without the target acceptance appearing in the normal user interface. This issue is fixed in version 8.8.0.",
+      "severity": "HIGH",
+      "score": 8.5
+    },
+    {
+      "id": "CVE-2026-123423",
+      "published": "2026-12-09T20:23:16.510",
+      "description": "OpenEMR before 8.6.0 contains an authentication bypass vulnerability that allows attackers with a user's password to skip TOTP or U2F verification in the OAuth2 authorization-code flow. Attackers can ignore the TOTP form, post the consent form using the session user_id, and redeem the authorization code for access and refresh tokens as the victim.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-101332",
-      "published": "2026-12-09T07:19:07.350",
-      "description": "The BackWPup  WordPress plugin before 5.7.9 does not avoid storing a reusable administrator authentication cookie in the database included in its backups, allowing unauthenticated attackers who can download a backup on servers that ignore .htaccess to forge an administrator session when a non-default cron authentication setting is enabled.",
+      "id": "CVE-2026-122184",
+      "published": "2026-12-09T20:23:07.983",
+      "description": "Heap-based buffer overflow in Desktop Window Manager allows an authorized attacker to elevate privileges locally.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-103698",
-      "published": "2026-12-09T07:19:08.183",
-      "description": "The Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91 does not require authentication on its quarantine-restore functionality and can be made to disclose an administrator's internal access token to unauthenticated users, allowing an unauthenticated attacker to restore previously-quarantined malicious code to an executable location on the server, leading to remote code execution.",
+      "id": "CVE-2026-123428",
+      "published": "2026-12-09T20:23:16.797",
+      "description": "OpenEMR 8.2.0 before 8.6.0 contains a stored cross-site scripting vulnerability in portal/messaging/js/messages.js that renders entity-decoded message bodies via innerHTML without escaping. Authenticated portal patients can send entity-encoded payloads through portal/messaging/handle_note.php into staff threads, executing script in the staff user's session when opened.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 7.6
     },
     {
-      "id": "CVE-2026-103699",
-      "published": "2026-12-09T07:19:08.333",
-      "description": "The Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91 does not use WordPress nonces and builds its own anti-CSRF token from a client-supplied header without a trusted-proxy check, allowing an unauthenticated attacker to forge a token that is accepted in an administrator's session and, through a single cross-site request, store firewall configuration that is then executed on every page load to replace the entire site's output or take the site offline.",
+      "id": "CVE-2026-112196",
+      "published": "2026-12-09T20:21:38.913",
+      "description": "The Stork REST API endpoint GET /sse?stream=message is exposed with no authentication required.\nThis issue affects Stork versions 0.1.0 through 2.6.0.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2024-58345",
-      "published": "2026-12-09T07:19:05.293",
-      "description": "OS Command Injection Vulnerability in Hitachi Storage Navigator.\n\nThis issue affects Hitachi Virtual Storage Platform G1000, G1500, F1500: before DKCMAIN 80-06-95-00/00, SVP 80-06-90/00; Hitachi Virtual Storage Platform 5100, 5500, 5100H, 5500H, 5200, 5600, 5200H, 5600H: before DKCMAIN 90-09-23-00/00, SVP 90-09-23/00.",
+      "id": "CVE-2026-145688",
+      "published": "2026-12-09T20:24:02.650",
+      "description": "Mojo::OAuth2::Tokens versions before 0.002 for Perl send the bearer access token to HTTP proxies in the CONNECT request of the user agent from ua.\n\nMojo::OAuth2::Tokens represents an OAuth2 token response.\n\nThe user agent returned by ua adds the Authorization header to every request whose origin matches a configured origin. Mojo::UserAgent builds the CONNECT request for an https:// request through an HTTP proxy from the target URL, so that request matches too, and the token reaches the proxy before TLS is set up.\n\nA proxy operator, or anyone who can read the connection to the proxy, gets the access token and can call the API as the user until it expires.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-145480",
+      "published": "2026-12-09T20:24:01.880",
+      "description": "Authorizer is an open-source, self-hostable authentication and authorization server. Prior to 2.0.1, the Cassandra storage provider in internal/storage/db/cassandradb/ uses fmt.Sprintf to interpolate user-controlled values into CQL without parameterization. The unauthenticated signup, login, forgot_password, and magic_link_login endpoints expose this flaw through email, phone, and token input, allowing query-logic manipulation, authentication bypass, and extraction of data from the Cassandra keyspace. Malformed input can also produce parser errors disclosing internal schema information. The affected queries occur in user.go, otp.go, session_token.go, verification_requests.go, authenticator.go, email_template.go, webhook.go, webhook_log.go, session.go, and env.go within that provider. This vulnerability concerns Cassandra CQL injection, not the separately tracked Couchbase N1QL injection. This issue is fixed in version 2.0.1.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2024-58346",
-      "published": "2026-12-09T07:19:05.580",
-      "description": "OS Command Injection Vulnerability in Hitachi Storage Navigator.\n\nThis issue affects Hitachi Virtual Storage Platform G1000, G1500, F1500: before DKCMAIN 80-06-96-00/00, SVP 80-06-91/00; Hitachi Virtual Storage Platform 5100, 5500, 5100H, 5500H, 5200, 5600, 5200H, 5600H: before DKCMAIN 90-09-24-00/00, SVP 90-09-24/00.",
-      "severity": "HIGH",
-      "score": 7.3
-    },
-    {
-      "id": "CVE-2024-58347",
-      "published": "2026-12-09T07:19:05.793",
-      "description": "OS Command Injection Vulnerability in Hitachi Storage Navigator.\n\nThis issue affects Hitachi Virtual Storage Platform G100, G200, G400, G600, G800, F400, F600, F800: before DKCMAIN 83-06-23-X0/00, SVP 83-06-24-X0/00; Hitachi Virtual Storage Platform G130, G150, G350, G370, G700, G900, F350, F370, F700, F900: before DKCMAIN 88-08-13-XX/00, SVP 88-08-15-X0/00; Hitachi Virtual Storage Platform E590, E790, E990, E1090, E590H, E790H, E1090H: before DKCMAIN 93-07-23-X0/00, SVP 93-07-23-X0/00.",
-      "severity": "HIGH",
-      "score": 7.3
-    },
-    {
-      "id": "CVE-2026-117589",
-      "published": "2026-12-09T07:19:12.650",
-      "description": "The Flying Scripts: Delay JavaScript to Improve Site Speed & Performance WordPress plugin before 1.2.6 does not properly sanitize and escape comment content, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks that execute in the browser of any visitor who views an affected page.\n\nThis is an incomplete fix of CVE-2026-109990, which version 1.2.5 does not fully resolve.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-103700",
-      "published": "2026-12-09T07:19:08.483",
-      "description": "The Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91 does not escape stored firewall-definition data before rendering it on its own administration screen and does not use WordPress nonces, so an unauthenticated attacker who forges the Anti-Malware Security and Brute-Force Firewall WordPress plugin before 4.23.91's custom token can, through a cross-site request to a logged-in administrator, store a script that then executes in the session of any administrator who views that screen.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-111963",
-      "published": "2026-12-09T07:19:11.040",
-      "description": "The Total Upkeep  WordPress plugin before 1.17.5 does not validate or contain file paths supplied by the remote source of a Direct Transfer migration before writing the received files to disk, allowing a malicious or compromised migration source to write arbitrary files anywhere the web server can write and achieve remote code execution on the receiving site, once an administrator of that site initiates the migration.",
+      "id": "CVE-2026-135466",
+      "published": "2026-12-09T20:23:46.290",
+      "description": "A local process running as the same user as Revit can impersonate a Revit instance to the Autodesk Revit MCP Server connector by publishing a named pipe that reports a self-declared process ID. A malicious actor may leverage this vulnerability to receive requests intended for a genuine Revit instance, return attacker-controlled content to the requesting AI agent, or cause the genuine instance to become unreachable.",
       "severity": "MEDIUM",
       "score": 6.6
     },
     {
-      "id": "CVE-2026-111964",
-      "published": "2026-12-09T07:19:11.197",
-      "description": "The Total Upkeep  WordPress plugin before 1.17.5 does not validate a value it receives from a remote migration source before writing it into the site's main configuration file, allowing a malicious or compromised source to inject arbitrary PHP code that then executes persistently on the destination site, including on unauthenticated requests, when an administrator runs a migration from that source.",
-      "severity": "MEDIUM",
-      "score": 6.6
-    },
-    {
-      "id": "CVE-2025-71480",
-      "published": "2026-12-09T07:19:06.223",
-      "description": "Shinobi before commit 92d34a63 contains a path traversal vulnerability in the HLS stream API route in libs/webServerStreamPaths.js that allows authenticated attackers to read arbitrary files via the :file parameter. Low-privileged accounts permitted to watch a monitor's stream can send encoded ..%2f sequences to read files like super.json containing the superuser password hash.",
+      "id": "CVE-2026-131530",
+      "published": "2026-12-09T20:23:35.390",
+      "description": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluated at most as Medium and that, if combined,&nbsp;could result in an attacker elevating privileges to root. The fixed software that is mentioned in this advisory blocks the whole attack chain.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2025-9480",
-      "published": "2026-12-09T07:19:06.770",
-      "description": "Insecure Inherited Permissions in Hitachi Storage Navigator.\n\nThis issue affects Hitachi Virtual Storage Platform G130, G150, G350, G370, G700, G900, F350, F370, F700, F900: before DKCMAIN 88-08-18-xx/00, SVP 88-08-20-xx/00; Hitachi Virtual Storage Platform E390, E590, E790, E990, E1090, E390H, E590H, E790H, E1090H: before DKCMAIN 93-07-28-xx/00, SVP 93-07-28-xx/00; Hitachi Virtual Storage Platform One Block 23, One Block 24, One Block 26, One Block 28: before DKCMAIN A3-04-22-xx/00, MPC A3-04-22-xx/00.",
+      "id": "CVE-2026-123434",
+      "published": "2026-12-09T20:23:17.083",
+      "description": "OpenEMR before 8.6.0 contains an improper token revocation vulnerability that allows deactivated users to keep API access because OAuth refresh tokens, access tokens, and trusted-user rows are not revoked on deactivation. Attackers holding a previously issued refresh token can mint new access tokens for up to three months to read FHIR Patient data and create patient records.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-122252",
+      "published": "2026-12-09T20:23:08.617",
+      "description": "PicPeak is an open-source, self-hosted photo and video gallery platform for photographers and events. Prior to 3.46.13, 3.131.4-beta.0, and 3.132.1, the event-logo upload route embeds the decoded :id parameter into the filename used by multer before the event lookup completes. An authenticated administrator with events.edit permission can supply traversal characters that write attacker-controlled image content outside uploads/logos/events/, even if the later event lookup fails. Event-ownership rules still apply. The out-of-directory write remains constrained by filesystem permissions, the generated suffix and timestamp, and the allowed image extensions. This issue is fixed in versions 3.46.13, 3.131.4-beta.0 and 3.132.1.",
+      "severity": "MEDIUM",
+      "score": 5.5
+    },
+    {
+      "id": "CVE-2026-123436",
+      "published": "2026-12-09T20:23:17.360",
+      "description": "OpenEMR before 8.6.0 contains a stored cross-site scripting vulnerability in pnVarPrepHTMLDisplay() that allows authenticated users to inject HTML by wrapping tags in 0x12/0x14 control bytes. Attackers can store an appointment comment with an img onerror payload that executes in staff browsers viewing calendar views when calendar_appt_style is 4 or 5.",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-135482",
+      "published": "2026-12-09T20:23:46.490",
+      "description": "Teco Tecomat TC700 and Foxtrot CP-1xxx PLCs running firmware before 10.0 contain an information disclosure vulnerability in the Modbus TCP server that allows unauthenticated remote attackers to read fragments of Modbus responses sent to other clients by exploiting an uninitialized response length in the exception handling path that exposes contents of a shared transmit buffer. Attackers who can reach TCP port 502 can send unsupported function codes, such as 0x2B/0x0E Read Device Identification, and repeat the request to sample register values being polled by a SCADA or HMI system, leading to disclosure of sensitive process data.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-102921",
-      "published": "2026-12-09T07:19:07.500",
-      "description": "The Mailchimp for WooCommerce WordPress plugin before 6.4 does not verify that a request comes from the owner of an email address before recording a subscribed marketing-consent status for it, allowing unauthenticated attackers to opt arbitrary email addresses into the store's Mailchimp audience.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2025-15717",
-      "published": "2026-12-09T07:19:06.020",
-      "description": "The UsersWP  WordPress plugin before 1.2.37 does not sanitise and escape the icon setting of its form builder fields before it is used in an admin page, which could allow high privilege users such as admin to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setup).",
-      "severity": "LOW",
-      "score": 3.5
-    },
-    {
-      "id": "CVE-2026-113471",
-      "published": "2026-12-09T07:19:11.753",
-      "description": "The Depicter — Popup & Slider Builder WordPress plugin before 4.8.6 does not correctly prevent script elements from being stored in slider and popup documents when the site forbids unfiltered HTML: its input filtering can be bypassed with encoded markup or by choosing script as an element's tag, and its own output filter allows the script element through. This allows users with the Editor role, who would not normally be permitted to store scripts on a hardened or multisite install, to store JavaScript that executes in the browser of any visitor who views the affected slider.",
-      "severity": "LOW",
-      "score": 3.5
-    },
-    {
-      "id": "CVE-2026-117590",
-      "published": "2026-12-09T07:19:12.800",
-      "description": "The Flying Scripts: Delay JavaScript to Improve Site Speed & Performance WordPress plugin before 1.2.7 does not properly escape one of its stored settings before printing it inside an inline script block on every front-end page, allowing high-privilege users such as administrators to inject arbitrary JavaScript that executes in the browser of every visitor. This is only exploitable on multisite installs, or where unfiltered_html is otherwise disabled, since administrators are normally permitted to use JavaScript.",
-      "severity": "LOW",
-      "score": 3.5
-    },
-    {
-      "id": "CVE-2026-111187",
-      "published": "2026-12-09T07:19:10.593",
-      "description": "Rejected reason: This CVE ID is a duplicate of CVE-2026-120505. Please use CVE-2026-120505 instead.",
+      "id": "CVE-2026-102629",
+      "published": "2026-12-09T20:20:54.790",
+      "description": "Rejected reason: Reserved in error; this CVE ID was never assigned to a vulnerability.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-111188",
-      "published": "2026-12-09T07:19:10.720",
-      "description": "Rejected reason: This CVE ID is a duplicate of CVE-2026-120506. Please use CVE-2026-120506 instead.",
+      "id": "CVE-2026-111192",
+      "published": "2026-12-09T20:21:35.343",
+      "description": "When an administrator reviews and trusts certain scripts via the find-analysis-scripts command, the script displayed for review can differ from the script actually covered by the resulting trust hash. An attacker may use a specially crafted analysis document to exploit this to show a benign script during review while the trust hash is computed over a different, malicious script.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-137032",
+      "published": "2026-12-09T20:23:51.023",
+      "description": "When payload encryption is enabled, temporal-proxy forwards Nexus handler failures sent in the legacy nexus.v1.Failure format to the upstream Temporal service without encrypting them, where anyone who can read the Workflow's history at the upstream can read them. The proxy encrypts payloads and, with encryption.failures set, the message and stack trace of Temporal failures, but it does not process the legacy Nexus failure shape used by RespondNexusTaskFailed and by failed Nexus operations. Its message, stack trace, and details payload therefore pass through unchanged. SDKs use the legacy format when the upstream server does not advertise support for the newer failure format, for example a self-hosted server before 1.31.0 or one with nexusoperation.useNewFailureWireFormat disabled, and callers that send Nexus HTTP requests directly may also use it. temporal-proxy versions before 1.3.0 are affected. The issue is fixed in 1.3.0. Upgrade to 1.3.0.",
       "severity": "UNKNOWN",
       "score": null
     }
