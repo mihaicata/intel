@@ -1,145 +1,145 @@
 {
-  "totalResults": 4644,
+  "totalResults": 4583,
   "items": [
     {
-      "id": "CVE-2026-148952",
-      "published": "2026-12-10T00:18:50.300",
-      "description": "A vulnerability was determined in D-Link DIR-685 1.01/2.02b02. The affected element is the function is_valid_DT_TIME of the file /usr/sbin/cm.cgi of the component CGI. This manipulation of the argument starttime causes stack-based buffer overflow. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
+      "id": "CVE-2026-142540",
+      "published": "2026-12-10T04:17:19.783",
+      "description": "The WP Database Backup – Unlimited Database & Files Backup by Backup for WP plugin for WordPress is vulnerable to Arbitrary File Write leading to Remote Code Execution in all versions up to, and including, 7.16 via the migration upload/extract AJAX handlers ('wpdbbkp_upload_site_chunk' and 'wpdbbkp_extract_uploaded_site'). On a WordPress Multisite network these handlers authorize on the per-subsite 'manage_options' capability but write the extracted archive into the network-shared wp-content/themes directory, which should only be writable by a network Super Admin (is_super_admin()/manage_network). A subsite Administrator can overwrite shared theme/plugin PHP and execute arbitrary code as the web-server user against the entire network, including sites and data they have no authorization over. This requires a Multisite installation; on a single-site install an administrator writing files is intended behavior and not a vulnerability. Precondition lowering the entry point: on a network whose registration setting permits site creation ('blog' or 'all'), a primary-site Subscriber can self-register a subsite via wp-signup.php and automatically become its Administrator, satisfying the 'manage_options' check and reaching the same sink from a Subscriber account. On Multisite, core (map_meta_cap) denies subsite Administrators install_plugins/install_themes/edit_plugins/edit_themes and reserves these file-modifying capabilities for Super Admins, so this arbitrary file write grants code execution a subsite Administrator is specifically not authorized to have.",
       "severity": "CRITICAL",
-      "score": 9.9
+      "score": 9.1
     },
     {
-      "id": "CVE-2026-148958",
-      "published": "2026-12-10T00:18:50.550",
-      "description": "Deserialization of Untrusted Data vulnerability in Drupal Persistent Visitor Parameters allows Object Injection. This issue affects Persistent Visitor Parameters versions: from 0.0.0 to 2.0.0.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-148959",
-      "published": "2026-12-10T00:18:50.667",
-      "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal BankID allows Authentication Bypass. This issue affects BankID versions: from 0.0.0 to 1.0.15.",
-      "severity": "HIGH",
-      "score": 8.2
-    },
-    {
-      "id": "CVE-2026-148966",
-      "published": "2026-12-10T00:18:51.377",
-      "description": "Improperly Controlled Modification of Dynamically-Determined Object Attributes vulnerability in Drupal Webform allows Object Injection. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-137276",
+      "published": "2026-12-10T04:17:18.410",
+      "description": "The WPCOM Member plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 1.8.3. This is due to `session_prefix()` deriving the per-user session namespace directly from the attacker-controlled `_s_prefix` cookie without rejecting underscore-prefixed values, while `Session::get()` and `Session::set()` treat any key whose first character is `_` as an un-prefixed global namespace shared across all visitor sessions; by planting the cookie `_s_prefix=_code` and posting a crafted payload to the unauthenticated `wp_ajax_nopriv_wpcom_captcha` endpoint via the `str` parameter, an attacker can overwrite the global `_code_captcha` session row with an arbitrary Weibo `uid` or WeChat `openid`, which `weibo_callback()` and `wechat_callback()` then read back and trust as a provider-verified identity without re-contacting Weibo or WeChat. This makes it possible for unauthenticated attackers to obtain a valid WordPress session for any account — including an Administrator — that has a bound social identity, which can subsequently be leveraged to install malicious plugins and execute arbitrary PHP on the server. Successful exploitation requires that the target account has previously linked a Weibo or WeChat identity and that the attacker knows the corresponding public Weibo UID or WeChat openid. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-148967",
-      "published": "2026-12-10T00:18:51.510",
-      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Drupal Webform allows Path Traversal. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": "HIGH",
-      "score": 8.1
-    },
-    {
-      "id": "CVE-2026-148951",
-      "published": "2026-12-10T00:18:50.050",
-      "description": "A vulnerability was found in D-Link DIR-830M and DWR-921 up to 20261118. Impacted is the function json_loads of the file /usr/sbin/anweb of the component JSON Request Parser. The manipulation results in uncontrolled recursion. It is possible to launch the attack remotely. The exploit has been made public and could be used.",
+      "id": "CVE-2026-125316",
+      "published": "2026-12-10T04:17:16.460",
+      "description": "The Abandoned Cart Lite for WooCommerce plugin for WordPress is vulnerable to Authentication Bypass via Cart Recovery Link Replay in all versions up to, and including, 6.9.0. This is due to `wcal_email_track_links()` storing the clicked recovery context in site-wide transients rather than binding it to the clicking visitor's session, combined with `wcal_updated_recovered_cart()` unconditionally overwriting the `user_id` column on the abandoned-cart row with the ID of whatever logged-in user next completes a checkout — a rewrite the 6.8.2 `(abandoned_id, sent_email)` binding check does not detect, because it validates only the history-table pairing and not the identity of the account the row now authenticates. This makes it possible for unauthenticated attackers to obtain a valid `wp_set_auth_cookie()`-issued session for any registered user — up to and including the site Administrator — by replaying their own unmodified recovery link after any concurrent logged-in user completes a checkout. This vulnerability is exploitable only when the plugin's 'Auto login users' option (`wcal_auto_login_users`) is enabled, which is not the default configuration.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-148960",
-      "published": "2026-12-10T00:18:50.767",
-      "description": "Deserialization of Untrusted Data vulnerability in Drupal Spambot  allows Object Injection. This issue affects Spambot  versions: from 0.0.0 to 1.5.0.",
+      "id": "CVE-2026-137052",
+      "published": "2026-12-10T04:17:18.007",
+      "description": "The Xagio SEO & AEO – AI SEO for Google Rankings & AI Visibility plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT / HTTP_CLIENT_IP' parameter in all versions up to, and including, 7.1.0.55 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Payload execution is triggered when an administrator clicks the 'View list of user agents' or 'View list of IPs' toggle on the affected 404 Monitor log row, at which point the plugin's JavaScript reads the attacker-controlled attribute value and injects it into the DOM via jQuery .after().",
       "severity": "HIGH",
-      "score": 7.4
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-148938",
-      "published": "2026-12-10T00:18:49.553",
-      "description": "A security flaw has been discovered in SourceCodester Online Job Portal 1.0. Affected is an unknown function of the file Admin/EditUser.php. The manipulation of the argument UserId results in missing authentication. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks.",
-      "severity": "HIGH",
-      "score": 7.3
-    },
-    {
-      "id": "CVE-2026-148971",
-      "published": "2026-12-10T00:18:52.023",
-      "description": "Incorrect Authorization vulnerability in Drupal Webform allows Forceful Browsing. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-142523",
+      "published": "2026-12-10T04:17:19.580",
+      "description": "The mPDF add-on for RTL and Unicode Support plugin for WordPress is vulnerable to Deserialization of Untrusted Data in all versions up to, and including, 1.3.0 via the `customer_note` parameter. This is due to insufficient filtering of HTML numeric character references in the bundled mPDF library: the HTML-encoded form of mPDF's internal object-buffer marker (`&#187;&#164;&#172;`) survives both `wc_sanitize_textarea()`/`wp_kses_post()` on save and the `AdjustHTML()` literal-byte strip at render time, and is subsequently reconstructed into the raw marker bytes `\\xbb\\xa4\\xac` by `mb_convert_encoding()` when the payload is wrapped in a core-font context, causing `_getObjAttr()` to call `unserialize()` on attacker-controlled data without an `allowed_classes` restriction. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute a POP chain via the `Wtpklistpdf\\Dompdf\\Cpdf::__destruct()` gadget — which iterates `$this->imageCache` and calls `unlink()` on each entry — to delete arbitrary files on the server, including `wp-config.php`. Exploitation requires the attacker to place a WooCommerce order containing the crafted `customer_note` payload, then access their My Account order details page to obtain a valid nonce and access key, which are subsequently used to trigger PDF generation and execute the deserialization chain.",
       "severity": "MEDIUM",
       "score": 6.8
     },
     {
-      "id": "CVE-2026-148961",
-      "published": "2026-12-10T00:18:50.867",
-      "description": "Incorrect Authorization vulnerability in Drupal Augmentor AI allows Forceful Browsing. This issue affects Augmentor AI versions: from 0.0.0 to 1.1.5, from 1.2.0 to 1.2.4.",
+      "id": "CVE-2026-135661",
+      "published": "2026-12-10T04:17:17.540",
+      "description": "The wpForo Forum plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'thread[body]' parameter in all versions up to, and including, 3.2.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-148963",
-      "published": "2026-12-10T00:18:51.073",
-      "description": "Incorrect Authorization vulnerability in Drupal Keycloak User Sync allows Forceful Browsing. This issue affects Keycloak User Sync versions: from 0.0.0 to 1.0.14.",
+      "id": "CVE-2026-137268",
+      "published": "2026-12-10T04:17:18.203",
+      "description": "The Kirki – Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'display_name' parameter in all versions up to, and including, 6.4.4 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This bypass is possible because neither htmlspecialchars() nor esc_attr() treats '$' as a special character, allowing a crafted display_name containing a '$0' PCRE backreference to survive the escaping pipeline and break out of the alt attribute at the preg_replace sink, injecting arbitrary event handlers on the rendered &lt;img&gt; tag.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-148970",
-      "published": "2026-12-10T00:18:51.897",
-      "description": "Improper Neutralization of Special Elements Used in a Template Engine vulnerability in Drupal Webform allows Code Injection. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-139973",
+      "published": "2026-12-10T04:17:18.837",
+      "description": "The Geo Mashup plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'address (shortcode attribute of [geo_mashup_save_location])' parameter in all versions up to, and including, 1.13.27 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The shortcode is stripped from post_content before WordPress's kses filtering runs, and the raw attribute values are written directly to the plugin's custom wp_geo_mashup_locations table, placing the payload entirely outside WordPress's built-in content sanitization pipeline.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-148939",
-      "published": "2026-12-10T00:18:49.803",
-      "description": "A weakness has been identified in SourceCodester Online Job Portal 1.0. Affected by this vulnerability is an unknown functionality of the file Forget.php of the component Forgotten Password Handler. This manipulation of the argument txtUserName causes sql injection. Remote exploitation of the attack is possible. The exploit has been made available to the public and could be used for attacks.",
+      "id": "CVE-2026-141418",
+      "published": "2026-12-10T04:17:19.393",
+      "description": "The WS Form LITE – Drag & Drop Contact Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'name (REST) / display_name' parameter in all versions up to, and including, 1.12.22 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site to have a form configured with a field using the Users data source, which causes display_name values to be consumed by the client-side formula engine on public form render.",
       "severity": "MEDIUM",
-      "score": 6.3
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-148962",
-      "published": "2026-12-10T00:18:50.970",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Augmentor AI allows Stored XSS. This issue affects Augmentor AI versions: from 0.0.0 to 1.1.5, from 1.2.0 to 1.2.4.",
-      "severity": "MEDIUM",
-      "score": 5.4
-    },
-    {
-      "id": "CVE-2026-148965",
-      "published": "2026-12-10T00:18:51.273",
-      "description": "Incorrect Authorization vulnerability in Drupal Publish Content allows Forceful Browsing. This issue affects Publish Content versions: from 0.0.0 to 1.9.0.",
+      "id": "CVE-2026-122040",
+      "published": "2026-12-10T04:17:16.080",
+      "description": "The Hummingbird Performance – Cache & Page Speed Optimization for Core Web Vitals | Critical CSS | Minify CSS | Defer CSS Javascript | CDN plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires both the 'Lazy load comments' and 'Preload comments' options to be enabled (both disabled by default) on a classic theme, and the attacker must have had one prior comment approved so that subsequent payload comments post without moderation review.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-148968",
-      "published": "2026-12-10T00:18:51.647",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-126782",
+      "published": "2026-12-10T04:17:16.687",
+      "description": "The WP-Optimize – Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site administrator to have enabled the opt-in 404 Detector feature, and the attacker's crafted 404 URL must accumulate at least 50 requests within a one-hour window across more than one distinct referrer before the grouped Thickbox row renders on the WP-Optimize Performance report.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-148969",
-      "published": "2026-12-10T00:18:51.777",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Reflected XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-130024",
+      "published": "2026-12-10T04:17:17.080",
+      "description": "The WP-Optimize – Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the plugin's Font Awesome handling to be set to \"Exclude\" (fawesome_method='exclude') with a matching Font Awesome stylesheet enqueued — a non-default but explicitly documented single-click configuration common on icon-themed sites.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-148972",
-      "published": "2026-12-10T00:18:52.150",
-      "description": "Improper Neutralization of Special Elements Used in a Template Engine vulnerability in Drupal Webform allows Code Injection. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-136888",
+      "published": "2026-12-10T04:17:17.810",
+      "description": "The Widgets for Google Reviews and Ratings plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'place[placeId]' parameter in all versions up to, and including, 1.0.24 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires tricking a site administrator into visiting a malicious page and clicking a button that triggers the cross-origin postMessage, allowing the attacker to leverage the administrator's own nonce to store the payload without holding any WordPress account. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-148973",
-      "published": "2026-12-10T00:18:52.270",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
+      "id": "CVE-2026-110708",
+      "published": "2026-12-10T05:19:21.980",
+      "description": "The Widgets for Google Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'review text body' parameter in all versions up to, and including, 15.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload requires no WordPress authentication to plant — an attacker need only post a double-encoded review on the connected Google Business profile and wait for the site owner to import reviews, after which every page rendering the plugin's review widget fires the payload for all visitors.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-148964",
-      "published": "2026-12-10T00:18:51.170",
-      "description": "Incorrect Authorization vulnerability in Drupal Entity Print allows Forceful Browsing. This issue affects Entity Print versions: from 0.0.0 to 2.21.0.",
+      "id": "CVE-2026-128108",
+      "published": "2026-12-10T04:17:16.873",
+      "description": "The WP Database Backup – Unlimited Database & Files Backup by Backup for WP plugin for WordPress is vulnerable to generic SQL Injection via the 'billing_city' parameter in versions up to, and including, 7.16 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. The plugin's encrypted-data anonymization mode wraps column values with <==>CIPHERTEXT<==> markers at backup time; on restore, bkpforwp_sql_query_restore() uses preg_replace_callback() to decrypt each marker back into the already-built INSERT statement without applying any SQL escaping or wpdb->prepare() to the decrypted plaintext, and the resulting statement is executed directly via $wpdb->query(). This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
       "severity": "MEDIUM",
       "score": 5.3
+    },
+    {
+      "id": "CVE-2026-134060",
+      "published": "2026-12-10T04:17:17.273",
+      "description": "The MailerPress – Email Marketing, Newsletter, Email Automation & WooCommerce Emails plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.2.2. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to modify arbitrary contacts' stored first and last names and forcibly re-subscribe opted-out contacts to mailing lists by supplying only a known victim email address. The honeypot protection is trivially bypassed by omitting the 'website' field, and the IP-based rate limiting only slows the attack without preventing it.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-149120",
+      "published": "2026-12-10T04:17:28.760",
+      "description": "A flaw has been found in getagentseal agentseal up to 0.10.0. Affected by this issue is the function scan_machine of the file machine_discovery.py of the component Skill Scanner. Executing a manipulation can lead to protection mechanism failure. The attack can only be executed locally. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2025-12959",
+      "published": "2026-12-10T05:19:17.987",
+      "description": "The IDonate – Blood Donation, Request And Donor Management System plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 2.1.19 via the 'idonate_donor_popup' AJAX endpoint due to a missing capability check. This makes it possible for authenticated attackers, with Subscriber-level access and above, to extract usernames, emails, and potentially other stored sensitive information for donors and user accounts.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-122155",
+      "published": "2026-12-10T04:17:16.320",
+      "description": "A credential exposure vulnerability in the OpenStack config drive data source in Canonical cloud-init before 26.2.1 allows any local user to read the instance administrator password and gain root privileges where that password is in use, via a world-readable instance data file.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-101119",
+      "published": "2026-12-10T05:19:21.183",
+      "description": "A code execution vulnerability exists in PaperCut NG/MF. This vulnerability requires an attacker to have administrator access and a maliciously prepared class file, already written to disk. A successful exploitation of this vulnerability will result in the execution of code found in the class file.",
+      "severity": "UNKNOWN",
+      "score": null
     }
   ]
 }
