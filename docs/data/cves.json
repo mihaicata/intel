@@ -1,143 +1,143 @@
 {
-  "totalResults": 4583,
+  "totalResults": 4388,
   "items": [
     {
-      "id": "CVE-2026-142540",
-      "published": "2026-12-10T04:17:19.783",
-      "description": "The WP Database Backup – Unlimited Database & Files Backup by Backup for WP plugin for WordPress is vulnerable to Arbitrary File Write leading to Remote Code Execution in all versions up to, and including, 7.16 via the migration upload/extract AJAX handlers ('wpdbbkp_upload_site_chunk' and 'wpdbbkp_extract_uploaded_site'). On a WordPress Multisite network these handlers authorize on the per-subsite 'manage_options' capability but write the extracted archive into the network-shared wp-content/themes directory, which should only be writable by a network Super Admin (is_super_admin()/manage_network). A subsite Administrator can overwrite shared theme/plugin PHP and execute arbitrary code as the web-server user against the entire network, including sites and data they have no authorization over. This requires a Multisite installation; on a single-site install an administrator writing files is intended behavior and not a vulnerability. Precondition lowering the entry point: on a network whose registration setting permits site creation ('blog' or 'all'), a primary-site Subscriber can self-register a subsite via wp-signup.php and automatically become its Administrator, satisfying the 'manage_options' check and reaching the same sink from a Subscriber account. On Multisite, core (map_meta_cap) denies subsite Administrators install_plugins/install_themes/edit_plugins/edit_themes and reserves these file-modifying capabilities for Super Admins, so this arbitrary file write grants code execution a subsite Administrator is specifically not authorized to have.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-137276",
-      "published": "2026-12-10T04:17:18.410",
-      "description": "The WPCOM Member plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 1.8.3. This is due to `session_prefix()` deriving the per-user session namespace directly from the attacker-controlled `_s_prefix` cookie without rejecting underscore-prefixed values, while `Session::get()` and `Session::set()` treat any key whose first character is `_` as an un-prefixed global namespace shared across all visitor sessions; by planting the cookie `_s_prefix=_code` and posting a crafted payload to the unauthenticated `wp_ajax_nopriv_wpcom_captcha` endpoint via the `str` parameter, an attacker can overwrite the global `_code_captcha` session row with an arbitrary Weibo `uid` or WeChat `openid`, which `weibo_callback()` and `wechat_callback()` then read back and trust as a provider-verified identity without re-contacting Weibo or WeChat. This makes it possible for unauthenticated attackers to obtain a valid WordPress session for any account — including an Administrator — that has a bound social identity, which can subsequently be leveraged to install malicious plugins and execute arbitrary PHP on the server. Successful exploitation requires that the target account has previously linked a Weibo or WeChat identity and that the attacker knows the corresponding public Weibo UID or WeChat openid. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+      "id": "CVE-2026-137800",
+      "published": "2026-12-10T11:17:52.120",
+      "description": "An unauthenticated remote attacker in a man-in-the-middle position is able to read and modify OPC UA PubSub communication between the affected devices.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-125316",
-      "published": "2026-12-10T04:17:16.460",
-      "description": "The Abandoned Cart Lite for WooCommerce plugin for WordPress is vulnerable to Authentication Bypass via Cart Recovery Link Replay in all versions up to, and including, 6.9.0. This is due to `wcal_email_track_links()` storing the clicked recovery context in site-wide transients rather than binding it to the clicking visitor's session, combined with `wcal_updated_recovered_cart()` unconditionally overwriting the `user_id` column on the abandoned-cart row with the ID of whatever logged-in user next completes a checkout — a rewrite the 6.8.2 `(abandoned_id, sent_email)` binding check does not detect, because it validates only the history-table pairing and not the identity of the account the row now authenticates. This makes it possible for unauthenticated attackers to obtain a valid `wp_set_auth_cookie()`-issued session for any registered user — up to and including the site Administrator — by replaying their own unmodified recovery link after any concurrent logged-in user completes a checkout. This vulnerability is exploitable only when the plugin's 'Auto login users' option (`wcal_auto_login_users`) is enabled, which is not the default configuration.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-137052",
-      "published": "2026-12-10T04:17:18.007",
-      "description": "The Xagio SEO & AEO – AI SEO for Google Rankings & AI Visibility plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT / HTTP_CLIENT_IP' parameter in all versions up to, and including, 7.1.0.55 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Payload execution is triggered when an administrator clicks the 'View list of user agents' or 'View list of IPs' toggle on the affected 404 Monitor log row, at which point the plugin's JavaScript reads the attacker-controlled attribute value and injects it into the DOM via jQuery .after().",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-142523",
-      "published": "2026-12-10T04:17:19.580",
-      "description": "The mPDF add-on for RTL and Unicode Support plugin for WordPress is vulnerable to Deserialization of Untrusted Data in all versions up to, and including, 1.3.0 via the `customer_note` parameter. This is due to insufficient filtering of HTML numeric character references in the bundled mPDF library: the HTML-encoded form of mPDF's internal object-buffer marker (`&#187;&#164;&#172;`) survives both `wc_sanitize_textarea()`/`wp_kses_post()` on save and the `AdjustHTML()` literal-byte strip at render time, and is subsequently reconstructed into the raw marker bytes `\\xbb\\xa4\\xac` by `mb_convert_encoding()` when the payload is wrapped in a core-font context, causing `_getObjAttr()` to call `unserialize()` on attacker-controlled data without an `allowed_classes` restriction. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute a POP chain via the `Wtpklistpdf\\Dompdf\\Cpdf::__destruct()` gadget — which iterates `$this->imageCache` and calls `unlink()` on each entry — to delete arbitrary files on the server, including `wp-config.php`. Exploitation requires the attacker to place a WooCommerce order containing the crafted `customer_note` payload, then access their My Account order details page to obtain a valid nonce and access key, which are subsequently used to trigger PDF generation and execute the deserialization chain.",
+      "id": "CVE-2026-104206",
+      "published": "2026-12-10T11:17:46.920",
+      "description": "In fw_update_ep_impl.rs, there is a possible unauthorized execution of security chip vendor commands over the Universal Serial Bus firmware update endpoint due to a missing command-source restriction. This could lead to physical escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
       "score": 6.8
     },
     {
-      "id": "CVE-2026-135661",
-      "published": "2026-12-10T04:17:17.540",
-      "description": "The wpForo Forum plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'thread[body]' parameter in all versions up to, and including, 3.2.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "id": "CVE-2026-104173",
+      "published": "2026-12-10T11:17:45.747",
+      "description": "In the device tree configuration, there is a possible bypass of hypervisor memory isolation due to an unrestricted Data Capture and Compare debug peripheral. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 6.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-137268",
-      "published": "2026-12-10T04:17:18.203",
-      "description": "The Kirki – Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'display_name' parameter in all versions up to, and including, 6.4.4 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This bypass is possible because neither htmlspecialchars() nor esc_attr() treats '$' as a special character, allowing a crafted display_name containing a '$0' PCRE backreference to survive the escaping pipeline and break out of the alt attribute at the preg_replace sink, injecting arbitrary event handlers on the rendered &lt;img&gt; tag.",
+      "id": "CVE-2026-104174",
+      "published": "2026-12-10T11:17:46.097",
+      "description": "In smmuv2_cbar_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to an incomplete bitmask check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 6.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-139973",
-      "published": "2026-12-10T04:17:18.837",
-      "description": "The Geo Mashup plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'address (shortcode attribute of [geo_mashup_save_location])' parameter in all versions up to, and including, 1.13.27 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The shortcode is stripped from post_content before WordPress's kses filtering runs, and the raw attribute values are written directly to the plugin's custom wp_geo_mashup_locations table, placing the payload entirely outside WordPress's built-in content sanitization pipeline.",
+      "id": "CVE-2026-104175",
+      "published": "2026-12-10T11:17:46.223",
+      "description": "In smmuv2_s2cr_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to a missing bounds check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 6.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-141418",
-      "published": "2026-12-10T04:17:19.393",
-      "description": "The WS Form LITE – Drag & Drop Contact Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'name (REST) / display_name' parameter in all versions up to, and including, 1.12.22 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site to have a form configured with a field using the Users data source, which causes display_name values to be consumed by the client-side formula engine on public form render.",
+      "id": "CVE-2026-104176",
+      "published": "2026-12-10T11:17:46.333",
+      "description": "In smmuv2_write_global_region_0 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to improper input validation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 6.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-122040",
-      "published": "2026-12-10T04:17:16.080",
-      "description": "The Hummingbird Performance – Cache & Page Speed Optimization for Core Web Vitals | Critical CSS | Minify CSS | Defer CSS Javascript | CDN plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires both the 'Lazy load comments' and 'Preload comments' options to be enabled (both disabled by default) on a classic theme, and the attacker must have had one prior comment approved so that subsequent payload comments post without moderation review.",
+      "id": "CVE-2026-104177",
+      "published": "2026-12-10T11:17:46.437",
+      "description": "In arm_smmu_tlb_add_page_s2 and arm_smmu_tlb_inv_walk_s2 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to incomplete translation lookaside buffer invalidation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-126782",
-      "published": "2026-12-10T04:17:16.687",
-      "description": "The WP-Optimize – Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site administrator to have enabled the opt-in 404 Detector feature, and the attacker's crafted 404 URL must accumulate at least 50 requests within a one-hour window across more than one distinct referrer before the grouped Thickbox row renders on the WP-Optimize Performance report.",
+      "id": "CVE-2026-104178",
+      "published": "2026-12-10T11:17:46.557",
+      "description": "In qcom_smmu_nesting_idmap of qcom_smmu_dispatcher.c, there is a possible bypass of hypervisor memory isolation due to improper error handling when a memory pool is exhausted. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-130024",
-      "published": "2026-12-10T04:17:17.080",
-      "description": "The WP-Optimize – Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the plugin's Font Awesome handling to be set to \"Exclude\" (fawesome_method='exclude') with a matching Font Awesome stylesheet enqueued — a non-default but explicitly documented single-click configuration common on icon-themed sites.",
+      "id": "CVE-2026-104179",
+      "published": "2026-12-10T11:17:46.677",
+      "description": "In CryptSecretEncrypt of CryptUtil.c, there is a possible out of bounds stack write due to an incorrect buffer size calculation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-136888",
-      "published": "2026-12-10T04:17:17.810",
-      "description": "The Widgets for Google Reviews and Ratings plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'place[placeId]' parameter in all versions up to, and including, 1.0.24 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires tricking a site administrator into visiting a malicious page and clicking a button that triggers the cross-origin postMessage, allowing the attacker to leverage the administrator's own nonce to store the payload without holding any WordPress account. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "id": "CVE-2026-104180",
+      "published": "2026-12-10T11:17:46.797",
+      "description": "In update_engine.rs, there is a possible bypass of firmware anti-rollback protection due to improper input validation of the update base address. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-110708",
-      "published": "2026-12-10T05:19:21.980",
-      "description": "The Widgets for Google Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'review text body' parameter in all versions up to, and including, 15.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload requires no WordPress authentication to plant — an attacker need only post a double-encoded review on the connected Google Business profile and wait for the site owner to import reviews, after which every page rendering the plugin's review widget fires the payload for all visitors.",
+      "id": "CVE-2026-104207",
+      "published": "2026-12-10T11:17:47.037",
+      "description": "In PCRComputeCurrentDigest of PCR.c and TPMS_PCR_SELECTION_Unmarshal of Marshal.c, there is a possible bypass of attestation and policy verification due to improper input validation of Platform Configuration Register selections. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 6.7
     },
     {
-      "id": "CVE-2026-128108",
-      "published": "2026-12-10T04:17:16.873",
-      "description": "The WP Database Backup – Unlimited Database & Files Backup by Backup for WP plugin for WordPress is vulnerable to generic SQL Injection via the 'billing_city' parameter in versions up to, and including, 7.16 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. The plugin's encrypted-data anonymization mode wraps column values with <==>CIPHERTEXT<==> markers at backup time; on restore, bkpforwp_sql_query_restore() uses preg_replace_callback() to decrypt each marker back into the already-built INSERT statement without applying any SQL escaping or wpdb->prepare() to the decrypted plaintext, and the resulting statement is executed directly via $wpdb->query(). This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "id": "CVE-2026-104208",
+      "published": "2026-12-10T11:17:47.153",
+      "description": "In rma_challenge.rs, there is a possible replay of a Return Merchandise Authorization unlock code due to a logic error that fails to invalidate authentication state after use. This could lead to local escalation of privilege with System execution privileges needed. User interaction is needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-134060",
-      "published": "2026-12-10T04:17:17.273",
-      "description": "The MailerPress – Email Marketing, Newsletter, Email Automation & WooCommerce Emails plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.2.2. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to modify arbitrary contacts' stored first and last names and forcibly re-subscribe opted-out contacts to mailing lists by supplying only a known victim email address. The honeypot protection is trivially bypassed by omitting the 'website' field, and the IP-based rate limiting only slows the attack without preventing it.",
+      "id": "CVE-2026-133944",
+      "published": "2026-12-10T11:17:49.150",
+      "description": "In lwIP (when LWIP_DNS is enabled), dns_compare_name() (src/core/dns.c) compares the question name of a DNS response with the stored query name (entry->name) but never bounds the walk to the stored name. The loop stops only at the end of the pbuf, a byte mismatch, or a compression pointer; the 2018 fix (commit bcb68197) bounded the pbuf side, not the stored-name side. A response whose question is the queried name followed by labels made of NUL (0x00) bytes matches the NUL padding of entry->name and keeps comparing, so the read walks past entry->name, through the rest of the dns_table global and past its end. The check runs unconditionally in dns_recv() before the answer is parsed. An attacker who can answer the device's pending query (the configured resolver, a rogue or DHCP-supplied resolver, or an on-path attacker; transaction id and source port must match) triggers it. On builds where the out-of-bounds read faults (ASAN, guard pages, memory protection) the device crashes. On plain release builds the accept/reject decision leaks whether adjacent static memory equals attacker-chosen bytes (a slow 1-bit oracle), and a response whose question differs from the queried name is accepted.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-149120",
-      "published": "2026-12-10T04:17:28.760",
-      "description": "A flaw has been found in getagentseal agentseal up to 0.10.0. Affected by this issue is the function scan_machine of the file machine_discovery.py of the component Skill Scanner. Executing a manipulation can lead to protection mechanism failure. The attack can only be executed locally. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-104211",
+      "published": "2026-12-10T11:17:47.487",
+      "description": "In reset_factory.rs, there is a possible bypass of physical presence checks when enabling factory mode due to a missing capability check. This could lead to physical escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 6.2
     },
     {
-      "id": "CVE-2025-12959",
-      "published": "2026-12-10T05:19:17.987",
-      "description": "The IDonate – Blood Donation, Request And Donor Management System plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 2.1.19 via the 'idonate_donor_popup' AJAX endpoint due to a missing capability check. This makes it possible for authenticated attackers, with Subscriber-level access and above, to extract usernames, emails, and potentially other stored sensitive information for donors and user accounts.",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-104209",
+      "published": "2026-12-10T11:17:47.263",
+      "description": "In tpm_disable_and_wipe.rs, there is a possible retention of in-memory PinWeaver state and key material across a security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+      "severity": "LOW",
+      "score": 2.4
     },
     {
-      "id": "CVE-2026-122155",
-      "published": "2026-12-10T04:17:16.320",
-      "description": "A credential exposure vulnerability in the OpenStack config drive data source in Canonical cloud-init before 26.2.1 allows any local user to read the instance administrator password and gain root privileges where that password is in use, via a world-readable instance data file.",
+      "id": "CVE-2026-104210",
+      "published": "2026-12-10T11:17:47.377",
+      "description": "In tpm_disable_and_wipe.rs, there is a possible retention of platform owner entropy across a physical security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+      "severity": "LOW",
+      "score": 2.4
+    },
+    {
+      "id": "CVE-2026-104212",
+      "published": "2026-12-10T11:17:47.603",
+      "description": "In write of weaver.rs, there is a possible bypass of lock screen credential rate limiting due to a hardcoded, non-escalating delay schedule. This could lead to local information disclosure with System execution privileges needed. User interaction is not needed for exploitation.",
+      "severity": "LOW",
+      "score": 2.3
+    },
+    {
+      "id": "CVE-2026-136713",
+      "published": "2026-12-10T11:17:51.327",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-101119",
-      "published": "2026-12-10T05:19:21.183",
-      "description": "A code execution vulnerability exists in PaperCut NG/MF. This vulnerability requires an attacker to have administrator access and a maliciously prepared class file, already written to disk. A successful exploitation of this vulnerability will result in the execution of code found in the class file.",
+      "id": "CVE-2026-136714",
+      "published": "2026-12-10T11:17:51.490",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-138171",
+      "published": "2026-12-10T11:17:53.080",
+      "description": "Joomla Extension - joomboost.com - Log files accessible to unauthenticated users in JoomGrabber extension 1.0.0-6.1.7 - The log folder was not protected against direct web access, allowing unauthenticated users to read log files.",
       "severity": "UNKNOWN",
       "score": null
     }
