@@ -1,145 +1,145 @@
 {
-  "totalResults": 4637,
+  "totalResults": 4726,
   "items": [
     {
-      "id": "CVE-2026-119082",
-      "published": "2026-12-11T07:17:13.443",
-      "description": "The OTP Authenticator plugin for WordPress is vulnerable to Authentication Bypass in versions up to, and including, 1.1 This is due to the plugin's passwordless-login API handler returning the generated one-time password inside the JSON response of the unauthenticated `request_otp_code` endpoint (the gateway's `request_code()` attaches `$result['otp_code'] = $otp_code` and `handle_api_request()` forwards the entire result through `wp_send_json_success()`), while the only gate — an `otpa_nonce` — is served to logged-out visitors on the public passwordless-login page and keyed to the caller's IP. The passwordless handler also looks up the target account by the attacker-supplied `payload[identifier]` and promotes the request's user context via `wp_set_current_user()` before persisting and later verifying the OTP, which means the same anonymous session can immediately replay the disclosed code to `verify_otp_code` and receive a `wp_set_auth_cookie()` for the chosen user. This makes it possible for unauthenticated attackers to log in as any user, including an administrator, whose email address is known and whose `otpa_mail` identifier has been initialized (which happens automatically the first time that user's profile page is rendered), provided Passwordless Authentication is enabled.",
+      "id": "CVE-2026-141082",
+      "published": "2026-12-11T13:17:49.793",
+      "description": "Deserialization of Untrusted Data vulnerability in Ruben Garcia AutomatorWP automatorwp allows Object Injection.This issue affects AutomatorWP: from n/a before 6.1.6.",
+      "severity": "CRITICAL",
+      "score": 9.8
+    },
+    {
+      "id": "CVE-2026-143989",
+      "published": "2026-12-11T15:19:08.730",
+      "description": "Incorrect Privilege Assignment vulnerability in Jonathan Daggerhart OpenID Connect Generic Client daggerhart-openid-connect-generic allows Privilege Escalation.This issue affects OpenID Connect Generic Client: from n/a before 3.11.7.",
+      "severity": "CRITICAL",
+      "score": 9.8
+    },
+    {
+      "id": "CVE-2026-137331",
+      "published": "2026-12-11T15:19:08.103",
+      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a type juggling vulnerability in validateDelete() that allows unauthenticated guests to bypass delete permission checks. Attackers can send a nodeid with an appended letter to content delete AJAX API methods using the guest security token, permanently deleting any post, private message, or channel.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-147299",
+      "published": "2026-12-11T13:17:52.493",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Stéphane Bouey Falang multilanguage falang allows Cross Site Request Forgery.This issue affects Falang multilanguage: from n/a before 1.4.10.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-120972",
+      "published": "2026-12-11T15:19:07.577",
+      "description": "A **missing check** of the session user during SMB reauthentication has been found in the smbd_smb2_reauth_generic_return() function in smb2_sesssetup.c of the SMB file server in the **Samba** package. This occurs because reauthentication keeps the session the first client opened and assigns that session to the user from the new login. A network attacker can open an anonymous session on the file server without an account. The victim has to connect to an SMB or HTTP server that the attacker controls. While that connection is still in progress, the attacker forwards the victim's NTLM login to the file server and submits it as a reauthentication of the session the attacker already opened, without learning the victim's password. The attacker can also do this with Kerberos login that the victim client produces for this file server, and the attacker can submit that login in the same reauthentication. The server then treats the attacker's session as the victim, including when the victim is an administrator. The attacker can read, change, create, and delete that victim's files. When the attacker has victim's domain administrator login, the attacker can also disconnect the other clients of the file server. Those clients can connect again. The attacker cannot stop the file server.",
+      "severity": "HIGH",
+      "score": 8.3
+    },
+    {
+      "id": "CVE-2026-147820",
+      "published": "2026-12-11T15:19:09.570",
+      "description": "chibisafe from 6.3.0 prior to 7.0.0 contains a missing authorization vulnerability in the bulk file delete endpoint that allows authenticated users to delete files belonging to other users. The POST /api/files/delete handler in packages/backend/src/routes/files/BulkDeleteFiles.ts removes file records matching the UUIDs supplied in the request body without restricting the deletion to files owned by the requesting user, so attackers who know a victim's file UUIDs, for example from shared file links or albums, can remove those files from the victim's account.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-136525",
-      "published": "2026-12-11T07:17:15.730",
-      "description": "The Support Genix – Helpdesk, AI Chatbot, Knowledge Base & Customer Support Ticketing System plugin for WordPress is vulnerable to time-based SQL Injection via the 'payload' parameter in all versions up to, and including, 1.4.59 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The required nonce is publicly exposed on any page rendering the plugin's [supportgenix] portal shortcode, making the endpoint fully exploitable without an account.",
+      "id": "CVE-2026-133326",
+      "published": "2026-12-11T13:17:47.540",
+      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, when an async hook rejects a request by sending a response, such as an authentication hook returning a 401, and a later async hook that performs I/O still holds the response, fastify treats the reply as sent as soon as the client disconnects, even though nothing was written, and continues the request lifecycle so the protected route handler runs. An unauthenticated attacker can make a protected handler perform its side effects, such as deleting or writing data, by sending a request and closing the connection immediately, without receiving any response. The end-of-life 4.x line is also affected and does not receive a fix. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, avoid async onSend or preSerialization hooks and other I/O that hold the response on routes guarded by an async authentication hook, or re-check the authorization decision inside the route handler.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-3420",
-      "published": "2026-12-11T07:17:18.897",
-      "description": "The Advanced Access Manager – Access Governance for WordPress plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 7.0.11 via the 'aam-post-list' shortcode. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other “safe” file types can be uploaded and included.",
+      "id": "CVE-2026-135218",
+      "published": "2026-12-11T13:17:47.883",
+      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, fastify keeps every received request body chunk in memory until the body is complete, while bodyLimit only counts bytes and not chunks, so a client that sends a body in very small pieces, for example one byte per chunk with chunked transfer encoding, makes the server retain about 200 times the body size for bodies under the default 1 MiB limit, and about 30 times in versions before 5.12.6. Because requestTimeout and connectionTimeout default to 0, the client can keep these bodies pending indefinitely, so a few unauthenticated connections to any route that accepts a body can exhaust the heap and crash the process. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, set requestTimeout or connectionTimeout to a nonzero value and lower bodyLimit where large bodies are not needed, or run behind a reverse proxy that buffers the request body before forwarding it.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-107766",
-      "published": "2026-12-11T07:17:13.083",
-      "description": "The WP fail2ban – Advanced Security plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'purchased_plan' parameter in all versions up to, and including, 5.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site to have previously completed the one-time Freemius connect opt-in flow, which the plugin prompts for by default; once completed, the stored payload is visible site-wide to any Administrator on every admin page.",
+      "id": "CVE-2026-116547",
+      "published": "2026-12-11T13:17:45.863",
+      "description": "The NEX-Forms – Ultimate Forms Plugin for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'page' parameter in all versions up to, and including, 9.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload must satisfy the file-extension branch check in print_record_table (e.g., by including a comma and a recognized extension such as '.pdf') to activate the vulnerable file-link rendering path where the raw stored value is interpolated into the href attribute without escaping.",
       "severity": "HIGH",
       "score": 7.2
     },
     {
-      "id": "CVE-2026-128110",
-      "published": "2026-12-11T07:17:14.820",
-      "description": "The Hide My WP Ghost – Security & Firewall plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 7.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable on sites running the plugin in Lite or Ninja mode on WordPress 6.8 or later, where the speculation-rules JSON block containing wp-admin paths is present in page output and triggers the vulnerable regex path.",
+      "id": "CVE-2026-144046",
+      "published": "2026-12-11T13:17:51.350",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Dylan Kuhn  Geo Mashup geo-mashup allows Reflected XSS.This issue affects  Geo Mashup: from n/a before 1.13.28.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.1
     },
     {
-      "id": "CVE-2026-132197",
-      "published": "2026-12-11T07:17:15.150",
-      "description": "The WF Magnific Lightbox plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 0.9.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a first-time commenter's submission passes administrator moderation, after which any visitor — including a logged-in administrator — who views the page and triggers a failed image load from the malicious link will execute the injected script.",
+      "id": "CVE-2026-148132",
+      "published": "2026-12-11T13:17:59.763",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in JS Morisset WPSSO Core wpsso allows Reflected XSS.This issue affects WPSSO Core: from n/a before 22.8.3.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.1
     },
     {
-      "id": "CVE-2026-136889",
-      "published": "2026-12-11T07:17:16.027",
-      "description": "The WP Data Access – App Builder for Tables, Forms, Dashboards, Charts & Maps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'val[<hyperlinked-column>]' parameter in all versions up to, and including, 5.5.95 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable only when an administrator has published a WPDA app or table insert endpoint configured for anonymous REST API access with a Dynamic Hyperlink mapped to a writable column and a Data Project list page that renders that column.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-136997",
-      "published": "2026-12-11T07:17:16.340",
-      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated users as it is emitted on every public frontend page.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-137005",
-      "published": "2026-12-11T07:17:16.650",
-      "description": "The Easy Optimizer – Speed, Cache & Core Web Vitals for PageSpeed (Unused CSS, Delay JS) plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_HOST' parameter in all versions up to, and including, 2.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the page caching and preload features to be enabled, which are both turned on by default under the plugin's Safe and Balanced wizard presets.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-142139",
-      "published": "2026-12-11T07:17:17.920",
-      "description": "The Advanced Forms for ACF plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[<wysiwyg_field_key>]' parameter in all versions up to, and including, 1.9.3.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the form's 'Create entries?' setting to be enabled and the form to contain an ACF WYSIWYG field, as these conditions are necessary for the malicious value to be persisted and executed.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-144221",
-      "published": "2026-12-11T07:17:18.250",
-      "description": "The HivePress – Business Directory, Listings & Classified Ads Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom attribute slug (e.g. bionotes)' parameter in all versions up to, and including, 1.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that an administrator has configured a custom user attribute whose display template places the %value% token inside an href attribute with a realistic URL prefix (containing any of ':', '/', '?', or '#'), and that front-end user profile pages are publicly accessible.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-144400",
-      "published": "2026-12-11T07:17:18.560",
-      "description": "The JetFormBuilder — Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have a publicly accessible form configured with an Insert/Update Post action that maps a WYSIWYG field to post_content, enabling an unauthenticated attacker to plant a block delimiter that WordPress renders on the post's subsequent page loads.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-120562",
-      "published": "2026-12-11T07:17:14.073",
-      "description": "The Easy Appointments plugin for WordPress is vulnerable to Insecure Direct Object Reference / Authorization Bypass Through User-Controlled Key in versions up to, and including, 4.0.3 The ajax_customer_detail() AJAX handler (action ea_get_customer_detail) authorizes non-admin reads of the wp_ea_customers table solely by checking that the caller's user ID appears in the row's user_id column, while the add_customer_data() hook attached to easy_ea_new_app appends get_current_user_id() to that same column for whichever customer row happens to match the booking's e-mail address, with no verification that the current user owns that e-mail. This makes it possible for authenticated attackers, with Subscriber-level access and above, to append their own user ID to any customer row by submitting a booking that reuses the victim's e-mail (or by forging the plugin's legacy MD5 cancel/confirm token, which still uses the hardcoded salt 'CStK4zYJSuQPnjbJ1npM' as a backward-compatible fallback in validate_token()) and then read the resulting row through ea_get_customer_detail, disclosing the stored name, e-mail, phone number, and postal address of other customers.",
+      "id": "CVE-2026-147723",
+      "published": "2026-12-11T13:17:57.630",
+      "description": "@fastify/session is a session plugin for the Fastify web framework. In versions through 11.2.1, when the session cookie is configured with secure set to 'auto', a session first created over plain HTTP stores the cookie attributes resolved for that request, without the Secure flag, and later HTTPS requests that restore the session, including the session regeneration applications typically perform at login, re-issue the session cookie still without the Secure attribute. The browser then sends the session identifier on plain-HTTP requests to the site, where an on-path attacker can read it and take over the session, including after the user logs in. Only sites reachable over HTTP without HSTS that use secure 'auto' are affected, and explicit secure true or secure false configurations are not. The issue is fixed in @fastify/session 11.2.2, and users should upgrade to 11.2.2 or later. As a workaround, set the cookie secure option to true when the application is served over HTTPS, or redirect HTTP to HTTPS with HSTS before any session is created.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.8
     },
     {
-      "id": "CVE-2026-140258",
-      "published": "2026-12-11T07:17:17.277",
-      "description": "The RepairBuddy – Repair Shop CRM & Booking Plugin for WordPress plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the wc_job_extra_items_add function in all versions up to, and including, 4.1242 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). The nonce gating the vulnerable endpoint is printed on the publicly accessible signature_request.php page, reachable without authentication via the /?wcrb_s=pickup_signature_ short URL generated after any unauthenticated booking submission, rendering the nonce check ineffective as an access control.",
+      "id": "CVE-2026-147697",
+      "published": "2026-12-11T13:17:57.333",
+      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.8.0 through 5.12.8, when fastify is configured with a nonzero handlerTimeout, a request whose lifecycle is still running when the timeout fires can crash the server: if an onError hook is still running, if a callback-style onSend or preSerialization hook completes after the timeout response was sent, or if the route handler completes while the timeout's own onError hooks run, fastify raises an uncaught exception that terminates the Node.js process and interrupts any other in-flight requests. An unauthenticated client can trigger this on any route where the handler or one of these hooks can run longer than the timeout, and a pending onSend hook could also make the timeout response carry the handler's original payload. The default handlerTimeout of 0 is not affected. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, set handlerTimeout to 0, which disables the affected timeout path.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 5.9
     },
     {
-      "id": "CVE-2026-120480",
-      "published": "2026-12-11T07:17:13.763",
-      "description": "The Admin Columns plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'closed → closedpostboxes_dashboard' parameter in all versions up to, and including, 7.1.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to have configured a Users Custom Field column mapped to the closedpostboxes_dashboard meta key, as well as clicking the forged Edit link in the resulting modal.",
-      "severity": "MEDIUM",
-      "score": 6.4
-    },
-    {
-      "id": "CVE-2026-141428",
-      "published": "2026-12-11T07:17:17.583",
-      "description": "The Essential Real Estate plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'property_map_address' parameter in all versions up to, and including, 5.3.9 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin's public no-privilege AJAX registration endpoint allows any site visitor to self-register as an ere_customer, obtain the subscriber-equivalent access needed to submit a listing, and immediately trigger the vulnerability without administrator approval. This can also be exploited by unauthenticated attackers when the plugin's Register page (created by the plugin's setup wizard by default) is published and reachable; a visitor registers and the plugin assigns them the ere_customer role, then they submit a listing with the payload, since they can then register the required account themselves.",
-      "severity": "MEDIUM",
-      "score": 6.4
-    },
-    {
-      "id": "CVE-2026-136487",
-      "published": "2026-12-11T07:17:15.447",
-      "description": "The Responsive Lightbox & Gallery plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.7.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the plugin's Comments lightbox option to be enabled (disabled by default), the attacker to have at least one previously approved comment establishing a trusted author identity under default WordPress discussion settings, and the victim to open a URL containing the rl_lightbox_script=featherlight query parameter before clicking the attacker's injected anchor. Successful exploitation additionally requires an action by an admin — the attacker cannot trigger the vulnerability on their own.",
-      "severity": "MEDIUM",
-      "score": 6.1
-    },
-    {
-      "id": "CVE-2026-127918",
-      "published": "2026-12-11T07:17:14.463",
-      "description": "The Ninja Tables – Responsive Table Builder for Data, Pricing & Product Tables plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data[message] (Fluent Forms field name — any text field attached to the table)' parameter in all versions up to, and including, 5.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "id": "CVE-2026-18033",
+      "published": "2026-12-11T13:18:03.730",
+      "description": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim Şirketi Ön Muhasebe Programı allows Stored XSS.\n\nThis issue affects Ön Muhasebe Programı: through 2026-12-11. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-137054",
-      "published": "2026-12-11T07:17:16.973",
-      "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_image (JPEG IPTC 2:120 caption)' parameter in all versions up to, and including, 7.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site administrator to have enabled the plugin's anonymous event submission feature (dbem_events_anonymous_submissions) with a Guest Default User role capable of creating pending events.",
+      "id": "CVE-2026-18213",
+      "published": "2026-12-11T13:18:03.897",
+      "description": "Missing Authorization vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim Şirketi Ön Muhasebe Programı allows Forceful Browsing.\n\nThis issue affects Ön Muhasebe Programı: through 2026-12-11. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-92968",
-      "published": "2026-12-11T07:17:19.243",
-      "description": "The WCFM – Frontend Manager for WooCommerce, Multi Vendor Marketplaces plugin for WordPress is vulnerable to Missing Authorization in versions up to, and including, 6.8.1 This is due to the WCFM_Products_Manage_Controller::processing() function accepting an attacker-controlled 'pro_id' in the wcfm_products_manage_form payload and passing it directly to wp_update_post() with no object-level ownership check and no current_user_can('edit_post', $pro_id) check — the only gate on the wp_ajax_wcfm_ajax_controller / 'wcfm-products-manage' entry point is a coarse role check (manage_woocommerce, wcfm_vendor, seller, vendor, or shop_staff). This makes it possible for authenticated attackers, with vendor-level access and above, to overwrite arbitrary WooCommerce product records on the site — including other vendors' products and the site owner's own products — modifying title, content, excerpt, SKU, price, and post_status.",
+      "id": "CVE-2026-144092",
+      "published": "2026-12-11T13:17:51.660",
+      "description": "Authentication Bypass by Primary Weakness vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Authentication Abuse.This issue affects Simple Cloudflare Turnstile: from n/a before 1.44.8.",
       "severity": "MEDIUM",
-      "score": 4.3
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-147708",
+      "published": "2026-12-11T13:17:57.483",
+      "description": "fastify is a fast and low overhead web framework for Node.js. In versions through 5.12.8, when a route's headers schema is a schema object registered with addSchema and carrying a root $id, fastify compiles the registered schema instead of its case-normalized copy, so header names written in canonical mixed case are checked against the lowercased request headers provided by Node.js and the constraints defined for those headers, such as required properties and dependencies, are not enforced. An unauthenticated client can send requests that violate the header schema and bypass any authorization logic that relies on it. Header schemas that also contain an external $ref are still not normalized and emit the documented FSTSEC002 warning. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, do not pass a registered schema object directly as a route's headers schema, and instead inline the header schema or write its header names in lowercase.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-110175",
+      "published": "2026-12-11T15:19:06.617",
+      "description": "When send_buf() fails in the Bluetooth host's bt_conn_tx_processor() (subsys/bluetooth/host/conn.c), the TX processor calls bt_conn_disconnect() inline. For a connected link this calls bt_hci_cmd_send_sync() for HCI Disconnect, which queues the command and waits for it to complete. With CONFIG_BT_TX_PROCESSOR_THREAD (the default on nearly all SoCs since v4.4.0), only the TX processor's own workqueue thread can transmit that command, and that thread is the one blocked waiting. The Bluetooth stack therefore stalls for the 10-second HCI_CMD_TIMEOUT, after which BT_ASSERT_MSG fires (CONFIG_BT_ASSERT is enabled by default) and the system halts with a fatal error.\n\nWith the integrated Zephyr link-layer controller, a remote peer can trigger the send failure. When a link terminates, the controller invalidates the connection handle in ISR context before the host processes the Disconnection Complete event. If the host is sending ACL data at that moment, ll_tx_mem_enqueue() rejects it with -EINVAL. An unauthenticated BLE peer within radio range can keep the victim busy sending (for example with ATT requests or notifications) and then end the link with LL_TERMINATE_IND or a supervision timeout, retrying until the timing lands in the window. Transport failures in external-controller drivers hit the same deadlock but are not attacker-controlled.\n\nThe impact is denial of service: all Bluetooth traffic stops for about 10 seconds, followed by a fatal error that halts or resets the device. Confidentiality and integrity are not affected. The fix defers the disconnect to the Bluetooth workqueue and holds back further transmission on the failed connection until the disconnect completes.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-125674",
+      "published": "2026-12-11T13:17:46.630",
+      "description": "A use-after-free flaw was found in GStreamer's MPEG Transport Stream (MPEG-TS) parser (the tsparse element in the gst-plugins-bad mpegtsdemux plugin). When a crafted MPEG-TS stream is processed by an application that has configured tsparse to filter a specific program onto its own output pad, an internal transport-stream section object can be freed and then read again while the parser decides whether to forward it. Successful exploitation could cause the application to crash (denial of service). No information disclosure or code execution has been demonstrated.",
+      "severity": "LOW",
+      "score": 3.1
+    },
+    {
+      "id": "CVE-2026-147483",
+      "published": "2026-12-11T15:19:09.237",
+      "description": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed.",
+      "severity": "UNKNOWN",
+      "score": null
     }
   ]
 }
