@@ -1,145 +1,145 @@
 {
-  "totalResults": 4583,
+  "totalResults": 4579,
   "items": [
     {
-      "id": "CVE-2026-149920",
-      "published": "2026-12-10T22:21:03.830",
-      "description": "If you have a Craft site with a public GraphQL endpoint that allows anonymous queries, you should update immediately.\n\n\n\nIf you can’t update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.\n\n\n\nPreconditions:\n\n  *  The GraphQL API is reachable, and the public schema is enabled with read access to at least one section.\n  *  Dev Mode is disabled, which is the recommended setting for production.\n\n\nImpact\n\nAn attacker without an account can run any SQL query with the same database permissions Craft has. They can read any table Craft can access, including users’ password hashes and GraphQL access tokens.\n\n\n\nOn MySQL and MariaDB, they can also change data.\n\nRemediation\n\nUpdate to Craft CMS 4.18.10, 5.12.6, or 6.0.0-beta.4.\n\n\n\nIf you can’t update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.\n\n\n\nMore details will be added to  GHSA-vr5f-x4ch-vcpx https://github.com/craftcms/cms/security/advisories/GHSA-vr5f-x4ch-vcpx  on January 4th, 2027, at the latest.",
+      "id": "CVE-2026-129747",
+      "published": "2026-12-11T03:20:21.620",
+      "description": "The database account is an administrator account with an empty password. An attacker who can reach the port can connect without credentials and run arbitrary SQL. Because the account has administrator rights, the attacker can also run arbitrary Java code inside the Ignition Gateway process, with that process's privileges.",
       "severity": "CRITICAL",
       "score": 9.8
     },
     {
-      "id": "CVE-2026-139933",
-      "published": "2026-12-10T22:20:31.810",
-      "description": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+      "id": "CVE-2026-123004",
+      "published": "2026-12-11T03:20:20.560",
+      "description": "A path traversal vulnerability exists in the profile import functionality that could allow an authenticated administrator to achieve arbitrary code execution with elevated privileges on Windows systems. The vulnerability stems from insufficient validation of executable file paths contained within imported profile data. An attacker with administrative access can craft a malicious profile that specifies an executable path outside of the application's intended command directory.",
       "severity": "CRITICAL",
       "score": 9.1
     },
     {
-      "id": "CVE-2026-149921",
-      "published": "2026-12-10T23:17:31.150",
-      "description": "The MongoDB Python Driver's GridFS file API does not validate the type of a caller-supplied file name before using it to build a database query. An application that forwards an externally supplied value into the affected file-management operations may have that value treated as query criteria instead of a name, which can result in unintended modification or removal of stored file data.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-147819",
-      "published": "2026-12-10T22:21:03.640",
-      "description": "Zerogic SMS Forwarder for Android prior to 10.09.24 contains a missing authentication vulnerability in the PC Sync feature that allows adjacent-network attackers and co-located Android applications to read and send SMS messages without authorization. When PC Sync is enabled, the app runs an HTTP server bound to all interfaces, typically on TCP port 8888, whose /getData endpoint dispatches caller-supplied commands without any authentication, allowing attackers to enumerate SMS conversations, retrieve message bodies including one-time passcodes, and send arbitrary SMS messages through the victim's SIM using the app's SMS permissions.",
+      "id": "CVE-2026-123885",
+      "published": "2026-12-11T03:20:20.773",
+      "description": "Starting Spring Boot applications in Spring Tools with live information mode enabled makes the running application vulnerable to JMX-based remote code execution. It affects the live information feature in all environments (Eclipse, VS Code, Theia, Cursor) except the recently introduced extension for Claude Code.\n\nAffected versions:\n- Spring Tools for Eclipse: 5.4.1 and earlier\n- Spring Tools for VSCode / Cursor / Theia: 2.4.1 and earlier",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-149993",
-      "published": "2026-12-10T23:17:31.360",
-      "description": "Postiz has a public endpoint that streams a video from a URL, used when picking a frame of a video in the media settings. It fetched the URL given by the caller and passed the remote server's content type on to the browser. The only restriction was that the URL had to end in mp4, which a query string can satisfy, so a remote server that answered with an HTML page had that page rendered, with its script, on the origin of the Postiz API.\n\nThe endpoint needs no account. The victim has to be signed in and open the crafted link.",
+      "id": "CVE-2026-150030",
+      "published": "2026-12-11T03:20:26.323",
+      "description": "Postiz lets members approve OAuth applications, such as automation tools and MCP clients, which then act on the organization through the public API. The backend accepted such a token as long as it had not been revoked, and gave it administrator rights in the organization regardless of the role of the member who approved it. It did not check whether that member was still part of the organization, and removing a member did not revoke the tokens they had approved.\n\nA member who was removed or disabled could therefore keep using a token they had approved, with administrator rights, to read, create, change and delete posts and other organization data. The OAuth applications feature is available on every installation.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 7.6
     },
     {
-      "id": "CVE-2026-97044",
-      "published": "2026-12-10T22:21:08.410",
-      "description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+      "id": "CVE-2026-134908",
+      "published": "2026-12-11T03:20:21.953",
+      "description": "The database server has a management password built into the software, the same on every install. An attacker who can reach the port can use it to shut the server down. Alarm persistence or store-and-forward then stops silently, with no gateway log entry, and does not recover until the gateway restarts.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-97047",
-      "published": "2026-12-10T22:21:08.540",
-      "description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+      "id": "CVE-2026-149759",
+      "published": "2026-12-11T03:20:23.703",
+      "description": "A flaw was found in the DVI backend of Evince. When decoding packed glyphs from a PK font, attacker-controlled run counts can overflow a signed integer and cause a heap out-of-bounds write. Opening a crafted DVI document with a crafted PK font available on the font search path can lead to a crash or arbitrary code execution.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7
     },
     {
-      "id": "CVE-2026-97048",
-      "published": "2026-12-10T22:21:08.653",
-      "description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+      "id": "CVE-2026-18913",
+      "published": "2026-12-11T03:20:27.060",
+      "description": "Software installed and run as a non-privileged user may conduct improper GPU system calls through the kernel module interface. Under misuse of the interface, concurrent destruction of related driver resources can corrupt a shared reference count, leading to a double-free of kernel memory and potential kernel memory corruption.\n\n\n\nThe product contains a concurrent code sequence that requires temporary, exclusive access to a shared resource, but a timing window exists in which the shared resource can be modified by another code sequence operating concurrently. This allows a shared reference count to be decremented incorrectly, resulting in the same memory being released twice and leading to memory corruption.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7
     },
     {
-      "id": "CVE-2026-97050",
-      "published": "2026-12-10T22:21:08.867",
-      "description": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size.",
-      "severity": "HIGH",
-      "score": 7.5
+      "id": "CVE-2026-120992",
+      "published": "2026-12-11T03:20:20.310",
+      "description": "An unrestricted file upload vulnerability exists that could allow an authenticated user to upload arbitrary files to the affected system. The vulnerability results from the application's reliance on filename extension validation to enforce file-type restrictions. Uploaded files are evaluated solely against an allowlist of permitted extensions, while the underlying file content and format are not verified.",
+      "severity": "MEDIUM",
+      "score": 6.8
     },
     {
-      "id": "CVE-2026-149870",
-      "published": "2026-12-10T21:17:36.737",
-      "description": "Postiz did not invalidate earlier reset links after a successful password reset. The fix gives new reset links a 20-minute validity period and checks that the link was issued after the account’s last invalidation time.",
-      "severity": "HIGH",
-      "score": 7.4
-    },
-    {
-      "id": "CVE-2026-149876",
-      "published": "2026-12-10T21:17:36.883",
-      "description": "Postiz exposed the organization API key to administrators without distinguishing a platform-super-admin-owned organization. The fix checks both the requesting user’s privileges and the organization’s ownership before returning the key.",
+      "id": "CVE-2026-142466",
+      "published": "2026-12-11T03:20:22.530",
+      "description": "When S2OPC runs as a Discovery Server, RegisterServer2 is accepted on SecurityPolicy None channels, and the ServerUri is not checked against the caller's certificate.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-149877",
-      "published": "2026-12-10T21:17:37.040",
-      "description": "The extension did not bind every refresh destination to the Postiz web origin that configured it and did not revalidate previously stored destinations before use. Version 2.0.1 checks both the requesting origin and refresh destination.",
+      "id": "CVE-2026-150016",
+      "published": "2026-12-11T03:20:25.260",
+      "description": "Teleport 17.2.0 before 19.0.0 buffers git push data without a size limit when auditing git commands sent through its Git proxy. The push command recorder in lib/srv/git/audit.go appends every write of the git-receive-pack stream to an in-memory buffer and only stops once a write ends with a flush-pkt. Writes are arbitrary chunks of the stream, so a client that sends the flush-pkt together with the start of the packfile, or sends a large amount of data before the flush-pkt, makes the recorder keep the whole push in memory. An authenticated user who is allowed to push through the Git proxy can exhaust the memory of the Teleport process.",
       "severity": "MEDIUM",
-      "score": 6.1
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-97049",
-      "published": "2026-12-10T22:21:08.750",
-      "description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+      "id": "CVE-2026-150025",
+      "published": "2026-12-11T03:20:25.883",
+      "description": "Teleport 15.0.0 and later, including 19.0.2 and 18.11.14, does not bound the size of Teleport Desktop Protocol (TDP) messages that desktop clients send to the Proxy Service. The proxy decodes the legacy TDP messages a client sends (in 19.x, whenever the client does not request the newer TDPB protocol), and decodeRDPResponsePDU allocates a buffer of whatever 32-bit length the client declares. The desktop WebSocket is also read without a read limit. An authenticated user with access to a Windows desktop can make the proxy allocate and buffer arbitrarily large messages and exhaust its memory, affecting every user of that proxy.",
       "severity": "MEDIUM",
-      "score": 5.9
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-149867",
-      "published": "2026-12-10T21:17:36.577",
-      "description": "Postiz did not prevent other sites from framing its OAuth consent screen. A signed-in user could be misled about an authorization action. The fix restricts framing of consent pages while allowing the intended documentation embed separately.",
+      "id": "CVE-2026-150026",
+      "published": "2026-12-11T03:20:26.123",
+      "description": "Teleport 9.0.0 and later, including 19.0.2 and 18.11.14, reads WebSocket messages without a size limit when a user joins a Kubernetes session. The session stream in lib/kube/proxy/streamproto/proto.go calls ReadMessage() on a gorilla/websocket connection with no read limit set, so each message is buffered whole in memory. An authenticated user who can join a Kubernetes session can send oversized messages and exhaust the memory of the Teleport process that serves Kubernetes access.",
+      "severity": "MEDIUM",
+      "score": 6.5
+    },
+    {
+      "id": "CVE-2026-103959",
+      "published": "2026-12-11T03:20:19.183",
+      "description": "The WCFM Marketplace – Multivendor Marketplace for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Vendor Store 'Phone' and 'Social' Fields in all versions up to, and including, 3.8.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. On marketplaces with WCFM Membership's no-approval free-plan signup, vendor-level access is self-obtainable. Without the Membership plugin, this vulnerability requires Vendor+ level access (admin-assigned).",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-149757",
+      "published": "2026-12-11T03:20:23.213",
+      "description": "An out-of-bounds read flaw was found in sssd. A local user can send a PAM request containing a zero-length string item to the PAM responder, triggering an unbounded memory scan past the request buffer that can crash the sssd_pam process, resulting in a denial of service.",
+      "severity": "MEDIUM",
+      "score": 5.5
+    },
+    {
+      "id": "CVE-2026-150031",
+      "published": "2026-12-11T03:20:26.510",
+      "description": "Postiz checks the content of directly uploaded media to make sure it is an image or a video. Media that Postiz downloaded from a URL, such as imported files, was saved through a different path that trusted the name and type the remote server gave and did not look at the content. A registered user could store an HTML or SVG file with script in the media library, served from the Postiz domain, and the script ran in the session of anyone who opened the file's link.\n\nThis affected installations using local storage, the default of the provided configuration. Self-registration is open unless DISABLE_REGISTRATION is set.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-97053",
-      "published": "2026-12-10T22:21:08.980",
-      "description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.",
+      "id": "CVE-2026-150017",
+      "published": "2026-12-11T03:20:25.450",
+      "description": "Teleport 15.0.0 before 19.0.0 does not enforce admin action MFA when GitHub, OIDC and SAML auth connectors are read with their secrets. With admin action MFA enabled, Teleport requires a fresh MFA check for sensitive operations such as reading certificate authority secrets, but the connector read endpoints in lib/auth/auth_with_roles.go return connectors including OIDC and GitHub client secrets and SAML signing keys without one. An attacker who holds an administrator's session or credentials, but not the administrator's MFA device, can read these secrets, for example with tctl get --with-secrets.",
+      "severity": "MEDIUM",
+      "score": 4.9
+    },
+    {
+      "id": "CVE-2026-150024",
+      "published": "2026-12-11T03:20:25.640",
+      "description": "Teleport 17.5.0 and later, including 19.0.2 and 18.11.14, keeps the hardware key agent's Unix socket and certificate in a fixed directory under the system temporary directory ($TMPDIR/.Teleport-PIV, which is /tmp/.Teleport-PIV when TMPDIR is unset) without checking who owns it. The agent creates the directory with os.MkdirAll, which accepts an existing directory, and writes cert.pem there without symlink protection, and Teleport clients trust the certificate they find in that directory. On a host where users share the temporary directory, a local user who creates the directory first can put their own socket and certificate there and intercept or block the victim's agent requests, or point cert.pem at another file so that the victim's agent overwrites it.",
+      "severity": "MEDIUM",
+      "score": 4.8
+    },
+    {
+      "id": "CVE-2026-150032",
+      "published": "2026-12-11T03:20:26.683",
+      "description": "Postiz can import media from connected third-party services into the media library. The service answers with the addresses of the files, and Postiz downloaded each one without checking that it pointed to a public address. A registered user who connected a service they controlled could return addresses on the internal network, such as a cloud metadata service, and Postiz requested them from the server and stored the responses in the media library.\n\nThe import needs an account, and self-registration is open unless DISABLE_REGISTRATION is set.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-150033",
+      "published": "2026-12-11T03:20:26.887",
+      "description": "Postiz offers Auto Post, which publishes new items of an RSS feed automatically, on some subscription plans only. The web interface hid it on other plans, but the backend checked whether the plan allowed webhooks rather than whether it included Auto Post. On a plan that allows webhooks but not Auto Post, a member could create, change and turn on Auto Post feeds by calling the API directly.\n\nThis affects installations with billing configured, such as the hosted service. Installations without billing make every feature available and are not affected.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-149758",
+      "published": "2026-12-11T03:20:23.500",
+      "description": "An unbounded memory growth flaw was found in sssd. A local user can trigger permanent allocation of enumeration-context hash-table entries in the sssd_nss responder by repeatedly querying distinct, nonexistent netgroup names, leading to denial of service via memory exhaustion.",
       "severity": "LOW",
-      "score": 3.7
-    },
-    {
-      "id": "CVE-2026-137352",
-      "published": "2026-12-10T21:17:28.453",
-      "description": "LimeSurvey Community Edition versions 7.12.1 through 7.13.1 contain a stored cross-site scripting vulnerability in Map questions. An unauthenticated participant can save a crafted map answer that is later rendered without HTML attribute encoding when a saved response is resumed. A victim who opens the crafted resume link executes script in the LimeSurvey origin; when the victim is an authenticated administrator, the script can perform actions allowed by that administration session, including creating a privileged account.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-137676",
-      "published": "2026-12-10T22:20:29.820",
-      "description": "LimeSurvey Community Edition versions 7.12.1 through 7.14.0 contain a stored cross-site scripting vulnerability in the Central Participant Database attribute editor. An authenticated user with participant-panel create permission can submit an arbitrary key in the ParticipantAttributeNameLanguages array, which is saved as a language code without validation. When a user with permission to edit CPDB attributes opens the attribute, the stored key is returned in modal HTML without contextual output encoding and inserted with jQuery. The attacker-controlled script executes in the victim's LimeSurvey origin and can perform actions available to the victim's session.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-73527",
-      "published": "2026-12-10T22:21:06.277",
-      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-125296",
-      "published": "2026-12-10T23:17:28.173",
-      "description": "A potential security vulnerability has been identified in certain HP PageWide XL printers that could potentially allow disclosure of stored network credentials that associated with the Scan to Network functionality.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-146831",
-      "published": "2026-12-10T23:17:28.823",
-      "description": "Reachable Assertion (CWE-617) in TCPlp TCP input handling (tcplp_input() in third_party/tcplp/bsdtcp/tcp_input.c) in The OpenThread Authors OpenThread from commit 024c630b03b08e4b2c66b42b6f6fba065c21defe before commit 194545757287206e45116900e1282712177a295b (including monthly releases v2026.06.0 through v2026.12.0 and reference tags thread-reference-20221027, thread-reference-20230119, thread-reference-20230706, and thread-reference-20250612) allows an unauthenticated attacker on an adjacent network (such as a LAN host sending IPv6 traffic through a Thread Border Router to a device's off-mesh routable address, or an on-mesh node) to cause a Denial of Service via a single crafted IPv6 TCP segment with the SYN and RST flags set and ACK clear sent to a listening TCP port.\n\n\n\nThis issue affects builds with TCP enabled (OPENTHREAD_CONFIG_TCP_ENABLE=1, enabled by default) when an application has opened a TCP listening socket (otTcpListen()). Because tcplp_input() fails to ignore incoming RST segments on a listening socket before reaching KASSERT((thflags & (TH_RST|TH_ACK)) == 0, ...), the assertion calls tcplp_sys_panic() and OT_ASSERT(false), aborting or resetting the device when assertions are enabled (OPENTHREAD_CONFIG_ASSERT_ENABLE=1). When assertions are disabled, execution continues past the assertion and improperly allocates a connection endpoint (transmitting a bogus SYN|ACK or, when combined with TCP Fast Open, permanently orphaning the accepted endpoint in SYN_RECEIVED).\n\n\n\nCommit 194545757287206e45116900e1282712177a295b (PR #14064) resolves this by ignoring incoming TH_RST segments on listening sockets prior to TH_SYN/TH_ACK handling per RFC 9293 Section 3.10.7.2, and additionally hardens tcp_do_segment() to prevent a related reachable assertion in tcp_reass() on past 0-length segments during TCP Fast Open SYN_RECEIVED and to keep window-trimmed TH_FIN flags cleared during reassembly.",
-      "severity": "UNKNOWN",
-      "score": null
+      "score": 3.3
     }
   ]
 }
