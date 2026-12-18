@@ -1,145 +1,145 @@
 {
-  "totalResults": 4579,
+  "totalResults": 4637,
   "items": [
     {
-      "id": "CVE-2026-129747",
-      "published": "2026-12-11T03:20:21.620",
-      "description": "The database account is an administrator account with an empty password. An attacker who can reach the port can connect without credentials and run arbitrary SQL. Because the account has administrator rights, the attacker can also run arbitrary Java code inside the Ignition Gateway process, with that process's privileges.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-123004",
-      "published": "2026-12-11T03:20:20.560",
-      "description": "A path traversal vulnerability exists in the profile import functionality that could allow an authenticated administrator to achieve arbitrary code execution with elevated privileges on Windows systems. The vulnerability stems from insufficient validation of executable file paths contained within imported profile data. An attacker with administrative access can craft a malicious profile that specifies an executable path outside of the application's intended command directory.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-123885",
-      "published": "2026-12-11T03:20:20.773",
-      "description": "Starting Spring Boot applications in Spring Tools with live information mode enabled makes the running application vulnerable to JMX-based remote code execution. It affects the live information feature in all environments (Eclipse, VS Code, Theia, Cursor) except the recently introduced extension for Claude Code.\n\nAffected versions:\n- Spring Tools for Eclipse: 5.4.1 and earlier\n- Spring Tools for VSCode / Cursor / Theia: 2.4.1 and earlier",
+      "id": "CVE-2026-119082",
+      "published": "2026-12-11T07:17:13.443",
+      "description": "The OTP Authenticator plugin for WordPress is vulnerable to Authentication Bypass in versions up to, and including, 1.1 This is due to the plugin's passwordless-login API handler returning the generated one-time password inside the JSON response of the unauthenticated `request_otp_code` endpoint (the gateway's `request_code()` attaches `$result['otp_code'] = $otp_code` and `handle_api_request()` forwards the entire result through `wp_send_json_success()`), while the only gate — an `otpa_nonce` — is served to logged-out visitors on the public passwordless-login page and keyed to the caller's IP. The passwordless handler also looks up the target account by the attacker-supplied `payload[identifier]` and promotes the request's user context via `wp_set_current_user()` before persisting and later verifying the OTP, which means the same anonymous session can immediately replay the disclosed code to `verify_otp_code` and receive a `wp_set_auth_cookie()` for the chosen user. This makes it possible for unauthenticated attackers to log in as any user, including an administrator, whose email address is known and whose `otpa_mail` identifier has been initialized (which happens automatically the first time that user's profile page is rendered), provided Passwordless Authentication is enabled.",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.1
     },
     {
-      "id": "CVE-2026-150030",
-      "published": "2026-12-11T03:20:26.323",
-      "description": "Postiz lets members approve OAuth applications, such as automation tools and MCP clients, which then act on the organization through the public API. The backend accepted such a token as long as it had not been revoked, and gave it administrator rights in the organization regardless of the role of the member who approved it. It did not check whether that member was still part of the organization, and removing a member did not revoke the tokens they had approved.\n\nA member who was removed or disabled could therefore keep using a token they had approved, with administrator rights, to read, create, change and delete posts and other organization data. The OAuth applications feature is available on every installation.",
-      "severity": "HIGH",
-      "score": 7.6
-    },
-    {
-      "id": "CVE-2026-134908",
-      "published": "2026-12-11T03:20:21.953",
-      "description": "The database server has a management password built into the software, the same on every install. An attacker who can reach the port can use it to shut the server down. Alarm persistence or store-and-forward then stops silently, with no gateway log entry, and does not recover until the gateway restarts.",
+      "id": "CVE-2026-136525",
+      "published": "2026-12-11T07:17:15.730",
+      "description": "The Support Genix – Helpdesk, AI Chatbot, Knowledge Base & Customer Support Ticketing System plugin for WordPress is vulnerable to time-based SQL Injection via the 'payload' parameter in all versions up to, and including, 1.4.59 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The required nonce is publicly exposed on any page rendering the plugin's [supportgenix] portal shortcode, making the endpoint fully exploitable without an account.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-149759",
-      "published": "2026-12-11T03:20:23.703",
-      "description": "A flaw was found in the DVI backend of Evince. When decoding packed glyphs from a PK font, attacker-controlled run counts can overflow a signed integer and cause a heap out-of-bounds write. Opening a crafted DVI document with a crafted PK font available on the font search path can lead to a crash or arbitrary code execution.",
+      "id": "CVE-2026-3420",
+      "published": "2026-12-11T07:17:18.897",
+      "description": "The Advanced Access Manager – Access Governance for WordPress plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 7.0.11 via the 'aam-post-list' shortcode. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other “safe” file types can be uploaded and included.",
       "severity": "HIGH",
-      "score": 7
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-18913",
-      "published": "2026-12-11T03:20:27.060",
-      "description": "Software installed and run as a non-privileged user may conduct improper GPU system calls through the kernel module interface. Under misuse of the interface, concurrent destruction of related driver resources can corrupt a shared reference count, leading to a double-free of kernel memory and potential kernel memory corruption.\n\n\n\nThe product contains a concurrent code sequence that requires temporary, exclusive access to a shared resource, but a timing window exists in which the shared resource can be modified by another code sequence operating concurrently. This allows a shared reference count to be decremented incorrectly, resulting in the same memory being released twice and leading to memory corruption.",
+      "id": "CVE-2026-107766",
+      "published": "2026-12-11T07:17:13.083",
+      "description": "The WP fail2ban – Advanced Security plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'purchased_plan' parameter in all versions up to, and including, 5.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site to have previously completed the one-time Freemius connect opt-in flow, which the plugin prompts for by default; once completed, the stored payload is visible site-wide to any Administrator on every admin page.",
       "severity": "HIGH",
-      "score": 7
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-120992",
-      "published": "2026-12-11T03:20:20.310",
-      "description": "An unrestricted file upload vulnerability exists that could allow an authenticated user to upload arbitrary files to the affected system. The vulnerability results from the application's reliance on filename extension validation to enforce file-type restrictions. Uploaded files are evaluated solely against an allowlist of permitted extensions, while the underlying file content and format are not verified.",
-      "severity": "MEDIUM",
-      "score": 6.8
+      "id": "CVE-2026-128110",
+      "published": "2026-12-11T07:17:14.820",
+      "description": "The Hide My WP Ghost – Security & Firewall plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 7.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable on sites running the plugin in Lite or Ninja mode on WordPress 6.8 or later, where the speculation-rules JSON block containing wp-admin paths is present in page output and triggers the vulnerable regex path.",
+      "severity": "HIGH",
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-142466",
-      "published": "2026-12-11T03:20:22.530",
-      "description": "When S2OPC runs as a Discovery Server, RegisterServer2 is accepted on SecurityPolicy None channels, and the ServerUri is not checked against the caller's certificate.",
+      "id": "CVE-2026-132197",
+      "published": "2026-12-11T07:17:15.150",
+      "description": "The WF Magnific Lightbox plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 0.9.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a first-time commenter's submission passes administrator moderation, after which any visitor — including a logged-in administrator — who views the page and triggers a failed image load from the malicious link will execute the injected script.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-136889",
+      "published": "2026-12-11T07:17:16.027",
+      "description": "The WP Data Access – App Builder for Tables, Forms, Dashboards, Charts & Maps plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'val[<hyperlinked-column>]' parameter in all versions up to, and including, 5.5.95 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable only when an administrator has published a WPDA app or table insert endpoint configured for anonymous REST API access with a Dynamic Hyperlink mapped to a writable column and a Data Project list page that renders that column.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-136997",
+      "published": "2026-12-11T07:17:16.340",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated users as it is emitted on every public frontend page.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-137005",
+      "published": "2026-12-11T07:17:16.650",
+      "description": "The Easy Optimizer – Speed, Cache & Core Web Vitals for PageSpeed (Unused CSS, Delay JS) plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_HOST' parameter in all versions up to, and including, 2.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the page caching and preload features to be enabled, which are both turned on by default under the plugin's Safe and Balanced wizard presets.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-142139",
+      "published": "2026-12-11T07:17:17.920",
+      "description": "The Advanced Forms for ACF plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[<wysiwyg_field_key>]' parameter in all versions up to, and including, 1.9.3.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the form's 'Create entries?' setting to be enabled and the form to contain an ACF WYSIWYG field, as these conditions are necessary for the malicious value to be persisted and executed.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-144221",
+      "published": "2026-12-11T07:17:18.250",
+      "description": "The HivePress – Business Directory, Listings & Classified Ads Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom attribute slug (e.g. bionotes)' parameter in all versions up to, and including, 1.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that an administrator has configured a custom user attribute whose display template places the %value% token inside an href attribute with a realistic URL prefix (containing any of ':', '/', '?', or '#'), and that front-end user profile pages are publicly accessible.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-144400",
+      "published": "2026-12-11T07:17:18.560",
+      "description": "The JetFormBuilder — Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have a publicly accessible form configured with an Insert/Update Post action that maps a WYSIWYG field to post_content, enabling an unauthenticated attacker to plant a block delimiter that WordPress renders on the post's subsequent page loads.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-120562",
+      "published": "2026-12-11T07:17:14.073",
+      "description": "The Easy Appointments plugin for WordPress is vulnerable to Insecure Direct Object Reference / Authorization Bypass Through User-Controlled Key in versions up to, and including, 4.0.3 The ajax_customer_detail() AJAX handler (action ea_get_customer_detail) authorizes non-admin reads of the wp_ea_customers table solely by checking that the caller's user ID appears in the row's user_id column, while the add_customer_data() hook attached to easy_ea_new_app appends get_current_user_id() to that same column for whichever customer row happens to match the booking's e-mail address, with no verification that the current user owns that e-mail. This makes it possible for authenticated attackers, with Subscriber-level access and above, to append their own user ID to any customer row by submitting a booking that reuses the victim's e-mail (or by forging the plugin's legacy MD5 cancel/confirm token, which still uses the hardcoded salt 'CStK4zYJSuQPnjbJ1npM' as a backward-compatible fallback in validate_token()) and then read the resulting row through ea_get_customer_detail, disclosing the stored name, e-mail, phone number, and postal address of other customers.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-150016",
-      "published": "2026-12-11T03:20:25.260",
-      "description": "Teleport 17.2.0 before 19.0.0 buffers git push data without a size limit when auditing git commands sent through its Git proxy. The push command recorder in lib/srv/git/audit.go appends every write of the git-receive-pack stream to an in-memory buffer and only stops once a write ends with a flush-pkt. Writes are arbitrary chunks of the stream, so a client that sends the flush-pkt together with the start of the packfile, or sends a large amount of data before the flush-pkt, makes the recorder keep the whole push in memory. An authenticated user who is allowed to push through the Git proxy can exhaust the memory of the Teleport process.",
+      "id": "CVE-2026-140258",
+      "published": "2026-12-11T07:17:17.277",
+      "description": "The RepairBuddy – Repair Shop CRM & Booking Plugin for WordPress plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the wc_job_extra_items_add function in all versions up to, and including, 4.1242 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). The nonce gating the vulnerable endpoint is printed on the publicly accessible signature_request.php page, reachable without authentication via the /?wcrb_s=pickup_signature_ short URL generated after any unauthenticated booking submission, rendering the nonce check ineffective as an access control.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-150025",
-      "published": "2026-12-11T03:20:25.883",
-      "description": "Teleport 15.0.0 and later, including 19.0.2 and 18.11.14, does not bound the size of Teleport Desktop Protocol (TDP) messages that desktop clients send to the Proxy Service. The proxy decodes the legacy TDP messages a client sends (in 19.x, whenever the client does not request the newer TDPB protocol), and decodeRDPResponsePDU allocates a buffer of whatever 32-bit length the client declares. The desktop WebSocket is also read without a read limit. An authenticated user with access to a Windows desktop can make the proxy allocate and buffer arbitrarily large messages and exhaust its memory, affecting every user of that proxy.",
-      "severity": "MEDIUM",
-      "score": 6.5
-    },
-    {
-      "id": "CVE-2026-150026",
-      "published": "2026-12-11T03:20:26.123",
-      "description": "Teleport 9.0.0 and later, including 19.0.2 and 18.11.14, reads WebSocket messages without a size limit when a user joins a Kubernetes session. The session stream in lib/kube/proxy/streamproto/proto.go calls ReadMessage() on a gorilla/websocket connection with no read limit set, so each message is buffered whole in memory. An authenticated user who can join a Kubernetes session can send oversized messages and exhaust the memory of the Teleport process that serves Kubernetes access.",
-      "severity": "MEDIUM",
-      "score": 6.5
-    },
-    {
-      "id": "CVE-2026-103959",
-      "published": "2026-12-11T03:20:19.183",
-      "description": "The WCFM Marketplace – Multivendor Marketplace for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Vendor Store 'Phone' and 'Social' Fields in all versions up to, and including, 3.8.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. On marketplaces with WCFM Membership's no-approval free-plan signup, vendor-level access is self-obtainable. Without the Membership plugin, this vulnerability requires Vendor+ level access (admin-assigned).",
+      "id": "CVE-2026-120480",
+      "published": "2026-12-11T07:17:13.763",
+      "description": "The Admin Columns plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'closed → closedpostboxes_dashboard' parameter in all versions up to, and including, 7.1.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to have configured a Users Custom Field column mapped to the closedpostboxes_dashboard meta key, as well as clicking the forged Edit link in the resulting modal.",
       "severity": "MEDIUM",
       "score": 6.4
     },
     {
-      "id": "CVE-2026-149757",
-      "published": "2026-12-11T03:20:23.213",
-      "description": "An out-of-bounds read flaw was found in sssd. A local user can send a PAM request containing a zero-length string item to the PAM responder, triggering an unbounded memory scan past the request buffer that can crash the sssd_pam process, resulting in a denial of service.",
+      "id": "CVE-2026-141428",
+      "published": "2026-12-11T07:17:17.583",
+      "description": "The Essential Real Estate plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'property_map_address' parameter in all versions up to, and including, 5.3.9 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The plugin's public no-privilege AJAX registration endpoint allows any site visitor to self-register as an ere_customer, obtain the subscriber-equivalent access needed to submit a listing, and immediately trigger the vulnerability without administrator approval. This can also be exploited by unauthenticated attackers when the plugin's Register page (created by the plugin's setup wizard by default) is published and reachable; a visitor registers and the plugin assigns them the ere_customer role, then they submit a listing with the payload, since they can then register the required account themselves.",
       "severity": "MEDIUM",
-      "score": 5.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-150031",
-      "published": "2026-12-11T03:20:26.510",
-      "description": "Postiz checks the content of directly uploaded media to make sure it is an image or a video. Media that Postiz downloaded from a URL, such as imported files, was saved through a different path that trusted the name and type the remote server gave and did not look at the content. A registered user could store an HTML or SVG file with script in the media library, served from the Postiz domain, and the script ran in the session of anyone who opened the file's link.\n\nThis affected installations using local storage, the default of the provided configuration. Self-registration is open unless DISABLE_REGISTRATION is set.",
+      "id": "CVE-2026-136487",
+      "published": "2026-12-11T07:17:15.447",
+      "description": "The Responsive Lightbox & Gallery plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.7.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the plugin's Comments lightbox option to be enabled (disabled by default), the attacker to have at least one previously approved comment establishing a trusted author identity under default WordPress discussion settings, and the victim to open a URL containing the rl_lightbox_script=featherlight query parameter before clicking the attacker's injected anchor. Successful exploitation additionally requires an action by an admin — the attacker cannot trigger the vulnerability on their own.",
+      "severity": "MEDIUM",
+      "score": 6.1
+    },
+    {
+      "id": "CVE-2026-127918",
+      "published": "2026-12-11T07:17:14.463",
+      "description": "The Ninja Tables – Responsive Table Builder for Data, Pricing & Product Tables plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data[message] (Fluent Forms field name — any text field attached to the table)' parameter in all versions up to, and including, 5.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-150017",
-      "published": "2026-12-11T03:20:25.450",
-      "description": "Teleport 15.0.0 before 19.0.0 does not enforce admin action MFA when GitHub, OIDC and SAML auth connectors are read with their secrets. With admin action MFA enabled, Teleport requires a fresh MFA check for sensitive operations such as reading certificate authority secrets, but the connector read endpoints in lib/auth/auth_with_roles.go return connectors including OIDC and GitHub client secrets and SAML signing keys without one. An attacker who holds an administrator's session or credentials, but not the administrator's MFA device, can read these secrets, for example with tctl get --with-secrets.",
+      "id": "CVE-2026-137054",
+      "published": "2026-12-11T07:17:16.973",
+      "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_image (JPEG IPTC 2:120 caption)' parameter in all versions up to, and including, 7.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site administrator to have enabled the plugin's anonymous event submission feature (dbem_events_anonymous_submissions) with a Guest Default User role capable of creating pending events.",
       "severity": "MEDIUM",
-      "score": 4.9
+      "score": 5.4
     },
     {
-      "id": "CVE-2026-150024",
-      "published": "2026-12-11T03:20:25.640",
-      "description": "Teleport 17.5.0 and later, including 19.0.2 and 18.11.14, keeps the hardware key agent's Unix socket and certificate in a fixed directory under the system temporary directory ($TMPDIR/.Teleport-PIV, which is /tmp/.Teleport-PIV when TMPDIR is unset) without checking who owns it. The agent creates the directory with os.MkdirAll, which accepts an existing directory, and writes cert.pem there without symlink protection, and Teleport clients trust the certificate they find in that directory. On a host where users share the temporary directory, a local user who creates the directory first can put their own socket and certificate there and intercept or block the victim's agent requests, or point cert.pem at another file so that the victim's agent overwrites it.",
-      "severity": "MEDIUM",
-      "score": 4.8
-    },
-    {
-      "id": "CVE-2026-150032",
-      "published": "2026-12-11T03:20:26.683",
-      "description": "Postiz can import media from connected third-party services into the media library. The service answers with the addresses of the files, and Postiz downloaded each one without checking that it pointed to a public address. A registered user who connected a service they controlled could return addresses on the internal network, such as a cloud metadata service, and Postiz requested them from the server and stored the responses in the media library.\n\nThe import needs an account, and self-registration is open unless DISABLE_REGISTRATION is set.",
+      "id": "CVE-2026-92968",
+      "published": "2026-12-11T07:17:19.243",
+      "description": "The WCFM – Frontend Manager for WooCommerce, Multi Vendor Marketplaces plugin for WordPress is vulnerable to Missing Authorization in versions up to, and including, 6.8.1 This is due to the WCFM_Products_Manage_Controller::processing() function accepting an attacker-controlled 'pro_id' in the wcfm_products_manage_form payload and passing it directly to wp_update_post() with no object-level ownership check and no current_user_can('edit_post', $pro_id) check — the only gate on the wp_ajax_wcfm_ajax_controller / 'wcfm-products-manage' entry point is a coarse role check (manage_woocommerce, wcfm_vendor, seller, vendor, or shop_staff). This makes it possible for authenticated attackers, with vendor-level access and above, to overwrite arbitrary WooCommerce product records on the site — including other vendors' products and the site owner's own products — modifying title, content, excerpt, SKU, price, and post_status.",
       "severity": "MEDIUM",
       "score": 4.3
-    },
-    {
-      "id": "CVE-2026-150033",
-      "published": "2026-12-11T03:20:26.887",
-      "description": "Postiz offers Auto Post, which publishes new items of an RSS feed automatically, on some subscription plans only. The web interface hid it on other plans, but the backend checked whether the plan allowed webhooks rather than whether it included Auto Post. On a plan that allows webhooks but not Auto Post, a member could create, change and turn on Auto Post feeds by calling the API directly.\n\nThis affects installations with billing configured, such as the hosted service. Installations without billing make every feature available and are not affected.",
-      "severity": "MEDIUM",
-      "score": 4.3
-    },
-    {
-      "id": "CVE-2026-149758",
-      "published": "2026-12-11T03:20:23.500",
-      "description": "An unbounded memory growth flaw was found in sssd. A local user can trigger permanent allocation of enumeration-context hash-table entries in the sssd_nss responder by repeatedly querying distinct, nonexistent netgroup names, leading to denial of service via memory exhaustion.",
-      "severity": "LOW",
-      "score": 3.3
     }
   ]
 }
