@@ -1,143 +1,143 @@
 {
-  "totalResults": 4726,
+  "totalResults": 4842,
   "items": [
     {
-      "id": "CVE-2026-141082",
-      "published": "2026-12-11T13:17:49.793",
-      "description": "Deserialization of Untrusted Data vulnerability in Ruben Garcia AutomatorWP automatorwp allows Object Injection.This issue affects AutomatorWP: from n/a before 6.1.6.",
+      "id": "CVE-2026-125936",
+      "published": "2026-12-11T18:22:07.210",
+      "description": "In Sungrow Logger1000A, a privileged service account uses a predictable password-generation mechanism. If the account is enabled, an attacker may be able to derive valid credentials and obtain unauthorized access to the device with elevated privileges.",
       "severity": "CRITICAL",
-      "score": 9.8
+      "score": 9.9
     },
     {
-      "id": "CVE-2026-143989",
-      "published": "2026-12-11T15:19:08.730",
-      "description": "Incorrect Privilege Assignment vulnerability in Jonathan Daggerhart OpenID Connect Generic Client daggerhart-openid-connect-generic allows Privilege Escalation.This issue affects OpenID Connect Generic Client: from n/a before 3.11.7.",
+      "id": "CVE-2026-125938",
+      "published": "2026-12-11T18:22:07.573",
+      "description": "In Sungrow Logger1000A, the password recovery mechanism relies on hardcoded cryptographic material and predictable inputs. An attacker with knowledge of device-specific information may be able to generate valid password reset credentials and gain unauthorized access to privileged accounts.",
       "severity": "CRITICAL",
-      "score": 9.8
+      "score": 9.9
     },
     {
-      "id": "CVE-2026-137331",
-      "published": "2026-12-11T15:19:08.103",
-      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a type juggling vulnerability in validateDelete() that allows unauthenticated guests to bypass delete permission checks. Attackers can send a nodeid with an appended letter to content delete AJAX API methods using the guest security token, permanently deleting any post, private message, or channel.",
+      "id": "CVE-2026-136494",
+      "published": "2026-12-11T18:23:11.807",
+      "description": "PostgreSQL Anonymizer contains a vulnerability that allows any login role to execute arbitrary code with the privileges of the PostgreSQL superuser who installed the extension. The eight anon.pseudo_*() pseudonymization functions are declared SECURITY DEFINER, are executable by PUBLIC, and accept a polymorphic seed argument of type ANYELEMENT. Inside the superuser security context, that seed is cast to text. A non-superuser can define a composite type and a cast to text backed by its own function in the temporary schema, then pass a value of that type to one of these functions, so that the attacker's cast function runs as the superuser. This bypasses the anon.nosuperuser and anon.restrict_to_trusted_schemas protections, which are only enforced in the masking engine. Exploitation requires that the fake-data tables have been loaded with anon.init(), the standard installation step for the pseudonymization functions. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
       "severity": "CRITICAL",
-      "score": 9.1
+      "score": 9.9
     },
     {
-      "id": "CVE-2026-147299",
-      "published": "2026-12-11T13:17:52.493",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Stéphane Bouey Falang multilanguage falang allows Cross Site Request Forgery.This issue affects Falang multilanguage: from n/a before 1.4.10.",
+      "id": "CVE-2026-136498",
+      "published": "2026-12-11T18:23:12.307",
+      "description": "PostgreSQL Anonymizer provides SECURITY DEFINER functions, owned by the role that installed the extension and executable by PUBLIC, that use unqualified type casts: anon.hash() and anon.random_hash() cast to BYTEA in anon.digest(), and the anon.pseudo_*() functions cast to TEXT in anon.projection_to_oid(). Although these functions set an empty search_path, PostgreSQL still resolves types and relations in the session temporary schema (pg_temp) before anything else. Any user able to connect and create objects in pg_temp (granted to PUBLIC by default via the TEMPORARY privilege) can create a domain named pg_temp.bytea or pg_temp.text whose CHECK constraint runs arbitrary code; when the definer function evaluates the unqualified cast, that code runs with the privileges of the extension owner, allowing escalation to superuser. The issue is fixed in PostgreSQL Anonymizer 3.4.0 and later versions.",
+      "severity": "CRITICAL",
+      "score": 9.9
+    },
+    {
+      "id": "CVE-2026-126930",
+      "published": "2026-12-11T18:22:10.790",
+      "description": "Dynon SkyView applies no software interlock on the autopilot servo command path, which could allow an attacker who has gained code or script execution on the display to issue pitch, roll, and yaw servo commands the pilot did not initiate, which may present a physical safety risk.",
+      "severity": "CRITICAL",
+      "score": 9.3
+    },
+    {
+      "id": "CVE-2026-126929",
+      "published": "2026-12-11T18:22:10.630",
+      "description": "Dynon SkyView runs a network file service that is enabled by default and performs no authentication, which could allow an unauthenticated attacker on the network to read and write files, execute arbitrary code as root, restart the unit, and manipulate flight data shown on the primary flight display, which could present a physical safety risk.",
       "severity": "HIGH",
       "score": 8.8
     },
     {
-      "id": "CVE-2026-120972",
-      "published": "2026-12-11T15:19:07.577",
-      "description": "A **missing check** of the session user during SMB reauthentication has been found in the smbd_smb2_reauth_generic_return() function in smb2_sesssetup.c of the SMB file server in the **Samba** package. This occurs because reauthentication keeps the session the first client opened and assigns that session to the user from the new login. A network attacker can open an anonymous session on the file server without an account. The victim has to connect to an SMB or HTTP server that the attacker controls. While that connection is still in progress, the attacker forwards the victim's NTLM login to the file server and submits it as a reauthentication of the session the attacker already opened, without learning the victim's password. The attacker can also do this with Kerberos login that the victim client produces for this file server, and the attacker can submit that login in the same reauthentication. The server then treats the attacker's session as the victim, including when the victim is an administrator. The attacker can read, change, create, and delete that victim's files. When the attacker has victim's domain administrator login, the attacker can also disconnect the other clients of the file server. Those clients can connect again. The attacker cannot stop the file server.",
+      "id": "CVE-2026-144168",
+      "published": "2026-12-11T18:23:55.333",
+      "description": "Incorrect Privilege Assignment vulnerability in axew3.com WP w3all phpBB wp-w3all-phpbb-integration allows Privilege Escalation.This issue affects WP w3all phpBB: from n/a before 3.2.8.9.",
       "severity": "HIGH",
-      "score": 8.3
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-147820",
-      "published": "2026-12-11T15:19:09.570",
-      "description": "chibisafe from 6.3.0 prior to 7.0.0 contains a missing authorization vulnerability in the bulk file delete endpoint that allows authenticated users to delete files belonging to other users. The POST /api/files/delete handler in packages/backend/src/routes/files/BulkDeleteFiles.ts removes file records matching the UUIDs supplied in the request body without restricting the deletion to files owned by the requesting user, so attackers who know a victim's file UUIDs, for example from shared file links or albums, can remove those files from the victim's account.",
+      "id": "CVE-2026-148128",
+      "published": "2026-12-11T18:24:11.437",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Josh Kohlbach SaveTo Wishlist Lite saveto-wishlist-lite-for-woocommerce allows Cross Site Request Forgery.This issue affects SaveTo Wishlist Lite: from n/a before 1.1.9.1.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-133326",
-      "published": "2026-12-11T13:17:47.540",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, when an async hook rejects a request by sending a response, such as an authentication hook returning a 401, and a later async hook that performs I/O still holds the response, fastify treats the reply as sent as soon as the client disconnects, even though nothing was written, and continues the request lifecycle so the protected route handler runs. An unauthenticated attacker can make a protected handler perform its side effects, such as deleting or writing data, by sending a request and closing the connection immediately, without receiving any response. The end-of-life 4.x line is also affected and does not receive a fix. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, avoid async onSend or preSerialization hooks and other I/O that hold the response on routes guarded by an async authentication hook, or re-check the authorization decision inside the route handler.",
+      "id": "CVE-2026-148129",
+      "published": "2026-12-11T18:24:11.600",
+      "description": "Cross-Site Request Forgery (CSRF) vulnerability in tychesoftwares Order Delivery Date for WooCommerce order-delivery-date-for-woocommerce allows Cross Site Request Forgery.This issue affects Order Delivery Date for WooCommerce: from n/a before 5.0.0.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-72002",
+      "published": "2026-12-11T19:18:20.600",
+      "description": "Homarr from 1.65.0 prior to 2.5.0 contains a cross-site request forgery vulnerability in the MCP OAuth authorization endpoint that allows unauthenticated attackers to obtain a persistent API key bound to a logged-in user. The GET /api/mcp/oauth/authorize handler issues an authorization code for any session cookie sent with the request, without a consent step or origin check, and dynamic client registration is unauthenticated. Attackers can register a client with their own redirect URI and lure a logged-in user to a page that navigates to the authorization endpoint, then exchange the returned code for an API key that carries the victim's full privileges, including administrative access when the victim is an administrator.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-125937",
+      "published": "2026-12-11T18:22:07.390",
+      "description": "In Sungrow Logger1000A, an authenticated attacker may be able to upload and install a malicious firmware package, resulting in arbitrary code execution with elevated privileges.",
+      "severity": "HIGH",
+      "score": 8.2
+    },
+    {
+      "id": "CVE-2026-126927",
+      "published": "2026-12-11T18:22:10.300",
+      "description": "Dynon SkyView includes a privileged local command service that executes commands without authenticating the caller, which could allow a local attacker to run arbitrary commands as root on the device.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-126928",
+      "published": "2026-12-11T18:22:10.467",
+      "description": "Dynon SkyView exposes a network console that executes input through a scripting interpreter without authentication and disables the device’s safety watchdogs on the same path, which could allow an unauthenticated attacker on the network to run arbitrary commands as root. Reachability of this console is governed by a build-type value rather than a dedicated security control. Disabling the safety watchdogs on a device that drives primary flight instrumentation could present a physical safety risk.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-135218",
-      "published": "2026-12-11T13:17:47.883",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, fastify keeps every received request body chunk in memory until the body is complete, while bodyLimit only counts bytes and not chunks, so a client that sends a body in very small pieces, for example one byte per chunk with chunked transfer encoding, makes the server retain about 200 times the body size for bodies under the default 1 MiB limit, and about 30 times in versions before 5.12.6. Because requestTimeout and connectionTimeout default to 0, the client can keep these bodies pending indefinitely, so a few unauthenticated connections to any route that accepts a body can exhaust the heap and crash the process. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, set requestTimeout or connectionTimeout to a nonzero value and lower bodyLimit where large bodies are not needed, or run behind a reverse proxy that buffers the request body before forwarding it.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-116547",
-      "published": "2026-12-11T13:17:45.863",
-      "description": "The NEX-Forms – Ultimate Forms Plugin for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'page' parameter in all versions up to, and including, 9.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload must satisfy the file-extension branch check in print_record_table (e.g., by including a comma and a recognized extension such as '.pdf') to activate the vulnerable file-link rendering path where the raw stored value is interpolated into the href attribute without escaping.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-144046",
-      "published": "2026-12-11T13:17:51.350",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Dylan Kuhn  Geo Mashup geo-mashup allows Reflected XSS.This issue affects  Geo Mashup: from n/a before 1.13.28.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-148132",
-      "published": "2026-12-11T13:17:59.763",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in JS Morisset WPSSO Core wpsso allows Reflected XSS.This issue affects WPSSO Core: from n/a before 22.8.3.",
-      "severity": "HIGH",
-      "score": 7.1
-    },
-    {
-      "id": "CVE-2026-147723",
-      "published": "2026-12-11T13:17:57.630",
-      "description": "@fastify/session is a session plugin for the Fastify web framework. In versions through 11.2.1, when the session cookie is configured with secure set to 'auto', a session first created over plain HTTP stores the cookie attributes resolved for that request, without the Secure flag, and later HTTPS requests that restore the session, including the session regeneration applications typically perform at login, re-issue the session cookie still without the Secure attribute. The browser then sends the session identifier on plain-HTTP requests to the site, where an on-path attacker can read it and take over the session, including after the user logs in. Only sites reachable over HTTP without HSTS that use secure 'auto' are affected, and explicit secure true or secure false configurations are not. The issue is fixed in @fastify/session 11.2.2, and users should upgrade to 11.2.2 or later. As a workaround, set the cookie secure option to true when the application is served over HTTPS, or redirect HTTP to HTTPS with HSTS before any session is created.",
+      "id": "CVE-2026-136493",
+      "published": "2026-12-11T18:23:11.647",
+      "description": "PostgreSQL Anonymizer contains a vulnerability that allows a user who owns a table, or a database, to inject arbitrary SQL into the masking queries and have it run with the privileges of the role that applies the masking rules. A table owner can declare a sampling rule with a security label such as `TABLESAMPLE BERNOULLI(10)`. The validation of this label only checks that it parses as a single statement; it does not enforce the `anon.restrict_to_trusted_schemas` protection and does not constrain the structure of the clause. An owner can therefore embed a function owned by the user inside the sampling arguments or the REPEATABLE clause, or extend the clause with a WHERE condition or a UNION that selects from an unrelated relation. The clause is inserted as-is into the masking queries, so the injected code runs when a privileged user applies static masking or when a masked role queries the table with transparent dynamic masking. This lets the owner execute a chosen function, or read the data that the masking role can read, as a confused deputy. The impact is limited to the privileges of the role that applies the masking rules, which cannot be a superuser while `anon.nosuperuser` is enabled (the default). The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
       "severity": "MEDIUM",
       "score": 6.8
     },
     {
-      "id": "CVE-2026-147697",
-      "published": "2026-12-11T13:17:57.333",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.8.0 through 5.12.8, when fastify is configured with a nonzero handlerTimeout, a request whose lifecycle is still running when the timeout fires can crash the server: if an onError hook is still running, if a callback-style onSend or preSerialization hook completes after the timeout response was sent, or if the route handler completes while the timeout's own onError hooks run, fastify raises an uncaught exception that terminates the Node.js process and interrupts any other in-flight requests. An unauthenticated client can trigger this on any route where the handler or one of these hooks can run longer than the timeout, and a pending onSend hook could also make the timeout response carry the handler's original payload. The default handlerTimeout of 0 is not affected. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, set handlerTimeout to 0, which disables the affected timeout path.",
+      "id": "CVE-2026-136492",
+      "published": "2026-12-11T18:23:11.467",
+      "description": "PostgreSQL Anonymizer contains a vulnerability that allows a masked role to read the authentic data when transparent dynamic masking is enabled. The query inside a CREATE TABLE AS, SELECT INTO or CREATE MATERIALIZED VIEW statement is not rewritten by the masking engine, so the new table contains the original values instead of the masked ones. This problem can be exploited by any masked user with the TEMPORARY privilege, which is granted to PUBLIC by default. The issue is fixed in PostgreSQL Anonymizer 3.4.0 and later versions.",
       "severity": "MEDIUM",
-      "score": 5.9
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-18033",
-      "published": "2026-12-11T13:18:03.730",
-      "description": "Improper neutralization of input during web page generation ('cross-site scripting') vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim Şirketi Ön Muhasebe Programı allows Stored XSS.\n\nThis issue affects Ön Muhasebe Programı: through 2026-12-11. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-136496",
+      "published": "2026-12-11T18:23:12.127",
+      "description": "PostgreSQL Anonymizer contains a vulnerability that exposes the statistics of masked columns and the secret salt to masked roles that use a non-default masking policy. The rules that mask the system catalogs are declared only for the default anon policy. When a deployment configures an additional masking policy through the anon.masking_policies setting and masks a role under it, that role is not covered by the catalog rules. It can read the raw statistics of the masked columns in pg_stats and pg_stats_ext, and the secret anon.salt in pg_db_role_setting, both of which are hidden from a role masked under the default policy. This re-exposes, for every non-default policy, the two information leaks that were fixed in PostgreSQL Anonymizer 3.3.0. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 5.7
     },
     {
-      "id": "CVE-2026-18213",
-      "published": "2026-12-11T13:18:03.897",
-      "description": "Missing Authorization vulnerability in Bizim Hesap Bilgi Sistemleri Sanayi Ticaret Anonim Şirketi Ön Muhasebe Programı allows Forceful Browsing.\n\nThis issue affects Ön Muhasebe Programı: through 2026-12-11. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-136495",
+      "published": "2026-12-11T18:23:11.967",
+      "description": "PostgreSQL Anonymizer contains a vulnerability that allows masked roles to run RESTRICTED functions, such as anon.hash(), which they are not supposed to call. With transparent dynamic masking enabled, the check that forbids a masked role from calling a RESTRICTED function only inspects ordinary function calls in the top-level query. A masked role can bypass it by calling the function through a user-defined operator, inside a CREATE TABLE AS statement, or through a column default evaluated by a DDL statement. A masked role can then collect pairs of seed and hash values to brute-force the secret salt offline, or hash candidate values to recover the original data of masked columns. This extends a similar issue, fixed in 3.2.3, where the same check could be bypassed through a sub-select. The problem is resolved in PostgreSQL Anonymizer 3.4.0 and later versions.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 4.3
     },
     {
-      "id": "CVE-2026-144092",
-      "published": "2026-12-11T13:17:51.660",
-      "description": "Authentication Bypass by Primary Weakness vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Authentication Abuse.This issue affects Simple Cloudflare Turnstile: from n/a before 1.44.8.",
-      "severity": "MEDIUM",
-      "score": 5.3
+      "id": "CVE-2026-129313",
+      "published": "2026-12-11T18:22:28.047",
+      "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, when the reference sidecar was enabled with allowComposites: false, which is the default at the STRICT and SECURE security levels, the policy was enforced only where the + operator built a composite of stored references, not where a composite handle was resolved. Because resolve() in libs/core/src/sidecar/reference-resolver.ts did not check the policy and a composite handle is plain data of a known shape, a script could write an object with that shape and have the host expand it when the value was passed to a tool. At the levels that forbid composites, a script could therefore have several stored values joined into one tool argument, although the maxResolvedSize limit still applied. Applications that do not enable the sidecar are not affected. This issue is fixed in version 2.19.0.",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-147708",
-      "published": "2026-12-11T13:17:57.483",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions through 5.12.8, when a route's headers schema is a schema object registered with addSchema and carrying a root $id, fastify compiles the registered schema instead of its case-normalized copy, so header names written in canonical mixed case are checked against the lowercased request headers provided by Node.js and the constraints defined for those headers, such as required properties and dependencies, are not enforced. An unauthenticated client can send requests that violate the header schema and bypass any authorization logic that relies on it. Header schemas that also contain an external $ref are still not normalized and emit the documented FSTSEC002 warning. The issue is fixed in fastify 5.12.9, and users should upgrade to 5.12.9 or later. As a workaround, do not pass a registered schema object directly as a route's headers schema, and instead inline the header schema or write its header names in lowercase.",
-      "severity": "MEDIUM",
-      "score": 5.3
+      "id": "CVE-2026-81874",
+      "published": "2026-12-11T18:24:19.417",
+      "description": "KeyGuard Express provides API key authentication, rate limiting, and abuse prevention as Express.js middleware. Prior to 0.4.0, the requireOrgAccess middleware only checked that an org_admin token had an organization assigned. It did not check that the organization owned the targeted resource. A holder of any valid org_admin token scoped to one organization could rotate or revoke API keys belonging to other organizations through POST /keys/:keyId/rotate and DELETE /keys/:keyId. The same token could also view and modify other organizations' route rate limits through GET and PUT /orgs/:orgId/route-limits. This issue is fixed in version 0.4.0.",
+      "severity": "UNKNOWN",
+      "score": null
     },
     {
-      "id": "CVE-2026-110175",
-      "published": "2026-12-11T15:19:06.617",
-      "description": "When send_buf() fails in the Bluetooth host's bt_conn_tx_processor() (subsys/bluetooth/host/conn.c), the TX processor calls bt_conn_disconnect() inline. For a connected link this calls bt_hci_cmd_send_sync() for HCI Disconnect, which queues the command and waits for it to complete. With CONFIG_BT_TX_PROCESSOR_THREAD (the default on nearly all SoCs since v4.4.0), only the TX processor's own workqueue thread can transmit that command, and that thread is the one blocked waiting. The Bluetooth stack therefore stalls for the 10-second HCI_CMD_TIMEOUT, after which BT_ASSERT_MSG fires (CONFIG_BT_ASSERT is enabled by default) and the system halts with a fatal error.\n\nWith the integrated Zephyr link-layer controller, a remote peer can trigger the send failure. When a link terminates, the controller invalidates the connection handle in ISR context before the host processes the Disconnection Complete event. If the host is sending ACL data at that moment, ll_tx_mem_enqueue() rejects it with -EINVAL. An unauthenticated BLE peer within radio range can keep the victim busy sending (for example with ATT requests or notifications) and then end the link with LL_TERMINATE_IND or a supervision timeout, retrying until the timing lands in the window. Transport failures in external-controller drivers hit the same deadlock but are not attacker-controlled.\n\nThe impact is denial of service: all Bluetooth traffic stops for about 10 seconds, followed by a fatal error that halts or resets the device. Confidentiality and integrity are not affected. The fix defers the disconnect to the Bluetooth workqueue and holds back further transmission on the failed connection until the disconnect completes.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-125674",
-      "published": "2026-12-11T13:17:46.630",
-      "description": "A use-after-free flaw was found in GStreamer's MPEG Transport Stream (MPEG-TS) parser (the tsparse element in the gst-plugins-bad mpegtsdemux plugin). When a crafted MPEG-TS stream is processed by an application that has configured tsparse to filter a specific program onto its own output pad, an internal transport-stream section object can be freed and then read again while the parser decides whether to forward it. Successful exploitation could cause the application to crash (denial of service). No information disclosure or code execution has been demonstrated.",
-      "severity": "LOW",
-      "score": 3.1
-    },
-    {
-      "id": "CVE-2026-147483",
-      "published": "2026-12-11T15:19:09.237",
-      "description": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed.",
+      "id": "CVE-2026-85735",
+      "published": "2026-12-11T18:24:21.130",
+      "description": "mcp-shell-server provides an MCP server for allowlisted shell command execution with argument validation and audit logging. Prior to 1.1.2, the Git-specific policy in src/mcp_shell_server/command_validator.py rejects only selected execution-capable git -c configuration keys, allowing other keys such as core.fsmonitor and diff.external to launch external commands. When git is permitted by ALLOW_COMMANDS or ALLOW_PATTERNS and an attacker can influence shell_execute arguments in a Git working directory, the attacker can use command-scoped Git configuration to bypass the command-name allowlist and execute arbitrary commands with the MCP server process privileges. This issue is fixed in 1.1.2.",
       "severity": "UNKNOWN",
       "score": null
     }
