@@ -1,145 +1,145 @@
 {
-  "totalResults": 4783,
+  "totalResults": 4737,
   "items": [
     {
-      "id": "CVE-2026-62261",
-      "published": "2026-12-11T23:17:53.947",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, server-side Groovy script compilation permits compile-time transformations such as @groovy.transform.ASTTest and @Grab to execute arbitrary code before the runtime-only org.kohsuke.groovy.sandbox controls apply. CompilerConfiguration lacks a SecureASTCustomizer and does not reject these transformations. An authenticated user with script validation or creation rights in any realm, including a delegated realm administrator authorized through realm MODIFY delegation at /json/{realm}/scripts, can execute operating-system commands as the OpenAM JVM user and compromise the entire instance and every hosted realm or tenant. Validation alone triggers compilation, without persisting or executing the script through a scripting flow. The SecurityManager backstop is ineffective on modern JDKs and returns null on JDK 24 and later. This issue is fixed in version 16.1.2.",
+      "id": "CVE-2026-8246",
+      "published": "2026-12-12T03:17:05.670",
+      "description": "XML::LibXML versions before 2.0210_11 for Perl abort on an integer overflow when joining more than 2 GiB of SAX character data.\n\nWith the join-character-data SAX feature enabled, XML::LibXML::SAX buffers each run of character data and joins it in CBufferCharacters. CBufferLength sums the buffered chunk lengths in bytes as a signed int, so a run longer than 2 GiB wraps the total. The output buffer is sized from the wrapped value, and the copy loop detects the mismatch and calls abort().\n\nThe abort cannot be caught with eval, so one untrusted document ends the parsing process.",
       "severity": "CRITICAL",
-      "score": 9.9
+      "score": 9.8
     },
     {
-      "id": "CVE-2026-102348",
-      "published": "2026-12-11T23:17:48.247",
-      "description": "NextCRM is open-source customer relationship management (CRM) software. Prior to 0.18.0, the /api/invoice/rossum/get-rossum-embedded-url POST endpoint insufficiently validates the rossum_annotation_url request parameter before using the supplied URL for a backend HTTP request. An authenticated attacker, including a low-privileged user, can direct that request to an external or internal destination. When a valid Rossum integration token is available, the application automatically attaches the Rossum bearer token, allowing credential disclosure and internal network reconnaissance; the exposed token can grant access to the organization's information stored in Rossum. The published reproduction modified the token helper to simulate a valid Rossum session, so exploitation on an unmodified deployment requires confirmation of the working integration. This issue is fixed in version 0.18.0.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-102347",
-      "published": "2026-12-11T23:17:48.080",
-      "description": "NextCRM is open-source customer relationship management (CRM) software. Prior to 0.18.0, MCP project tools in lib/mcp/tools/projects.ts incorrectly use the read-like userBoardWhere() predicate, including sharedWith, to authorize board writes, and omit parent board or task authorization for several section, task, comment, and document-link operations. A low-privileged authenticated user with an MCP API token can alter or soft-delete boards shared for read access, create or change sections and tasks, move or complete tasks, and add comments. Supplying object UUIDs also permits operations outside the normal project scope; projects_get_task and projects_list_comments disclose task comments and linked document metadata, while projects_assign_document links task and document IDs without checking either object's permissions. Normal project actions restrict board writes to owners, managers, and admins, but the MCP paths do not preserve that distinction. Unauthorized deletion or completion disrupts project tracking. This issue is fixed in version 0.18.0.",
+      "id": "CVE-2026-148824",
+      "published": "2026-12-12T04:17:29.680",
+      "description": "The AliNext – AliExpress Dropshipping Plugin for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.7.6 via the 'controller' parameter parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. The vulnerable core/info endpoint is reachable without authentication because the dispatcher is registered on the public template_redirect hook and the core controller is enabled by default on all installations, requiring no special configuration to exploit.",
       "severity": "HIGH",
-      "score": 7.6
+      "score": 8.1
     },
     {
-      "id": "CVE-2026-102338",
-      "published": "2026-12-11T23:17:47.907",
-      "description": "uhttpd is a small HTTP server. Prior to commit f6c2fcfa539de49ddf6de8f805110c8804602e98, client_parse_header in client.c imposes neither a header-count limit nor a cumulative-header-byte budget before blobmsg_add_string appends headers to the heap-backed cl->hdr buffer. An unauthenticated attacker with network access to the service can keep concurrent requests in the header phase by streaming header lines without a terminating empty line; the approximately 4096-byte per-line limit does not prevent cumulative growth, and incoming lines rearm the network timeout. Each connection saturates gracefully at the libubox blob ceiling of approximately 16 MiB rather than overflowing, but aggregate allocations across connections, with a default connection limit of 100, can exhaust router memory and cause the daemon to be OOM-killed. Reallocation copying also stalls the single-threaded event loop, disrupting the LuCI interface and /ubus RPC web-management plane. The demonstrated default OpenWrt setup permits access from the LAN while rejecting WAN access; no memory disclosure, integrity violation or code execution is established, and service can recover after connections close or the daemon restarts. This issue is fixed in commit f6c2fcfa539de49ddf6de8f805110c8804602e98.",
+      "id": "CVE-2026-149593",
+      "published": "2026-12-12T06:18:58.603",
+      "description": "The Location Weather – WordPress Weather Forecast, Air Quality & Weather Widget plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.1.2 via the 'attributes[blockName]' parameter parameter. This makes it possible for authenticated attackers, with contributor-level access and above, to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-149023",
-      "published": "2026-12-11T23:17:50.207",
-      "description": "h2o is an HTTP server with support for HTTP/1.x, HTTP/2 and HTTP/3. Prior to commit 3d470653c5e836b48310157d9200df95ed2d8a88, an unauthenticated HTTP/2 client can supply Cache-Digest headers that expand into large numbers of decoded entries retained while request streams remain open. Repeated requests holding these allocations can exhaust server memory and terminate the H2O process. The decoder is reachable in the default HTTP/2 configuration, and server push need not be enabled. This issue is fixed with commit 3d470653c5e836b48310157d9200df95ed2d8a88.",
+      "id": "CVE-2026-137118",
+      "published": "2026-12-12T04:17:28.343",
+      "description": "The Easy SwipeBox plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (an <a href>) submitted via wp-comments-post.php' parameter in all versions up to, and including, 1.1.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core's wp_kses preserves HTML-entity-encoded characters verbatim inside the saved href attribute, but the plugin's openMedia function re-emits the browser-decoded attribute value at render time, bypassing save-time sanitization entirely.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-150285",
-      "published": "2026-12-11T23:17:50.583",
-      "description": "A weakness has been identified in Imou LC-TA4D 3.010.0000000.1.R.250704. Affected is an unknown function of the component RTSP Request Header Handler. Executing a manipulation can lead to resource consumption. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-147720",
+      "published": "2026-12-12T04:17:29.480",
+      "description": "The Error Log Viewer by BestWebSoft plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'log line' parameter in all versions up to, and including, 1.1.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires a file-based PHP error log to be enabled, which is the plugin's intended configuration; an unauthenticated attacker can write the payload to the log via a single cookie-less GET request to the WordPress REST API, as WordPress records failed query parameters in the PHP error log through wpdb.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-150286",
-      "published": "2026-12-11T23:17:50.870",
-      "description": "A security vulnerability has been detected in Imou LC-TA4D 3.010.0000000.1.R.250704. Affected by this vulnerability is an unknown functionality of the component RTSP OPTION Request Handler. The manipulation leads to resource consumption. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-149866",
+      "published": "2026-12-12T04:17:30.070",
+      "description": "The Custom Checkout Fields for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order_alg_wc_checkout_field_1' parameter in all versions up to, and including, 1.9.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is normalised by wp_kses_post() into a legitimate .tagsdiv element, which WordPress core's wp-admin/js/tags-box.js then processes via quickClicks(), decoding the attacker-controlled id attribute and parsing it as HTML, triggering execution of an embedded &lt;img onerror&gt; breakout.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-141544",
-      "published": "2026-12-11T23:17:49.850",
-      "description": "Convex Auth is an authentication library for Convex applications. Prior to 0.0.95, sign-in rate limiting could be bypassed in applications using an Email or Phone one-time-password provider, allowing an unauthenticated caller unlimited attempts to guess a verification code. Short numeric codes of fewer than eight digits can be brute-forced within their lifetime, while longer codes are less exposed. This issue is fixed in version 0.0.95.",
+      "id": "CVE-2026-144398",
+      "published": "2026-12-12T06:18:54.747",
+      "description": "The 워드프레스 결제 심플페이 – 우커머스 결제 플러그인 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'refund_bank_account' parameter in all versions up to, and including, 5.7.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce required by the unauthenticated AJAX handler is emitted on the public WooCommerce order-tracking page and is identical for every logged-out visitor, making it freely obtainable without any prior account or interaction from a privileged user.",
       "severity": "HIGH",
-      "score": 7.4
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-102288",
-      "published": "2026-12-11T23:17:46.913",
-      "description": "fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.26.1, crw-server applies API-key authentication only to the API router, leaving POST /admin/breakers/reset, GET /metrics, and GET /metrics/renderer-breakers on the unauthenticated base router even when API keys are configured. An unauthenticated caller can reset renderer circuit breakers and read internal telemetry, causing availability tampering and information disclosure. A permissive application-wide CORS layer returns Access-Control-Allow-Origin: * and additionally allows websites visited by an operator to drive these routes cross-origin. Deployments without configured API keys are intentionally open, but the permissive CORS default extends that exposure to browser-based callers. This issue is not remote code execution, and the SSRF protections in url_safety.rs are unaffected. This issue is fixed in version 0.26.1.",
-      "severity": "HIGH",
-      "score": 7.3
+      "id": "CVE-2026-41435",
+      "published": "2026-12-12T06:18:59.090",
+      "description": "A heap buffer overflow was found in QEMU's UEFI variable service. The buffer size checks in GetVariable, GetNextVariable, QueryVariableInfo, and GetPayloadSize do not account for the mm_header prepended during DMA write-back, allowing a guest to overflow the buffer by 24 bytes.",
+      "severity": "MEDIUM",
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-63463",
-      "published": "2026-12-11T23:17:54.280",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, the legacy /jaxrpc/* endpoint permits unauthenticated callers to register arbitrary callback URLs through registerNotificationURL and registerNotificationURL_idrepo. Each subsequent service-configuration change causes OpenAM to send an HTTP POST to the registered destinations, producing stored server-side request forgery that persists until the server restarts. An attacker can target internal services and cloud metadata endpoints, probe internal networks and ports, and obtain configuration-change details carried in notification payloads. This issue is fixed in version 16.1.2.",
-      "severity": "HIGH",
-      "score": 7.3
+      "id": "CVE-2026-142131",
+      "published": "2026-12-12T04:17:28.730",
+      "description": "The Advanced Classifieds & Directory Pro plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom_fields[].value (key=views)' parameter in all versions up to, and including, 3.5.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The int-cast sanitization present in the admin UI form submission path is bypassed entirely when the 'views' meta is written via the XML-RPC wp.newPost custom_fields mechanism, which calls update_post_meta() without any type enforcement or sanitization.",
+      "severity": "MEDIUM",
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-104878",
-      "published": "2026-12-11T23:17:49.433",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.3, the legacy Liberty ID-FF SOAP receiver and HTTP-Redirect federation-management servlets accept requests without authenticating the sender or requiring signatures by default, and do not verify authority over the targeted user. An unauthenticated remote attacker with access to a configured hosted Liberty ID-FF provider and a targeted user's federation handle can terminate the user's federation persistently, rewrite cross-provider name-identifier mappings, force the user's sessions across the site to end, or obtain the user's pseudonym at another provider. A malicious or compromised circle-of-trust partner holds such handles by design and can also impersonate other partners because requests are not bound to a verified sender. Deployments using only SAML 2.0, OAuth 2.0, OpenID Connect or WS-Federation are unaffected, and ordinary accounts, passwords and non-federation data are not affected. This issue is fixed in version 16.1.3.",
-      "severity": "HIGH",
-      "score": 7
+      "id": "CVE-2026-147718",
+      "published": "2026-12-12T06:18:55.440",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-user-desc' parameter in all versions up to, and including, 9.3.08.002 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "severity": "MEDIUM",
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-61787",
-      "published": "2026-12-11T23:17:53.753",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, the SAML 2.0 and ID-FF identity-provider discovery endpoints /saml2reader, /saml2writer, /idffreader and /idffwriter redirect browsers without validating the destination. An unauthenticated attacker can use CookieReaderServlet and CookieWriterServlet to redirect users from a trusted OpenAM domain to an arbitrary external site, enabling phishing and federation-flow confusion when a user follows a crafted link. This issue is fixed in version 16.1.2.",
+      "id": "CVE-2026-140024",
+      "published": "2026-12-12T04:17:28.533",
+      "description": "The IdeaPush plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 8.77 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Script execution is triggered by any site visitor performing a board search matching the stored idea — this is normal public interaction with the board, not an administrator-specific action. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
       "severity": "MEDIUM",
       "score": 6.1
     },
     {
-      "id": "CVE-2026-104197",
-      "published": "2026-12-11T23:17:48.737",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.3, the entitlement applications REST endpoint at /json/{realm}/applications uses caller-supplied Java class names for policy-set extension points before checking that the classes implement the expected extension interfaces. A valid session with application-modify privileges, held by the top-level administrator or a delegated administrator with RealmAdmin, PolicyAdmin or ApplicationModifyAccess, can cause the static initializer and public no-argument constructor of any available classpath class to run with OpenAM process privileges. Execution occurs while processing the request body and before request validation, including for requests that are ultimately rejected. The immediate demonstrated consequence is server denial of service; escalation to code execution depends on the classpath and has not been demonstrated. Unauthenticated users and ordinary end users cannot reach the affected code. This issue is fixed in version 16.1.3.",
+      "id": "CVE-2026-93391",
+      "published": "2026-12-12T04:17:30.280",
+      "description": "The WP Media folder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'plugins_url' parameter in all versions up to, and including, 6.2.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
       "severity": "MEDIUM",
-      "score": 6
+      "score": 6.1
     },
     {
-      "id": "CVE-2026-149154",
-      "published": "2026-12-11T23:17:50.393",
-      "description": "NetBird is a zero-trust networking platform that connects people, machines, and AI agents across any network. From 0.75.0 until 0.76.1, an unprivileged local user can cause the root-privileged desktop client daemon to read arbitrary files through the interaction of RegisterUILog and DebugBundle. The daemon control socket, exposed as /var/run/netbird.sock on Unix-like systems, accepts unauthenticated local requests; RegisterUILog accepts a caller-controlled path without restricting the path to a legitimate UI log, and DebugBundle later opens the file with the daemon's privileges and includes the contents in an archive. A caller-controlled upload endpoint allows the archive to be delivered to an attacker-controlled loopback service without external network access. No NetBird account, administrative privileges, or user interaction are required. The affected desktop clients are Linux, macOS, Windows, and FreeBSD; Android and iOS embed the engine directly and do not expose the required daemon control socket. Files readable by the daemon can include password hashes, private keys, credentials, authentication material, and other users' data, potentially enabling further compromise. This issue is fixed in version 0.76.1.",
+      "id": "CVE-2026-145345",
+      "published": "2026-12-12T04:17:29.277",
+      "description": "The ACF OpenStreetMap Field plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'acf[field_<key>] (OpenStreetMap field value; markers[*].label inside the submitted JSON)' parameter in all versions up to, and including, 1.6.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the WordPress site to have a field group with an OpenStreetMap field whose location rule targets the User Form, and the payload fires only when an administrator opens the affected user's Edit User screen and hovers, focuses, or clicks a map marker to trigger the Leaflet tooltip. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
       "severity": "MEDIUM",
-      "score": 5.5
+      "score": 5.4
     },
     {
-      "id": "CVE-2026-104783",
-      "published": "2026-12-11T23:17:48.923",
-      "description": "e107 is a content management system (CMS). Prior to 2.3.11, the public thumb.php endpoint accepts image sources outside the site's published image directories because e_thumbnail::checkSrc() in e107_handlers/e_thumbnail_class.php removes the substring .. and rejects only five URL schemes instead of enforcing canonical path containment. An anonymous caller can supply an absolute src path. The id parameter also makes parseRequest() replace the already-sanitized query with a base64-decoded value, bypassing e107::set_request() and allowing a path constant such as {e_SYSTEM} to reach replaceConstants(). The thumbnailer can therefore return private media, avatars, and forum or private-message attachment images anywhere the web-server account can read. Intervention Image re-encodes the source, limiting disclosure to files that decode as images; e107_config.php and other non-image files are not returned. This endpoint does not use the download sender fixed in 2.3.10 and is distinct from the legacy thumbnailer and the media-library authorization flaw. This issue is fixed in version 2.3.11.",
+      "id": "CVE-2026-146735",
+      "published": "2026-12-12T06:18:55.063",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data.comment (JSON field inside POST `data`)' parameter in all versions up to, and including, 9.3.08.002 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected script is triggered only when a page embedding the [wppa type=\"contest\" ...] shortcode is loaded and a visitor clicks the rater's name in the contest results table. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-149596",
+      "published": "2026-12-12T04:17:29.880",
+      "description": "The GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'query_args[parent_post_type][]' parameter in all versions up to, and including, 8.2.4 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with author-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. On a default installation, the endpoint is restricted to Administrators, who already possess direct database access; exploitation by Author- or Editor-level users is only possible when an administrator has explicitly lowered the GamiPress → Settings → General → Minimum Access Role setting from its default of Administrator.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-104784",
-      "published": "2026-12-11T23:17:49.090",
-      "description": "e107 is a content management system (CMS). Prior to 2.3.11, the legacy e107_images/thumb.php endpoint accepts an absolute source path or a source with a URL scheme from its positional path, size and model query fields without restricting the source to permitted local directories. The endpoint remains present on fresh and upgraded installations even though e107 does not generate links to it. It passes the source to resize_image() in e107_handlers/resize_handler.php with the stdout destination; when the model is noscale and the image is no larger than the requested size, readfile() returns the source byte for byte instead of re-encoding it. An unauthenticated caller can read an image-named file accessible to the web-server process, provided the filename ends in jpg, jpeg, pjpeg, png, gif or bmp and getimagesize() accepts the source. When allow_url_fopen is enabled, scheme-bearing sources also make getimagesize() and the read path fetch an attacker-selected URL, including an address on the server's own network. The returned data remains limited to accepted image sources, not arbitrary non-image configuration files. Denying web access to the unused legacy endpoint is a workaround. This issue is fixed in version 2.3.11.",
+      "id": "CVE-2026-121855",
+      "published": "2026-12-12T06:18:53.670",
+      "description": "The Tích hợp Thanh Toán Quét Mã QR Code  WordPress plugin through 1.0.2 does not authenticate payment notifications on a default installation, as the shared secret is empty until the settings are first saved, allowing unauthenticated attackers to mark arbitrary WooCommerce orders as paid without payment.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-102689",
-      "published": "2026-12-11T23:17:48.413",
-      "description": "Open Access Management (OpenAM) is an access management solution. In 16.1.2, incomplete address checks in the URL validator introduced for CVE-2026-63467 and CVE-2026-63484 allow crafted URLs to pass validation while connecting to internal, loopback or link-local destinations, including cloud instance metadata services. The affected fetches are sector_identifier_uri during OpenID Connect client registration at /oauth2/connect/register and callbacks registered through /ws/1/entitlement/listener. Client registration is unauthenticated when open dynamic client registration is enabled, which is disabled by default, and otherwise requires a valid access token; listener registration requires an authenticated caller with listener-registration privileges. The attack is blind and does not return the response body. The client-registration path requires HTTPS and reveals only whether the retrieved JSON list contains the requested redirect_uris, while listener registration persists until removal and sends an HTTP POST on each policy change. Internal reachability depends on the OpenAM host's network configuration. Releases before 16.1.2 contain the original vulnerabilities rather than this incomplete validator. This issue is fixed in version 16.1.3.",
+      "id": "CVE-2026-121856",
+      "published": "2026-12-12T06:18:53.790",
+      "description": "The Tích hợp Thanh Toán Quét Mã QR Code  WordPress plugin through 1.0.2 does not verify that the requester owns an order before returning its status, allowing unauthenticated visitors to read the status of any WooCommerce order and to enumerate which orders exist.",
       "severity": "MEDIUM",
-      "score": 4.8
+      "score": 5.3
     },
     {
-      "id": "CVE-2026-63467",
-      "published": "2026-12-11T23:17:54.530",
-      "description": "Open Access Management (OpenAM) is an access management solution. Prior to 16.1.2, the OpenID Connect dynamic client registration endpoint POST /oauth2/connect/register fetches the client-supplied sector_identifier_uri without validating the URL scheme, host or address. An attacker can induce a server-side HTTP GET to an arbitrary destination, including internal services and cloud metadata endpoints, and use blind response or timing differences for internal network and port probing. The unvalidated scheme also permits file:// reachability on the server host. Exploitation is unauthenticated when open dynamic client registration is enabled; otherwise a valid access token is required. This issue is fixed in version 16.1.2.",
+      "id": "CVE-2026-125872",
+      "published": "2026-12-12T06:18:54.287",
+      "description": "The Quick Quiz WordPress plugin through 1.1 does not have proper authorisation checks on several of its quiz management actions, and the nonce protecting them is exposed to visitors on any page displaying a quiz, allowing unauthenticated users to modify, add to and take over existing quizzes, questions and answers, including which answers are marked correct.",
       "severity": "MEDIUM",
-      "score": 4.8
+      "score": 5.3
     },
     {
-      "id": "CVE-2026-104785",
-      "published": "2026-12-11T23:17:49.263",
-      "description": "e107 is a content management system (CMS). Prior to 2.3.11, thumb.php resolves its src file through e107_handlers/e_thumbnail_class.php without checking the core_media row's media_userclass restriction, although request.php denies the same media to callers outside the allowed class. An anonymous caller who knows or can derive the path of a restricted image can obtain a re-encoded image at a chosen size. Because the thumbnailer reads the file from disk rather than through the web server, web-server rules denying direct access to e107_media do not protect this route. The issue also affects third-party plugins whose per-user uploads rely on media_userclass. Direct media paths are already public on a stock installation without a deny rule, so the additional confidentiality exposure matters where those direct paths are otherwise protected. This missing authorization is independent of path-containment changes; files without a core_media row are intentionally treated as unrestricted. This issue is fixed in version 2.3.11.",
+      "id": "CVE-2026-121384",
+      "published": "2026-12-12T06:18:53.513",
+      "description": "The ExpressTechSoftwares Discord Add-on for Paid Memberships Pro WordPress plugin through 2.0.1 does not verify that the targeted user belongs to the requester, nor check any capability, before disconnecting a member's Discord account and changing their Discord roles, allowing any authenticated user, such as a subscriber, to delete another member's stored Discord tokens and strip their roles in, or remove them from, the linked Discord server.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-41436",
+      "published": "2026-12-12T06:18:59.333",
+      "description": "An out-of-bounds read was found in QEMU's UEFI variable service. The pio_xfer_offset is not revalidated after a buffer shrink, allowing a guest to trigger a CRC32C computation over heap memory beyond the buffer allocation, leaking heap data.",
       "severity": "LOW",
-      "score": 3.7
-    },
-    {
-      "id": "CVE-2026-103960",
-      "published": "2026-12-11T23:17:48.657",
-      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "severity": "UNKNOWN",
-      "score": null
+      "score": 3.8
     }
   ]
 }
