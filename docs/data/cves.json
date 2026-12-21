@@ -1,143 +1,143 @@
 {
-  "totalResults": 4960,
+  "totalResults": 4737,
   "items": [
     {
-      "id": "CVE-2026-115487",
-      "published": "2026-12-14T18:19:39.930",
-      "description": "Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstream Google Cloud resources via tool-level Authorized() method overrides when UseClientOAuth is disabled.",
+      "id": "CVE-2026-151342",
+      "published": "2026-12-14T23:18:03.040",
+      "description": "A vulnerability was detected in D-Link DIR-600L 2.17b02. This affects an unknown function of the file /etc/services/INET/inet_ipv4.php of the component WAN DHCP Client. Performing a manipulation results in os command injection. The attacker must have access to the local network to execute the attack. The exploit is now public and may be used.",
       "severity": "CRITICAL",
-      "score": 9.1
+      "score": 9.6
     },
     {
-      "id": "CVE-2026-133833",
-      "published": "2026-12-14T18:19:46.423",
-      "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, insufficient verification of the authenticity of WOPI access tokens allows a remote unauthenticated attacker to forge tokens that the WOPI service accepts, permitting unauthorized reading and modification of resources.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-118849",
-      "published": "2026-12-14T18:19:40.140",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
+      "id": "CVE-2026-151897",
+      "published": "2026-12-14T23:18:05.130",
+      "description": "AllenInstitute bmtk through 1.2.0 contains an eval injection vulnerability in filter_table() in ecephys_module.py that allows attackers to execute Python code via crafted filter dictionaries. Attackers can supply a simulation config or model with an ecephys_probe input whose column, operation, or value keys inject code executed by BioNet or PointNet users.",
       "severity": "HIGH",
-      "score": 8.4
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-130606",
-      "published": "2026-12-14T18:19:45.607",
-      "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the file copy service does not sufficiently validate resource locations it receives before accessing them. An unauthenticated attacker with local access who can influence file copy work can cause the service to read arbitrary local files or perform server-side requests to unintended destinations.",
+      "id": "CVE-2026-151930",
+      "published": "2026-12-14T23:18:05.883",
+      "description": "Phonopy through 4.14.0 contains an insecure deserialization vulnerability in load_yaml() and related YAML readers that use PyYAML's unsafe yaml.Loader or CLoader. Attackers can supply crafted phonopy.yaml, band.yaml, mesh.yaml or thermal_properties.yaml files with !!python/object tags to execute Python code when loaded via phonopy.load() or command-line tools.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-151931",
+      "published": "2026-12-14T23:18:06.080",
+      "description": "osxphotos through 0.78.3 contains an argument injection vulnerability in ExifTool.run_commands() that allows attackers to inject exiftool options by appending unescaped file paths to a stay_open argument stream. Attackers can place files with names containing embedded newlines and options like -if with Perl expressions into a photo library to execute commands as the user.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-151932",
+      "published": "2026-12-14T23:18:06.277",
+      "description": "LF Tools (QGIS plugin) before 2.18.7 contains an eval injection vulnerability in the Import photos with geotag algorithm in Reamb_ImportPhotos.py, which passes GPS metadata values to eval(). Attackers can supply crafted TIFF or DNG files with Python code in GPSLatitude, GPSLongitude or GPSAltitude ASCII tags to execute code as the QGIS user during import.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-112927",
+      "published": "2026-12-14T23:17:47.397",
+      "description": "The NET_CMSG_NXTHDR() macro in include/zephyr/net/net_ip.h advances to the next ancillary-data header by the cmsg_len value stored in the current header, and only checks that the resulting pointer plus a header size does not pass the end of the control buffer. It does not reject a length smaller than a header, or one larger than the space left. A zero length makes the next header equal to the current one. On 32-bit targets, a length near UINT32_MAX either makes the aligned length wrap to zero, or wraps the pointer addition so that it points before the buffer while still passing the end check.\n\nWith CONFIG_USERSPACE, zsock_sendmsg() and zsock_recvmsg() copy the caller's msg_control bytes verbatim into a kernel buffer, and the kernel then walks them with this macro. On send, set_pkt_hoplimit(), get_pkt_dont_fragment(), set_pkt_txtime() and get_msg_src_addr_hint() in subsys/net/ip/net_context.c loop forever in kernel mode on a zero-length header, holding the socket's context->lock and a TX packet. A wrapped length makes them read from an address the attacker chooses. On receive with timestamping, IP_PKTINFO or hop-limit reporting enabled, insert_pktinfo() in subsys/net/lib/sockets/sockets_inet.c follows the wrapped pointer outside the heap allocation and writes a control-message header and payload there.\n\nAn unprivileged user-mode thread that can open a socket can therefore hang a kernel code path, crash the system through a supervisor-mode fault (the default fatal-error policy halts or resets the system), or corrupt kernel heap memory at an offset it chooses relative to the copied control buffer. The written bytes are only partly attacker-influenced and the target must start with a zero word, which limits but does not remove the potential for privilege escalation. Without CONFIG_USERSPACE the control buffer comes from trusted application code and there is no privilege boundary to cross. On 64-bit targets only the zero-length hang applies.\n\nThe fix makes NET_CMSG_NXTHDR() return NULL when cmsg_len is smaller than sizeof(struct net_cmsghdr) or larger than the bytes remaining in the buffer, so every walk terminates and stays inside the control buffer.",
       "severity": "HIGH",
       "score": 7.7
     },
     {
-      "id": "CVE-2026-130605",
-      "published": "2026-12-14T18:19:45.433",
-      "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, the internal queue service relies on the network origin of a request instead of authenticating the caller. An unauthenticated attacker with local access to the host can create or modify queue items that are subsequently processed as trusted work by background services.",
+      "id": "CVE-2026-112928",
+      "published": "2026-12-14T23:17:47.587",
+      "description": "ptp_msg_alloc() in subsys/net/lib/ptp/msg.c allocates every PTP message from a fixed k_mem_slab (CONFIG_PTP_MSG_POLL_SIZE, 10 by default) with K_FOREVER. Allocations and the release of retained messages both happen on the single PTP thread. If the pool is empty, the thread blocks in the allocation and nothing else can free a block, so it deadlocks. The NULL/fault handling in every caller is dead code.\n\nReceived Announce messages are retained in the foreign timeTransmitter records. ptp_port_add_foreign_tt() keeps up to three per sender, and CONFIG_PTP_FOREIGN_TIME_TRANSMITTER_RECORD_SIZE defaults to 5 records. ptp_port_best_foreign() does not reliably release records that compare worse. An unauthenticated sender on the PTP UDP ports 319/320, either multicast or unicast to the device, can therefore send Announces from a handful of spoofed source port identities. Those messages fill the pool, and the next allocation in ptp_port_event_gen() or on any transmit path blocks forever.\n\nThe PTP stack then stops permanently: it sends no Announce, Sync or Delay messages and does no further receive processing until the device is rebooted, even after the attacker stops sending. Other threads are unaffected. The fix allocates with K_NO_WAIT, so the receive path reports a port fault, and the port reset releases the retained messages.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-130607",
-      "published": "2026-12-14T18:19:45.817",
-      "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, insufficient validation of storage location paths and of upload session data allows an authenticated user with administrative privileges to place executable content in a web-accessible location, resulting in remote code execution. This issue exists because of an incomplete fix for CVE-2026-2701.",
+      "id": "CVE-2026-112929",
+      "published": "2026-12-14T23:17:47.777",
+      "description": "The PTP stack in subsys/net/lib/ptp allocates one TLV container from the fixed-size tlv_slab (default 2 * CONFIG_PTP_MSG_POLL_SIZE = 20 blocks) for every TLV of a received message. ptp_tlv_alloc() called k_mem_slab_alloc() with K_FOREVER, so when the slab ran out the caller blocked rather than receiving NULL. The caller is the PTP thread, which is the only thread that returns containers to the slab, so it deadlocks on itself.\n\nmsg_tlv_post_recv() allocates the containers while it walks the TLV suffix, before the message's overall length or contents are validated. An unauthenticated remote attacker can send one PTP message carrying more zero-length TLVs than there are free containers (about 21 TLVs, roughly 84 bytes, with default configuration). The message can be sent over UDP to ports 319/320, since the socket is bound to INADDR_ANY, or as an IEEE 802.3 PTP frame.\n\nThe PTP thread then blocks permanently. Time synchronization and all PTP message handling stop until the device is rebooted. There is no memory corruption or information disclosure. The fix allocates with K_NO_WAIT, so an oversized message is rejected with -ENOMEM and its containers are released.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-137659",
-      "published": "2026-12-14T18:19:48.510",
-      "description": "The fix for CVE-2026-40961 in Apache Airflow was incomplete. is_safe_url, which checks the post-login redirect target, still accepted scheme-prefixed triple-slash targets (http:///host) and double-encoded backslash targets, and the login endpoints then redirected to the original, unvalidated value. An unauthenticated attacker could send a crafted Airflow login link that redirects a user to an attacker-controlled site right after they log in. Users who already upgraded for CVE-2026-40961 must also apply this fix: upgrade to apache-airflow-core 3.4.1 or later.",
+      "id": "CVE-2026-112930",
+      "published": "2026-12-14T23:17:47.963",
+      "description": "websocket_recv_msg() in subsys/net/lib/websocket/websocket.c called websocket_internal_disconnect() whenever the parsed message_type was exactly WEBSOCKET_FLAG_CLOSE. That only happens for a CLOSE frame with the FIN bit clear. The disconnect sent a CLOSE reply and dropped the context reference owned by the still-open websocket fd. The slot then looked free while the fd still pointed at it.\n\nAny remote websocket peer can send such a frame (a single header byte with opcode CLOSE and FIN=0), with no authentication. Exposed users include unauthenticated clients of the HTTP server websocket upgrade path (for example the websocket shell backend), and malicious or man-in-the-middle servers for websocket clients such as MQTT-over-websocket and OCPP.\n\nWhen the application then closes the websocket as usual, the reference is released again. The refcount goes to -1 and the slot stays marked as used forever, so every later websocket_connect()/websocket_register() fails with -ENOENT until reboot. CONFIG_WEBSOCKET_MAX_CONTEXTS defaults to 1, so one frame is enough. On the shell backend path, websocket_unregister() can no longer find the context, so the websocket fd and the TCP socket leak on every attack, which can exhaust the fd and network-context pools. Between the two releases, the slot can also be handed to a new connection while the stale fd still aliases it. Closing the stale fd then tears down and drops the reference of the other connection's context.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-118851",
-      "published": "2026-12-14T18:19:40.493",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. An unauthenticated attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
+      "id": "CVE-2026-151902",
+      "published": "2026-12-14T23:18:05.487",
+      "description": "CountBot through 1.1.0 contains an authentication bypass vulnerability in RemoteAuthMiddleware.dispatch() that allows remote attackers to act as local administrator by exploiting loopback trust without Host or Origin validation. Attackers can lure users to a DNS-rebound page and POST a stdio MCP server configuration to /api/mcp/test, bypassing the McpConfigValidator blocklist to execute commands as the user.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-151905",
+      "published": "2026-12-14T23:18:05.683",
+      "description": "frago before 1.5.151 contains an authentication bypass vulnerability in AccessZoneMiddleware that admits loopback requests without proxy headers into the owner zone without validating Host or Origin headers. Attackers can lure users to a DNS-rebound web page to call GET and POST /api/file, reading or writing arbitrary absolute paths and achieving code execution by overwriting shell startup files.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-112931",
+      "published": "2026-12-14T23:17:48.160",
+      "description": "In the Zephyr IPv6 stack, net_ipv6_input() passes every unicast packet not addressed to the receiving interface to ipv6_route_packet() in subsys/net/ip/ipv6.c. That function was built whenever CONFIG_NET_ROUTE / CONFIG_NET_IPV6_ROUTE was set, and that symbol is enabled by default with the IPv6 neighbor cache. So a plain host with forwarding disabled (CONFIG_NET_ROUTING / CONFIG_NET_IPV6_FORWARDING off) re-sent foreign packets. When the destination was in an on-link prefix, the packet went through net_route_packet_if() without decrementing the hop limit, and it kept the link-layer destination of the received frame.\n\nAn unauthenticated attacker on the same Ethernet or Wi-Fi segment can send one frame with a broadcast or multicast destination MAC and a unicast IPv6 destination that is an unused address in an on-link prefix. The attacker can advertise that prefix itself with a Router Advertisement. Every Zephyr host on the segment then re-sends the frame unchanged as an L2 broadcast, and the other hosts do the same. Two hosts bounce the packet forever, and three or more multiply it exponentially, because the hop limit never limits it.\n\nThe result is a self-sustaining broadcast storm that saturates the link and the hosts' network buffers, which denies service to every device on the segment. The same defect also lets multi-homed hosts relay unicast traffic between interfaces even though forwarding is disabled. The fix builds ipv6_route_packet() only with CONFIG_NET_IPV6_FORWARDING and decrements the hop limit on every relayed packet.",
+      "severity": "HIGH",
+      "score": 7.4
+    },
+    {
+      "id": "CVE-2026-112926",
+      "published": "2026-12-14T23:17:47.203",
+      "description": "hci_cmd_done() in subsys/bluetooth/host/hci_core.c copies the return parameters of an HCI Command Complete event into the original command buffer with net_buf_add_mem() and does not check the length. Command buffers come from hci_cmd_pool and are sized MAX(BT_BUF_EVT_RX_SIZE, BT_BUF_CMD_TX_SIZE), which is 71 bytes with the default CONFIG_BT_BUF_EVT_RX_SIZE=68 / CONFIG_BT_BUF_CMD_TX_SIZE=65. Command Complete events, however, are received into the 255-byte sync_evt_pool and can carry up to 252 bytes of return parameters. The tailroom check in net_buf_add_mem() is only an assertion, so in production builds the copy writes past the end of the command buffer.\n\nThe length and contents of the response come from the Bluetooth controller. The trigger is any Command Complete whose opcode matches the outstanding command (for example one sent during bt_enable()). A malicious or compromised controller, or an attacker able to inject on the HCI transport (UART/SPI/USB H4, or the IPC link to a network core), can therefore send an oversized response. An application whose vendor command legitimately returns a long response also hits the overflow. Builds that raise both buffer sizes to 255 (for example with extended advertising plus observer, periodic sync, BR/EDR or Channel Sounding) are not affected. In combined builds with Zephyr's own controller, a radio peer cannot influence the response length.\n\nThe overflow writes up to about 180 controller-supplied bytes into static RAM after the command buffer. The result is memory corruption that leads at least to a crash and potentially to control of Host data or code flow from the controller side. The fix fails the command with BT_HCI_ERR_UNSPECIFIED when the response does not fit in the command buffer.",
       "severity": "MEDIUM",
-      "score": 6.7
+      "score": 6.8
     },
     {
-      "id": "CVE-2026-118854",
-      "published": "2026-12-14T18:19:40.980",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains an Out-of-bounds Write vulnerability. A high privileged attacker with local access could potentially exploit this vulnerability, leading to Code execution.",
-      "severity": "MEDIUM",
-      "score": 6.7
-    },
-    {
-      "id": "CVE-2026-130604",
-      "published": "2026-12-14T18:19:44.723",
-      "description": "In Progress ShareFile Storage Zones Controller v5.12.7 and below, improper validation of a client-supplied value used to select the destination of server-initiated API requests allows a remote unauthenticated attacker to cause the server to issue requests to attacker-selected and local destinations.",
+      "id": "CVE-2026-151805",
+      "published": "2026-12-14T23:18:04.487",
+      "description": "Hacdias WebDAV is a standalone WebDAV server. From version 5.2.0 until 5.16.0, the server treats replacement of an existing destination collection by a `COPY` or `MOVE` as an update without enforcing the delete rules on the destination tree. An authenticated user with write permission at the destination can remove or replace content beneath it that the user's rules protect from deletion. This does not grant read access to protected content; mount roots themselves are not affected. Version 5.16.0 fixes the issue.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-123727",
-      "published": "2026-12-14T18:19:42.320",
-      "description": "Origin validation error in the SockJS WebSocket and HTTP fallback transports in Posit Shiny Server allows a remote unauthenticated attacker to open an application session carrying a victim's authority and drive its inputs via a cross-origin connection opened by a page the victim visits.",
+      "id": "CVE-2026-151346",
+      "published": "2026-12-14T23:18:03.927",
+      "description": "A vulnerability was found in Webkul UnoPim up to 2.0.3. Affected by this vulnerability is the function store of the file packages/Webkul/Admin/src/Http/Controllers/User/ForgetPasswordController.php of the component Admin Forgot-Password Endpoint. The manipulation of the argument email results in observable response discrepancy. It is possible to launch the attack remotely. The exploit has been made public and could be used. Upgrading to version 2.0.4 addresses this issue. The patch is identified as db260573890d3d6ff463c2f98d28462b6daaf00e. Upgrading the affected component is advised.",
       "severity": "MEDIUM",
-      "score": 5.4
+      "score": 5.3
     },
     {
-      "id": "CVE-2026-133834",
-      "published": "2026-12-14T18:19:46.607",
-      "description": "In Progress ShareFile Storage Zones Controller v6.0.0 through v6.0.3, the WOPI service does not sufficiently validate destinations derived from access token data before issuing server-side requests. A low-privileged attacker holding a WOPI access token can control the destination of these requests and cause limited changes to resources.",
+      "id": "CVE-2026-111177",
+      "published": "2026-12-14T23:17:46.090",
+      "description": "The udc_rpi_pico and udc_renesas_ra USB device controller drivers handle a failed transfer start incorrectly. rpi_pico_handle_xfer_next() and udc_event_xfer_next() take the next request with udc_buf_peek(), which leaves the net_buf in the endpoint FIFO. If arming the hardware fails (rpi_pico_prep_tx()/rpi_pico_prep_rx() returning -EBUSY, or R_USBD_XferStart() returning an error), the buffer is passed to udc_submit_ep_event() with -ECONNREFUSED while it is still linked into the FIFO.\n\nThe device stack appends the buffer to its event list through the same node field the FIFO uses, then gives it to the owning class. On error the class frees or recycles it, for example usbd_cdc_acm_request() through usbd_ep_buf_free(). The endpoint FIFO head is left pointing at freed memory. When the transfer later completes, rpi_pico_handle_buff_status_in() and rpi_pico_handle_evt_din() access that stale buffer and submit it again. The result is a use-after-free, a double free of a pool buffer, and corrupted linked lists.\n\nOn RP2040 a USB host can reach the failing path with standard requests. It sends SET_FEATURE(ENDPOINT_HALT) and then CLEAR_FEATURE(ENDPOINT_HALT) on an IN endpoint that has a transfer pending. udc_rpi_pico_ep_clear_halt() then calls rpi_pico_handle_xfer_next() while the hardware buffer is still marked available. On Renesas RA the failure depends on control-transfer stage or endpoint-configuration timing. The impact is memory corruption in the USB device stack, most realistically a crash or denial of service, triggered by a physically attached USB host.",
       "severity": "MEDIUM",
-      "score": 5
+      "score": 4.8
     },
     {
-      "id": "CVE-2026-118850",
-      "published": "2026-12-14T18:19:40.330",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Use of Externally Controlled Format String vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Denial of service and Information disclosure.",
+      "id": "CVE-2026-151345",
+      "published": "2026-12-14T23:18:03.623",
+      "description": "A vulnerability has been found in Webkul UnoPim up to 2.0.3. Affected is the function update of the file packages/Webkul/Admin/src/Config/acl.php of the component Admin Settings User Edit Endpoint. The manipulation of the argument role_id leads to missing authorization. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 2.0.4 is able to address this issue. The identifier of the patch is db260573890d3d6ff463c2f98d28462b6daaf00e. It is recommended to upgrade the affected component.",
       "severity": "MEDIUM",
-      "score": 4.4
+      "score": 4.7
     },
     {
-      "id": "CVE-2026-118852",
-      "published": "2026-12-14T18:19:40.657",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains a Stack-based Buffer Overflow vulnerability. A high-privileged attacker with local access could potentially exploit this vulnerability, leading to Denial of service.",
+      "id": "CVE-2026-151344",
+      "published": "2026-12-14T23:18:03.307",
+      "description": "A flaw has been found in Webkul UnoPim up to 2.0.4. This impacts the function store of the file packages/Webkul/Admin/src/Http/Controllers/User/SessionController.php of the component Admin Login Endpoint. Executing a manipulation can lead to open redirect. The attack may be performed from remote. The exploit has been published and may be used. Upgrading to version 2.1.0 will fix this issue. This patch is called db260573890d3d6ff463c2f98d28462b6daaf00e. Upgrading the affected component is recommended.",
       "severity": "MEDIUM",
-      "score": 4.4
+      "score": 4.3
     },
     {
-      "id": "CVE-2026-118853",
-      "published": "2026-12-14T18:19:40.817",
-      "description": "Dell Inventory Collector Client, versions prior to 15.0.3, contains an Improper Null Termination vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to DeniaI of service and Information disclosure.",
-      "severity": "MEDIUM",
-      "score": 4.4
-    },
-    {
-      "id": "CVE-2026-137155",
-      "published": "2026-12-14T18:19:48.320",
-      "description": "In Eclipse Mojarra versions 2.3.3.102 through 4.0.31, 4.1.0 through 4.1.22 and 5.0.0-M1 through 5.0.0-M14, the `faces.js` script adds the `jakarta.faces.ViewState` field, and when a client window is used also the `jakarta.faces.ClientWindow` field, to forms which `h:form` did not render after an Ajax response, such as a search or payment form which posts to another site. All these versions add it to such a form when it is a render target of the Ajax request. Versions 4.0.15 and later, 4.1.7 and later and all 5.0 milestones add it to every form of the page with method `post` and an id. When the user submits such a form, the view state, which also serves as the token against cross-site request forgery, is sent to that other site. Whoever receives it can use it to forge a request to the application on behalf of the user.",
-      "severity": "MEDIUM",
-      "score": 4.2
-    },
-    {
-      "id": "CVE-2026-123726",
-      "published": "2026-12-14T18:19:42.197",
-      "description": "Missing origin validation in WebSockets in the /websocket/ endpoint in Posit Shiny for Python allows a remote unauthenticated attacker to open an application session from an unrelated origin and invoke server-side callbacks via a cross-origin WebSocket connection opened by a page the victim visits.",
+      "id": "CVE-2026-151760",
+      "published": "2026-12-14T23:18:04.200",
+      "description": "Kemal is a web framework for Crystal. From version 1.7.0 until 1.13.0, `parse_ranges()` does not bound the number or aggregate size of byte ranges served for a static file. An unauthenticated remote client can cause disproportionate file reads, processing, and response traffic, degrading or denying availability of an application that serves static files. Version 1.13.0 fixes the issue.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-126021",
-      "published": "2026-12-14T18:19:43.833",
-      "description": "SGLang's RIFE interpolator currently runs torch.load with weights_only=False, enabling a malicious checkpoint serialized with torch.save to execute pickle payloads when frame_interpolation_model_path points to attacker-controlled content.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-126698",
-      "published": "2026-12-14T18:19:44.447",
-      "description": "GearUps HyperV Router firmware contains a command injection vulnerability within the site-survey handler function, which will concatenate SSID data to a shell, enabling an attacker with WIFI range to perform RCE within any router in range.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-133859",
-      "published": "2026-12-14T18:19:46.813",
-      "description": "In `ext/oj/intern.c`, `oj_class_intern()` acquires `class_hash.mutex` and then calls `resolve_classpath()`, which calls `rb_intern()` on the supplied class name. For a non-ASCII class name, `rb_intern()` can raise `EncodingError`. The exception unwinds out of the function while the mutex is still held — the code path skips `pthread_mutex_unlock()` — so the mutex is never released. All subsequent object-mode class resolution then blocks permanently on that mutex. Because the mutex is held while the thread holds the GVL, this can stall the entire Ruby process.",
+      "id": "CVE-2026-151761",
+      "published": "2026-12-14T23:18:04.353",
+      "description": "Kemal is a web framework for Crystal. From version 0.24.0 until 1.13.0, Kemal passes exception text to its development-mode `exception_page` renderer without consistently making it safe for HTML. If an application includes request-derived input in an exception message, a remote attacker can cause script to run in the application's origin when a victim loads the resulting error page. Production error pages are not affected. Version 1.13.0 fixes the issue.",
       "severity": "UNKNOWN",
       "score": null
     }
