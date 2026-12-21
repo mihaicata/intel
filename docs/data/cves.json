@@ -1,145 +1,145 @@
 {
-  "totalResults": 4498,
+  "totalResults": 4906,
   "items": [
     {
-      "id": "CVE-2026-151084",
-      "published": "2026-12-13T23:18:12.040",
-      "description": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags.\n\nImage::ExifTool reads and writes meta information.\n\nGetValue treats a hash value of any tag with a ValueConv as the tags a Composite tag requires, and calls itself on each entry. An entry that is itself a hash is taken as tag information, and its ValueConv string is passed to eval. With the Struct option set, the JSON reader stores a JSON object as such a hash, and the AdjustmentsSettingsStatisticsLightMap tag has a ValueConv. A JPEG can carry the JSON in EXIF tag 0x9999 (XiaomiSettings).\n\nSetNewValuesFromFile, which serves exiftool -tagsFromFile and tag redirections, enables Struct by default.\n\nAn attacker who supplies an image or JSON file can run arbitrary Perl code as the user who copies its tags or reads it with the Struct option.",
+      "id": "CVE-2026-151154",
+      "published": "2026-12-14T02:17:46.480",
+      "description": "FusionPBX through 5.6.5 contains an OS command injection vulnerability in the inbound fax hangup hook hangup_rx.lua that allows unauthenticated remote attackers to execute commands via a crafted caller ID name. Attackers can call an inbound fax destination with a whitespace-free shell payload that bypasses quote() and shell_esc() escaping, so os.execute() runs it as the FreeSWITCH service account.",
       "severity": "CRITICAL",
       "score": 9.8
     },
     {
-      "id": "CVE-2026-149261",
-      "published": "2026-12-14T00:17:47.837",
-      "description": "ClearPress::authenticator::session versions before 2026.12.13 for Perl use a hard-coded default session key, allowing forged session cookies.\n\nClearPress is a web application framework.\n\nSession tokens are encrypted with a key the application may supply. When it does not, key() returns the constant \"topsecretkey\" from the published source. ClearPress::authdecor creates the session authenticator without a key and takes the username from whatever its session cookie decrypts to.\n\nA remote attacker can forge a session cookie for any username and be authenticated as that user, in applications that use ClearPress::authdecor or create the session authenticator without a key.",
-      "severity": "CRITICAL",
-      "score": 9.8
+      "id": "CVE-2026-151155",
+      "published": "2026-12-14T02:17:46.680",
+      "description": "NASA SBN-Client through v1.0_cfe_6.7 contains a stack-based buffer overflow vulnerability in recv_msg() and ingest_app_message() caused by an unchecked MsgSz header field. Attackers controlling or injecting into the SBN connection can send a header with MsgSz up to 65535 to overflow the stack buffer, crashing the client or executing code.",
+      "severity": "HIGH",
+      "score": 8.1
     },
     {
-      "id": "CVE-2026-124547",
-      "published": "2026-12-14T00:17:47.153",
-      "description": "Date::Parse versions before 2.37 for Perl take quadratic time to strip nested parenthesised comments in str2time and strptime.\n\nDate::Parse parses date strings into time values.\n\nComments are stripped one innermost parenthesised group at a time, each time rescanning from the start of the string. A run of nested opening parentheses followed by as many closing ones is rescanned once per level, so the time grows with the square of the nesting depth. Nothing limits the length of the date string. The Date::Language parsers are built from the same code.\n\nAn attacker who can supply a date string can exhaust CPU.",
+      "id": "CVE-2026-151151",
+      "published": "2026-12-14T02:17:45.670",
+      "description": "Dropbear 2026.90 before 2026.95 contains an incorrect permission assignment vulnerability in the scp client sink() function that allows malicious SCP servers to create setuid or setgid files on clients downloading as root without -p. Attackers controlling the server can supply high mode bits in C or D records that bypass umask masking to plant setuid-root executables, letting local users gain root privileges.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-124548",
-      "published": "2026-12-14T00:17:47.280",
-      "description": "Date::Parse versions before 2.37 for Perl take quadratic time to parse a number followed by a long run of whitespace in str2time and strptime.\n\nDate::Parse parses date strings into time values.\n\nThe regex that matches a day before a month name has two \\s* quantifiers separated only by an optional ordinal suffix such as \"st\" or \"th\". When a number is followed by a long run of whitespace and no month name, the regex engine tries every split of the run between the two quantifiers before failing, so the time grows with the square of the run's length. Nothing limits the length of the date string. The Date::Language parsers are built from the same code.\n\nAn attacker who can supply a date string can exhaust CPU.",
+      "id": "CVE-2026-151153",
+      "published": "2026-12-14T02:17:46.243",
+      "description": "ImageMagick before 6.9.13-63 and 7.x before 7.1.2-38 contains an infinite loop vulnerability in ReadFITSImage() in coders/fits.c that allows attackers to exhaust CPU via crafted FITS images. Attackers can supply a corrupt compressed FITS stream where read errors never set the EOF flag, causing header parsing to repeat indefinitely and hang the decoding thread.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-129848",
-      "published": "2026-12-14T00:17:47.497",
-      "description": "Mail::DKIM2 versions from 0.20 before 0.35 for Perl allow CPU exhaustion via long runs of white space inside DKIM2 tag values in split_tag_list.\n\nMail::DKIM2 signs and verifies email with DKIM2.\n\nThe tag-list parser trims a value's trailing white space with a regular expression that takes quadratic time in a run of white space inside the value. The run can be built from folded lines, so no single line is long. The verifier parses DKIM2-Signature and Message-Instance fields while it reads the header section, before any signature or key check.\n\nAny sender can make verification of one message take minutes of CPU time.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-129849",
-      "published": "2026-12-14T00:17:47.607",
-      "description": "Mail::DKIM2::Validate versions from 0.18 before 0.35 for Perl allow CPU exhaustion via many DKIM2-Signature fields in report.\n\nMail::DKIM2::Validate builds a per-level report of a message's DKIM2 signature chain for display in a validator.\n\nreport walks the chain one level for each i= value it finds on a DKIM2-Signature field, and parses the whole message again at every level. It does not apply the 32-level chain limit, so it walks messages the verifier has already rejected for exceeding it.\n\nA remote attacker who can submit a message to report can consume minutes of CPU time with one request.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-149260",
-      "published": "2026-12-14T00:17:47.717",
-      "description": "ClearPress::authenticator::db versions before 2026.12.13 for Perl store passwords as unsalted single-iteration digests, SHA-1 by default.\n\nClearPress is a web application framework.\n\nEvery password scheme supported by ClearPress::authenticator::db is one call to a fast digest (MD5, SHA-1, SHA-2 or the MySQL PASSWORD functions) over the password alone. None takes a salt or an iteration count, and no adaptive scheme is available to select instead.\n\nAn attacker who obtains the password table can recover passwords with precomputed tables or fast brute force, and users who share a password have the same stored hash.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-150767",
-      "published": "2026-12-13T22:17:43.780",
-      "description": "A vulnerability was found in C4illin ConvertX up to 0.20.0. This vulnerability affects unknown code of the file src/services/user.ts. Performing a manipulation results in hard-coded credentials. It is possible to initiate the attack remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-150780",
+      "published": "2026-12-14T02:17:42.253",
+      "description": "A security flaw has been discovered in yuzutech kroki up to 0.34.0. This issue affects some unknown processing of the file server/src/main/java/io/kroki/server/service/Bytefield.java. Performing a manipulation results in code injection. The attack can be initiated remotely. Upgrading to version 0.35.0 is capable of addressing this issue. The patch is named 5caca7bdf7b643be0f2bbed323f71977d46dcc01. The affected component should be upgraded.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-150768",
-      "published": "2026-12-13T23:18:10.993",
-      "description": "A vulnerability was determined in Aklivity Zilla 2.6.0/2.7.1/2.8.4. This issue affects the function enterQualified_name of the file incubator/binding-pgsql/src/main/java/io/aklivity/zilla/runtime/binding/pgsql/parser/listener/SqlCreateZtableTopicListener.java of the component binding-risingwave. Executing a manipulation can lead to sql injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-150781",
+      "published": "2026-12-14T02:17:42.800",
+      "description": "A weakness has been identified in Sakar1601 College-management-system up to 5137e943442677ee08d32b5b329c8794b8eb0631. Impacted is an unknown function of the file Collage_managment_system-master/index.php. Executing a manipulation of the argument email as part of POST parameter can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-150769",
-      "published": "2026-12-13T23:18:11.243",
-      "description": "A vulnerability was identified in samanhappy MCPHub up to 1.3.1. Impacted is the function resolveBetterAuthUser of the file src/services/betterAuthSession.ts of the component Better Auth SSO Session Resolution. The manipulation leads to improper authentication. The attack can be initiated remotely. The exploit is publicly available and might be used. Upgrading to version 1.3.2 is recommended to address this issue. The identifier of the patch is 318ae22b5e2fe6125807bc784743eacdd36a0de8. Upgrading the affected component is advised.",
+      "id": "CVE-2026-150783",
+      "published": "2026-12-14T02:17:43.567",
+      "description": "A vulnerability was detected in itsourcecode Laundry Management System 1.0. The impacted element is an unknown function of the file /manage_laundry.php. The manipulation of the argument ID results in sql injection. The attack may be launched remotely. The exploit is now public and may be used.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-150770",
-      "published": "2026-12-13T23:18:11.520",
-      "description": "A security flaw has been discovered in EKKOLearnAI ekko-studio up to 0.8.41. The affected element is the function bootstrapDefaultSuperAdmin of the file packages/server/src/modules/studio/repositories/users-store.ts of the component Studio Authentication. The manipulation results in hard-coded credentials. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-150784",
+      "published": "2026-12-14T03:17:42.293",
+      "description": "A flaw has been found in itsourcecode Laundry Management System 1.0. This affects an unknown function of the file manage_receiving.php. This manipulation of the argument ID causes sql injection. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-150771",
-      "published": "2026-12-13T23:18:11.790",
-      "description": "A weakness has been identified in whiteguo233 OpenBiliClaw up to 0.3.228. The impacted element is the function bilibili_auth_export of the file src/openbiliclaw/api/app.py of the component API. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 0.3.229 is sufficient to resolve this issue. Patch name: be26764283f00ee928b84fd70e1dcb98615b19f2. You should upgrade the affected component.",
+      "id": "CVE-2026-151149",
+      "published": "2026-12-14T02:17:44.527",
+      "description": "pickleDB 1.0 before 1.6.1 contains a link following vulnerability in PickleDB.save() that allows local attackers to overwrite arbitrary files writable by the process using the database. Attackers with write access to the database directory can pre-create <location>.tmp as a symbolic or hard link to a target, causing save() to overwrite it with JSON database contents.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.1
     },
     {
-      "id": "CVE-2026-150750",
-      "published": "2026-12-13T21:17:41.013",
-      "description": "A vulnerability was identified in zhangbw409 library_manager_system f6c9d9c96bf5d2a32ef741daeaa29d80e6db166b/56514767a5207caf5e04c2cea379dfaa8cb5f00b. The impacted element is the function adminLogin of the file src/main/java/com/zbw/controller/AdminController.java. Such manipulation leads to session fixiation. The attack can be launched remotely. The exploit is publicly available and might be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-151152",
+      "published": "2026-12-14T02:17:46.020",
+      "description": "pypiserver through 2.4.3 contains a cross-site request forgery vulnerability in the update() handler for POST / that allows remote attackers to delete hosted packages. Attackers can lure a user with cached HTTP Basic credentials to a page auto-submitting a form with :action=remove_pkg, causing removal of the named package release.",
+      "severity": "HIGH",
+      "score": 7.1
+    },
+    {
+      "id": "CVE-2026-151147",
+      "published": "2026-12-14T02:17:44.077",
+      "description": "Pangolin 1.25.0-rc.0 before 1.28.0 contains an inefficient regular expression complexity vulnerability in matchesPath() that compiles redirect regex matchPath values without backtracking guards. Attackers with createRedirect or updateRedirect privileges can store nested-quantifier patterns and send unauthenticated crafted paths to block the Node.js event loop, stalling request verification for all organizations.",
+      "severity": "MEDIUM",
+      "score": 6.5
+    },
+    {
+      "id": "CVE-2026-150777",
+      "published": "2026-12-14T01:17:43.977",
+      "description": "A vulnerability was found in shy3130 tick-stock-panel up to 0.3.7. Affected by this issue is the function AIStrategyGenerator._validate_safety of the file backend/app/strategy/ai_generator.py of the component AI Strategy Module. The manipulation results in code injection. The attack may be performed from remote. The exploit has been made public and could be used. Upgrading to version 0.3.8 can resolve this issue. The patch is identified as b22a970097f99bdece126bc1d9e93e6ad71beaed. Upgrading the affected component is advised.",
       "severity": "MEDIUM",
       "score": 6.3
     },
     {
-      "id": "CVE-2026-150757",
-      "published": "2026-12-13T22:17:43.530",
-      "description": "A vulnerability has been found in Ali Irani Auto Upload Images up to 3.4.1. This affects the function isHostSafe of the file src/ImageUploader.php. Such manipulation leads to server-side request forgery. The attack may be performed from remote. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-151150",
+      "published": "2026-12-14T02:17:44.913",
+      "description": "Twenty 1.19.0 through 2.71.2 contains a cross-site scripting vulnerability in validateRedirectUri() that allows unauthenticated attackers to run JavaScript by bypassing HTTPS checks for loopback hostnames. Attackers can register an OAuth client with a javascript://localhost redirect URI via POST /oauth/register, executing script in a victim's authenticated session upon consent approval.",
       "severity": "MEDIUM",
-      "score": 6.3
+      "score": 6.1
     },
     {
-      "id": "CVE-2026-150755",
-      "published": "2026-12-13T22:17:43.010",
-      "description": "A vulnerability was detected in aligungr UERANSIM 3.3.0/3.4.0. Affected by this vulnerability is the function extractSliceInfoAndModifyPdu of the file src/gnb/ngap/nas.cpp. The manipulation results in uncaught exception. The attack can be executed remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-150756",
-      "published": "2026-12-13T22:17:43.270",
-      "description": "A flaw has been found in ggml-org whisper.cpp up to 1.9.6. Affected by this issue is the function whisper_encode_internal of the file src/whisper.cpp of the component whisper-server. This manipulation of the argument offset_t causes out-of-bounds read. The attack is possible to be carried out remotely. The project was informed of the problem early through an issue report but has not responded yet.",
+      "id": "CVE-2026-150779",
+      "published": "2026-12-14T01:17:44.487",
+      "description": "A vulnerability was identified in jshemas openGraphScraper up to 6.12.0. This vulnerability affects the function requestAndResultsFormatter of the file lib/request.ts. Such manipulation leads to server-side request forgery. It is possible to launch the attack remotely. Upgrading to version 6.13.0 is able to resolve this issue. The name of the patch is 42cbdf43327efab0a3a4b11e54929b29b80c1473. You should upgrade the affected component.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-129847",
-      "published": "2026-12-14T00:17:47.387",
-      "description": "Mail::DKIM2 versions from 0.22 before 0.35 for Perl allow a signed message to be altered without breaking its signature by adding a header line that is not a header field.\n\nMail::DKIM2 signs and verifies email with DKIM2.\n\nThe header parser drops a line in the header section that does not parse as a field, such as a line with no colon, without hashing or reporting it. Other mail parsers still read such a line, for example as part of the previous field's value.\n\nAn attacker who can modify a message in transit can change what a recipient reads in a signed field, such as Subject, while verification still passes.",
+      "id": "CVE-2026-150775",
+      "published": "2026-12-14T01:17:43.263",
+      "description": "A vulnerability has been found in rancher-sandbox rancher-desktop up to 1.24.0. Affected by this vulnerability is the function sudoersFile of the file pkg/rancher-desktop/backend/lima.ts of the component Lima backend. The manipulation leads to Local Privilege Escalation. Local access is required to approach this attack. The exploit has been disclosed to the public and may be used. Upgrading to version 1.25.0 addresses this issue. The identifier of the patch is b5ada452fd7bc7e463a9384c6b89c02be6d49a06. It is recommended to upgrade the affected component.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 4.8
     },
     {
-      "id": "CVE-2026-150751",
-      "published": "2026-12-13T21:17:41.273",
-      "description": "A security flaw has been discovered in 2017YANR02 CubeRoot up to a6d0a81e16cbbd27b1b2def8390b2eec2b0fe412. This affects the function signSocialState of the file core/apps/api/src/utils/social_login.ts of the component Social OAuth Account Linking. Performing a manipulation of the argument state results in cross-site request forgery. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks. The patch is named c0ca3a01cbd6977c53d13c66054fe2e725d66d79. It is suggested to install a patch to address this issue.",
+      "id": "CVE-2026-150785",
+      "published": "2026-12-14T03:17:42.560",
+      "description": "A vulnerability has been found in janhq jan up to 0.8.7 on Windows. This impacts the function std::process::Command::new. Such manipulation leads to untrusted search path. The attack needs to be performed locally. A high complexity level is associated with this attack. The exploitability is said to be difficult. Upgrading to version 0.8.8 will fix this issue. The name of the patch is b909b025df488d08cf07d6b1ab7e247e92072b7f. It is advisable to upgrade the affected component.",
+      "severity": "MEDIUM",
+      "score": 4.5
+    },
+    {
+      "id": "CVE-2026-150778",
+      "published": "2026-12-14T01:17:44.240",
+      "description": "A vulnerability was determined in reticlehq reticle up to 4.0.0. This affects the function credentialFor of the file server/src/memory/cloud/cloud-config.ts of the component Cloud-Sync Credential Lookup. This manipulation causes improper input validation. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-150753",
-      "published": "2026-12-13T21:17:41.553",
-      "description": "A weakness has been identified in Youseries UReport up to 2.2.9. This impacts the function buildStyle of the file ureport2-core/src/main/java/com/bstek/ureport/definition/ReportDefinition.java. Executing a manipulation of the argument font-family can lead to cross site scripting. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
-      "severity": "LOW",
-      "score": 3.5
+      "id": "CVE-2026-150782",
+      "published": "2026-12-14T02:17:43.193",
+      "description": "A security vulnerability has been detected in py-vobject vobject up to 0.9.10. The affected element is the function getLogicalLines of the file vobject/base.py of the component vobject.base. The manipulation of the argument allowQP leads to inefficient algorithmic complexity. The attack may be initiated remotely. Upgrading to version 0.9.11 is sufficient to fix this issue. The identifier of the patch is 8acbb77ab3d6663af21700cb357d4bd2045c03ce. Upgrading the affected component is recommended.",
+      "severity": "MEDIUM",
+      "score": 4.3
     },
     {
-      "id": "CVE-2026-150754",
-      "published": "2026-12-13T21:17:41.837",
-      "description": "A security vulnerability has been detected in HumHub cfiles up to 0.19.2. Affected is an unknown function of the file views/move/directory_tree_item.php of the component Files Move Dialog. The manipulation of the argument Title leads to cross site scripting. Remote exploitation of the attack is possible. Upgrading to version 0.19.3 is able to address this issue. The identifier of the patch is 123cc41397a97c91b9aefcceb42b0490b1dd37aa. It is advisable to upgrade the affected component.",
-      "severity": "LOW",
-      "score": 3.5
+      "id": "CVE-2026-151148",
+      "published": "2026-12-14T02:17:44.320",
+      "description": "CodesWhat drydock before 1.9.0-rc.12 contains a reliance on untrusted inputs vulnerability that allows image publishers to redirect update checks by baking dd.registry.lookup.image or dd.registry.lookup.url labels into images. Attackers controlling an image run under drydock can point lookups to an attacker-chosen repository, causing false update digests to be reported or real updates missed.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-144686",
+      "published": "2026-12-14T03:17:41.133",
+      "description": "GROWI contains a missing authorization vulnerability, which allows an authenticated attacker to retrieve the content and tags of templates that they are not authorized to view. The retrieved information may subsequently be exposed to other users of the product via newly created pages.",
+      "severity": "MEDIUM",
+      "score": 4.3
     }
   ]
 }
