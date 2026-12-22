@@ -1,143 +1,143 @@
 {
-  "totalResults": 4737,
+  "totalResults": 4761,
   "items": [
     {
-      "id": "CVE-2026-151342",
-      "published": "2026-12-14T23:18:03.040",
-      "description": "A vulnerability was detected in D-Link DIR-600L 2.17b02. This affects an unknown function of the file /etc/services/INET/inet_ipv4.php of the component WAN DHCP Client. Performing a manipulation results in os command injection. The attacker must have access to the local network to execute the attack. The exploit is now public and may be used.",
-      "severity": "CRITICAL",
-      "score": 9.6
-    },
-    {
-      "id": "CVE-2026-151897",
-      "published": "2026-12-14T23:18:05.130",
-      "description": "AllenInstitute bmtk through 1.2.0 contains an eval injection vulnerability in filter_table() in ecephys_module.py that allows attackers to execute Python code via crafted filter dictionaries. Attackers can supply a simulation config or model with an ecephys_probe input whose column, operation, or value keys inject code executed by BioNet or PointNet users.",
+      "id": "CVE-2026-137717",
+      "published": "2026-12-15T06:20:23.500",
+      "description": "In MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.4, an unauthenticated attacker can crash the KDC by exhausting its stack, by using many padata elements in an AS-REQ.",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.6
     },
     {
-      "id": "CVE-2026-151930",
-      "published": "2026-12-14T23:18:05.883",
-      "description": "Phonopy through 4.14.0 contains an insecure deserialization vulnerability in load_yaml() and related YAML readers that use PyYAML's unsafe yaml.Loader or CLoader. Attackers can supply crafted phonopy.yaml, band.yaml, mesh.yaml or thermal_properties.yaml files with !!python/object tags to execute Python code when loaded via phonopy.load() or command-line tools.",
+      "id": "CVE-2026-111423",
+      "published": "2026-12-15T06:20:16.483",
+      "description": "MIT krb5 (aka Kerberos 5) 1.21 through 1.22.x before 1.22.3 can improperly treat PACs as verified due to a logic error when validating their cryptographic checksums.",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.2
     },
     {
-      "id": "CVE-2026-151931",
-      "published": "2026-12-14T23:18:06.080",
-      "description": "osxphotos through 0.78.3 contains an argument injection vulnerability in ExifTool.run_commands() that allows attackers to inject exiftool options by appending unescaped file paths to a stay_open argument stream. Attackers can place files with names containing embedded newlines and options like -if with Perl expressions into a photo library to execute commands as the user.",
-      "severity": "HIGH",
-      "score": 7.8
-    },
-    {
-      "id": "CVE-2026-151932",
-      "published": "2026-12-14T23:18:06.277",
-      "description": "LF Tools (QGIS plugin) before 2.18.7 contains an eval injection vulnerability in the Import photos with geotag algorithm in Reamb_ImportPhotos.py, which passes GPS metadata values to eval(). Attackers can supply crafted TIFF or DNG files with Python code in GPSLatitude, GPSLongitude or GPSAltitude ASCII tags to execute code as the QGIS user during import.",
-      "severity": "HIGH",
-      "score": 7.8
-    },
-    {
-      "id": "CVE-2026-112927",
-      "published": "2026-12-14T23:17:47.397",
-      "description": "The NET_CMSG_NXTHDR() macro in include/zephyr/net/net_ip.h advances to the next ancillary-data header by the cmsg_len value stored in the current header, and only checks that the resulting pointer plus a header size does not pass the end of the control buffer. It does not reject a length smaller than a header, or one larger than the space left. A zero length makes the next header equal to the current one. On 32-bit targets, a length near UINT32_MAX either makes the aligned length wrap to zero, or wraps the pointer addition so that it points before the buffer while still passing the end check.\n\nWith CONFIG_USERSPACE, zsock_sendmsg() and zsock_recvmsg() copy the caller's msg_control bytes verbatim into a kernel buffer, and the kernel then walks them with this macro. On send, set_pkt_hoplimit(), get_pkt_dont_fragment(), set_pkt_txtime() and get_msg_src_addr_hint() in subsys/net/ip/net_context.c loop forever in kernel mode on a zero-length header, holding the socket's context->lock and a TX packet. A wrapped length makes them read from an address the attacker chooses. On receive with timestamping, IP_PKTINFO or hop-limit reporting enabled, insert_pktinfo() in subsys/net/lib/sockets/sockets_inet.c follows the wrapped pointer outside the heap allocation and writes a control-message header and payload there.\n\nAn unprivileged user-mode thread that can open a socket can therefore hang a kernel code path, crash the system through a supervisor-mode fault (the default fatal-error policy halts or resets the system), or corrupt kernel heap memory at an offset it chooses relative to the copied control buffer. The written bytes are only partly attacker-influenced and the target must start with a zero word, which limits but does not remove the potential for privilege escalation. Without CONFIG_USERSPACE the control buffer comes from trusted application code and there is no privilege boundary to cross. On 64-bit targets only the zero-length hang applies.\n\nThe fix makes NET_CMSG_NXTHDR() return NULL when cmsg_len is smaller than sizeof(struct net_cmsghdr) or larger than the bytes remaining in the buffer, so every walk terminates and stays inside the control buffer.",
-      "severity": "HIGH",
-      "score": 7.7
-    },
-    {
-      "id": "CVE-2026-112928",
-      "published": "2026-12-14T23:17:47.587",
-      "description": "ptp_msg_alloc() in subsys/net/lib/ptp/msg.c allocates every PTP message from a fixed k_mem_slab (CONFIG_PTP_MSG_POLL_SIZE, 10 by default) with K_FOREVER. Allocations and the release of retained messages both happen on the single PTP thread. If the pool is empty, the thread blocks in the allocation and nothing else can free a block, so it deadlocks. The NULL/fault handling in every caller is dead code.\n\nReceived Announce messages are retained in the foreign timeTransmitter records. ptp_port_add_foreign_tt() keeps up to three per sender, and CONFIG_PTP_FOREIGN_TIME_TRANSMITTER_RECORD_SIZE defaults to 5 records. ptp_port_best_foreign() does not reliably release records that compare worse. An unauthenticated sender on the PTP UDP ports 319/320, either multicast or unicast to the device, can therefore send Announces from a handful of spoofed source port identities. Those messages fill the pool, and the next allocation in ptp_port_event_gen() or on any transmit path blocks forever.\n\nThe PTP stack then stops permanently: it sends no Announce, Sync or Delay messages and does no further receive processing until the device is rebooted, even after the attacker stops sending. Other threads are unaffected. The fix allocates with K_NO_WAIT, so the receive path reports a port fault, and the port reset releases the retained messages.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-112929",
-      "published": "2026-12-14T23:17:47.777",
-      "description": "The PTP stack in subsys/net/lib/ptp allocates one TLV container from the fixed-size tlv_slab (default 2 * CONFIG_PTP_MSG_POLL_SIZE = 20 blocks) for every TLV of a received message. ptp_tlv_alloc() called k_mem_slab_alloc() with K_FOREVER, so when the slab ran out the caller blocked rather than receiving NULL. The caller is the PTP thread, which is the only thread that returns containers to the slab, so it deadlocks on itself.\n\nmsg_tlv_post_recv() allocates the containers while it walks the TLV suffix, before the message's overall length or contents are validated. An unauthenticated remote attacker can send one PTP message carrying more zero-length TLVs than there are free containers (about 21 TLVs, roughly 84 bytes, with default configuration). The message can be sent over UDP to ports 319/320, since the socket is bound to INADDR_ANY, or as an IEEE 802.3 PTP frame.\n\nThe PTP thread then blocks permanently. Time synchronization and all PTP message handling stop until the device is rebooted. There is no memory corruption or information disclosure. The fix allocates with K_NO_WAIT, so an oversized message is rejected with -ENOMEM and its containers are released.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-112930",
-      "published": "2026-12-14T23:17:47.963",
-      "description": "websocket_recv_msg() in subsys/net/lib/websocket/websocket.c called websocket_internal_disconnect() whenever the parsed message_type was exactly WEBSOCKET_FLAG_CLOSE. That only happens for a CLOSE frame with the FIN bit clear. The disconnect sent a CLOSE reply and dropped the context reference owned by the still-open websocket fd. The slot then looked free while the fd still pointed at it.\n\nAny remote websocket peer can send such a frame (a single header byte with opcode CLOSE and FIN=0), with no authentication. Exposed users include unauthenticated clients of the HTTP server websocket upgrade path (for example the websocket shell backend), and malicious or man-in-the-middle servers for websocket clients such as MQTT-over-websocket and OCPP.\n\nWhen the application then closes the websocket as usual, the reference is released again. The refcount goes to -1 and the slot stays marked as used forever, so every later websocket_connect()/websocket_register() fails with -ENOENT until reboot. CONFIG_WEBSOCKET_MAX_CONTEXTS defaults to 1, so one frame is enough. On the shell backend path, websocket_unregister() can no longer find the context, so the websocket fd and the TCP socket leak on every attack, which can exhaust the fd and network-context pools. Between the two releases, the slot can also be handed to a new connection while the stale fd still aliases it. Closing the stale fd then tears down and drops the reference of the other connection's context.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-151902",
-      "published": "2026-12-14T23:18:05.487",
-      "description": "CountBot through 1.1.0 contains an authentication bypass vulnerability in RemoteAuthMiddleware.dispatch() that allows remote attackers to act as local administrator by exploiting loopback trust without Host or Origin validation. Attackers can lure users to a DNS-rebound page and POST a stdio MCP server configuration to /api/mcp/test, bypassing the McpConfigValidator blocklist to execute commands as the user.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-151905",
-      "published": "2026-12-14T23:18:05.683",
-      "description": "frago before 1.5.151 contains an authentication bypass vulnerability in AccessZoneMiddleware that admits loopback requests without proxy headers into the owner zone without validating Host or Origin headers. Attackers can lure users to a DNS-rebound web page to call GET and POST /api/file, reading or writing arbitrary absolute paths and achieving code execution by overwriting shell startup files.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-112931",
-      "published": "2026-12-14T23:17:48.160",
-      "description": "In the Zephyr IPv6 stack, net_ipv6_input() passes every unicast packet not addressed to the receiving interface to ipv6_route_packet() in subsys/net/ip/ipv6.c. That function was built whenever CONFIG_NET_ROUTE / CONFIG_NET_IPV6_ROUTE was set, and that symbol is enabled by default with the IPv6 neighbor cache. So a plain host with forwarding disabled (CONFIG_NET_ROUTING / CONFIG_NET_IPV6_FORWARDING off) re-sent foreign packets. When the destination was in an on-link prefix, the packet went through net_route_packet_if() without decrementing the hop limit, and it kept the link-layer destination of the received frame.\n\nAn unauthenticated attacker on the same Ethernet or Wi-Fi segment can send one frame with a broadcast or multicast destination MAC and a unicast IPv6 destination that is an unused address in an on-link prefix. The attacker can advertise that prefix itself with a Router Advertisement. Every Zephyr host on the segment then re-sends the frame unchanged as an L2 broadcast, and the other hosts do the same. Two hosts bounce the packet forever, and three or more multiply it exponentially, because the hop limit never limits it.\n\nThe result is a self-sustaining broadcast storm that saturates the link and the hosts' network buffers, which denies service to every device on the segment. The same defect also lets multi-homed hosts relay unicast traffic between interfaces even though forwarding is disabled. The fix builds ipv6_route_packet() only with CONFIG_NET_IPV6_FORWARDING and decrements the hop limit on every relayed packet.",
-      "severity": "HIGH",
-      "score": 7.4
-    },
-    {
-      "id": "CVE-2026-112926",
-      "published": "2026-12-14T23:17:47.203",
-      "description": "hci_cmd_done() in subsys/bluetooth/host/hci_core.c copies the return parameters of an HCI Command Complete event into the original command buffer with net_buf_add_mem() and does not check the length. Command buffers come from hci_cmd_pool and are sized MAX(BT_BUF_EVT_RX_SIZE, BT_BUF_CMD_TX_SIZE), which is 71 bytes with the default CONFIG_BT_BUF_EVT_RX_SIZE=68 / CONFIG_BT_BUF_CMD_TX_SIZE=65. Command Complete events, however, are received into the 255-byte sync_evt_pool and can carry up to 252 bytes of return parameters. The tailroom check in net_buf_add_mem() is only an assertion, so in production builds the copy writes past the end of the command buffer.\n\nThe length and contents of the response come from the Bluetooth controller. The trigger is any Command Complete whose opcode matches the outstanding command (for example one sent during bt_enable()). A malicious or compromised controller, or an attacker able to inject on the HCI transport (UART/SPI/USB H4, or the IPC link to a network core), can therefore send an oversized response. An application whose vendor command legitimately returns a long response also hits the overflow. Builds that raise both buffer sizes to 255 (for example with extended advertising plus observer, periodic sync, BR/EDR or Channel Sounding) are not affected. In combined builds with Zephyr's own controller, a radio peer cannot influence the response length.\n\nThe overflow writes up to about 180 controller-supplied bytes into static RAM after the command buffer. The result is memory corruption that leads at least to a crash and potentially to control of Host data or code flow from the controller side. The fix fails the command with BT_HCI_ERR_UNSPECIFIED when the response does not fit in the command buffer.",
+      "id": "CVE-2026-107364",
+      "published": "2026-12-15T06:20:16.147",
+      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.",
       "severity": "MEDIUM",
       "score": 6.8
     },
     {
-      "id": "CVE-2026-151805",
-      "published": "2026-12-14T23:18:04.487",
-      "description": "Hacdias WebDAV is a standalone WebDAV server. From version 5.2.0 until 5.16.0, the server treats replacement of an existing destination collection by a `COPY` or `MOVE` as an update without enforcing the delete rules on the destination tree. An authenticated user with write permission at the destination can remove or replace content beneath it that the user's rules protect from deletion. This does not grant read access to protected content; mount roots themselves are not affected. Version 5.16.0 fixes the issue.",
+      "id": "CVE-2026-116549",
+      "published": "2026-12-15T06:20:17.067",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Privilege Escalation in versions up to, and including, 0.9.2.8 via the `acf[<field_key>][<field_key>]` parameter of the `acfe_form` shortcode's User action. The vulnerability exists because `acfe_get_value_from_acf_values_by_key()` in `includes/acfe-helper-functions.php` walks the entire submitted `acf[]` array recursively and returns the last element whose key matches the target field key regardless of nesting depth, while ACF's select field validator only inspects the top-level `acf[field_role]` submission against the configured choice set and never descends into nested fields. This makes it possible for unauthenticated attackers to smuggle a privileged role (such as Editor) under a nested key — e.g., `acf[field_bio][field_role]=editor` — while satisfying choice validation with an allowed value at the top level, causing `wp_insert_user()` to create a new Editor-level account with capabilities including `edit_others_posts`, `publish_pages`, and `unfiltered_html`; authenticated Subscribers can exploit the same collision against a `{user}`-targeted `update_user` form to promote their own account to Editor. The escalation ceiling is capped below Administrator, as a separate `promote_users` capability check in `module-form-action-user.php` blocks `administrator` and `super_admin` role assignment, but Editor, Author, and Contributor roles are accepted unconditionally once the nested-key collision resolves them.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-151346",
-      "published": "2026-12-14T23:18:03.927",
-      "description": "A vulnerability was found in Webkul UnoPim up to 2.0.3. Affected by this vulnerability is the function store of the file packages/Webkul/Admin/src/Http/Controllers/User/ForgetPasswordController.php of the component Admin Forgot-Password Endpoint. The manipulation of the argument email results in observable response discrepancy. It is possible to launch the attack remotely. The exploit has been made public and could be used. Upgrading to version 2.0.4 addresses this issue. The patch is identified as db260573890d3d6ff463c2f98d28462b6daaf00e. Upgrading the affected component is advised.",
+      "id": "CVE-2026-136216",
+      "published": "2026-12-15T06:20:21.970",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 0.9.2.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the target site to have ACFE Developer Mode enabled and an administrator with that mode active to visit the attacker's user profile or user-edit screen.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-133412",
+      "published": "2026-12-15T06:20:20.567",
+      "description": "The Extra Product Options for WooCommerce plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'epofw_field_*[value]' parameter in all versions up to, and including, 4.4.9.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The attacker can deliver the payload to arbitrary visitors without any interaction beyond sharing a crafted cart URL, because WooCommerce's Cart-Token mechanism (?session=&lt;Cart-Token&gt;) allows the attacker's poisoned cart session to be cloned into any visitor's browser upon viewing the shared link.",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-131917",
+      "published": "2026-12-15T06:20:19.547",
+      "description": "MIT krb5 (aka Kerberos 5) before 1.22.4 is vulnerable to a ping-pong denial of service attack against kadmind via the password-change service.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-111177",
-      "published": "2026-12-14T23:17:46.090",
-      "description": "The udc_rpi_pico and udc_renesas_ra USB device controller drivers handle a failed transfer start incorrectly. rpi_pico_handle_xfer_next() and udc_event_xfer_next() take the next request with udc_buf_peek(), which leaves the net_buf in the endpoint FIFO. If arming the hardware fails (rpi_pico_prep_tx()/rpi_pico_prep_rx() returning -EBUSY, or R_USBD_XferStart() returning an error), the buffer is passed to udc_submit_ep_event() with -ECONNREFUSED while it is still linked into the FIFO.\n\nThe device stack appends the buffer to its event list through the same node field the FIFO uses, then gives it to the owning class. On error the class frees or recycles it, for example usbd_cdc_acm_request() through usbd_ep_buf_free(). The endpoint FIFO head is left pointing at freed memory. When the transfer later completes, rpi_pico_handle_buff_status_in() and rpi_pico_handle_evt_din() access that stale buffer and submit it again. The result is a use-after-free, a double free of a pool buffer, and corrupted linked lists.\n\nOn RP2040 a USB host can reach the failing path with standard requests. It sends SET_FEATURE(ENDPOINT_HALT) and then CLEAR_FEATURE(ENDPOINT_HALT) on an IN endpoint that has a transfer pending. udc_rpi_pico_ep_clear_halt() then calls rpi_pico_handle_xfer_next() while the hardware buffer is still marked available. On Renesas RA the failure depends on control-transfer stage or endpoint-configuration timing. The impact is memory corruption in the USB device stack, most realistically a crash or denial of service, triggered by a physically attached USB host.",
+      "id": "CVE-2026-131918",
+      "published": "2026-12-15T06:20:19.707",
+      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.4, the KDC skips the TGS authenticator checksum validation if the request cannot be decoded by the KDC's simple ASN.1 DER decoder. Using this flaw, an attacker who records a TGS request can cause the KDC to issue tickets with parameters of the attacker's choosing for the next few minutes. The attacker will not obtain the issued tickets' session keys, and thus cannot authenticate to application servers using them. An attacker could use this vulnerability to falsify messages in the KDC log. An attacker with privileges under the traditional S4U2Proxy authorization model, but not the ok-to-auth-as-delegate privilege, could use this attack to create false evidence tickets.",
       "severity": "MEDIUM",
-      "score": 4.8
+      "score": 5.3
     },
     {
-      "id": "CVE-2026-151345",
-      "published": "2026-12-14T23:18:03.623",
-      "description": "A vulnerability has been found in Webkul UnoPim up to 2.0.3. Affected is the function update of the file packages/Webkul/Admin/src/Config/acl.php of the component Admin Settings User Edit Endpoint. The manipulation of the argument role_id leads to missing authorization. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 2.0.4 is able to address this issue. The identifier of the patch is db260573890d3d6ff463c2f98d28462b6daaf00e. It is recommended to upgrade the affected component.",
+      "id": "CVE-2026-139940",
+      "published": "2026-12-15T06:20:23.670",
+      "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Sensitive Information Exposure in versions up to, and including, 7.8 via the 'user_name' parameter of the public guest-booking submission. This is due to the plugin running two independent placeholder engines back-to-back in EM_Booking::output(): the first engine substitutes the attacker-controlled booker name (#_BOOKINGNAME → EM_Person::get_name(), filtered only by wp_kses() / wp_kses_data(), neither of which strips the template metacharacters '#', '_', '{' and '}'), and the already-substituted output is then re-scanned by EM_Event::output(), which resolves any newly inserted tokens such as #_CONTACTUSERNAME, #_CONTACTEMAIL, #_CONTACTPHONE, #_ATTENDEESLIST, and #_CONTACTMETA{key} against the event owner. This makes it possible for unauthenticated attackers to extract the event owner's login name, email address, phone number, the event's attendee roster, and any non-protected scalar user meta value of the event owner — delivered to an attacker-controlled email address through the plugin's own booking-notification email, with no victim interaction.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-118380",
+      "published": "2026-12-15T06:20:17.280",
+      "description": "In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.",
       "severity": "MEDIUM",
       "score": 4.7
     },
     {
-      "id": "CVE-2026-151344",
-      "published": "2026-12-14T23:18:03.307",
-      "description": "A flaw has been found in Webkul UnoPim up to 2.0.4. This impacts the function store of the file packages/Webkul/Admin/src/Http/Controllers/User/SessionController.php of the component Admin Login Endpoint. Executing a manipulation can lead to open redirect. The attack may be performed from remote. The exploit has been published and may be used. Upgrading to version 2.1.0 will fix this issue. This patch is called db260573890d3d6ff463c2f98d28462b6daaf00e. Upgrading the affected component is recommended.",
+      "id": "CVE-2026-137353",
+      "published": "2026-12-15T06:20:23.130",
+      "description": "The Elessi - WooCommerce AJAX WordPress Theme - RTL support theme for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.6.4.2 This is due to the theme not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to overwrite the site's global sidebars_widgets option and all widget_* options with hardcoded demo widget fixtures, permanently destroying the administrator's custom widget layout.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-151760",
-      "published": "2026-12-14T23:18:04.200",
-      "description": "Kemal is a web framework for Crystal. From version 1.7.0 until 1.13.0, `parse_ranges()` does not bound the number or aggregate size of byte ranges served for a static file. An unauthenticated remote client can cause disproportionate file reads, processing, and response traffic, degrading or denying availability of an application that serves static files. Version 1.13.0 fixes the issue.",
+      "id": "CVE-2026-107884",
+      "published": "2026-12-15T06:20:16.313",
+      "description": "In MIT krb5 (aka Kerberos 5) 1.15 through 1.22.x before 1.22.3, a client with administrative privileges in kadmin can bypass the lockdown_keys attribute using the password change protocol.",
+      "severity": "MEDIUM",
+      "score": 4.1
+    },
+    {
+      "id": "CVE-2025-57736",
+      "published": "2026-12-15T06:20:14.560",
+      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.1, GSS MIC verification is mishandled.",
+      "severity": "LOW",
+      "score": 3.1
+    },
+    {
+      "id": "CVE-2026-137354",
+      "published": "2026-12-15T06:20:23.313",
+      "description": "The Elessi - WooCommerce AJAX WordPress Theme - RTL support theme for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.6.4.2. This is due to the theme not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to invoke an admin-only Slider Revolution import routine, writing zip files to wp-content/uploads/installer_temp/ and creating Slider Revolution slider records with associated media without authorization.",
+      "severity": "LOW",
+      "score": 3.1
+    },
+    {
+      "id": "CVE-2026-131910",
+      "published": "2026-12-15T06:20:19.260",
+      "description": "Improper Neutralization of Directives in Dynamically Evaluated Code (Eval Injection) vulnerability in ktn_code in inaka katana_code allows an attacker who controls text passed to ktn_code:consult/1 to run arbitrary code as the user of the calling application.\n\nktn_code:consult/1 in src/ktn_code.erl is documented as \"Like file:consult/1 but for strings and binaries\". It parses every dot-terminated form as Erlang expressions and evaluates them with erl_eval:exprs/2, so a call such as os:cmd/1 in the input runs. elvis_core passes each analysed rebar.config to this function in elvis_project:get_deps/1 for the no_branch_deps and protocol_for_deps rules of the rebar_config ruleset. A rebar.config in a linted project can thus run code during the lint, including through the elvis command line tool. The lint run completes normally.\n\nThis issue affects katana_code: from 0.0.1 before 2.6.0.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-151761",
-      "published": "2026-12-14T23:18:04.353",
-      "description": "Kemal is a web framework for Crystal. From version 0.24.0 until 1.13.0, Kemal passes exception text to its development-mode `exception_page` renderer without consistently making it safe for HTML. If an application includes request-derived input in an exception message, a remote attacker can cause script to run in the application's origin when a victim loads the resulting error page. Production error pages are not affected. Version 1.13.0 fixes the issue.",
+      "id": "CVE-2026-133564",
+      "published": "2026-12-15T06:20:20.757",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in ash-project ash_admin allows an AshAdmin user to read, update and delete rows of database tables that no resource exposes.\n\nFor resources stored in several tables, AshAdmin takes the selected table from the table URL parameter and sets it as the data layer's table on the page's read query and on the create, update and destroy changesets its forms submit. AshAdmin.PageLive accepted any value instead of only the resource's declared polymorphic_tables, so on a data layer that honours the table context, such as ash_postgres, a dashboard user could point any shown resource at any table. Reads map that table's rows onto the resource's attributes by column name, and updates and destroys match rows by the resource's primary key, bypassing the policies of whichever resource normally guards that table.\n\nThis issue affects ash_admin: from 0.3.0-rc.0 before 1.5.2.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-135702",
+      "published": "2026-12-15T06:20:21.510",
+      "description": "Use of Less Trusted Source vulnerability in Ueberauth.Strategy.Apple in ueberauth ueberauth_apple allows an attacker with any Apple account to sign in under another user's email address via a forged user callback parameter.\n\nhandle_callback!/1 in lib/ueberauth/strategy/apple.ex merges the user JSON parameter, which the browser sends unsigned, with the claims of the verified id_token. When the id_token has no email claim, the strategy keeps the email from the user parameter and returns it as auth.info.email, next to the attacker's own uid. The attacker gets such a token by signing in without the email scope. This is the default configuration, and the scope request parameter forces it otherwise. Applications that find or link accounts by auth.info.email sign the attacker in as the victim.\n\nThis issue affects ueberauth_apple: from 0.4.0 before 0.6.0 and from 0.6.1 before 0.8.0.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-137151",
+      "published": "2026-12-15T06:20:22.160",
+      "description": "Missing Authorization vulnerability in ash-project ash allows an actor to update or destroy, and with return_records?: true to read, records that the policies of a resource do not allow them to.\n\nWhen Ash.bulk_update/4 or Ash.bulk_destroy/4 is given a query that was already built with Ash.Query.for_read/4, Ash.Actions.Update.Bulk.run/6 and Ash.Actions.Destroy.Bulk.run/6 do not resolve the authorize? option: they take it neither from the domain nor from the query. When the call leaves the option out, the stream strategy reads the query without the read policies in a domain with authorize :by_default or authorize :when_requested, and the records are still checked against the policies of the update or destroy action. In a domain with authorize :when_requested, a call that has the actor only on the query applies neither the read policies nor the policies of the action, with every strategy.\n\nThis issue affects ash: from 2.19.0 before 3.42.1.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-137156",
+      "published": "2026-12-15T06:20:22.490",
+      "description": "Missing Authorization vulnerability in ash-project ash allows an actor to update records that the update policies of a resource forbid them to update.\n\nAsh.update_many/4 did not take the authorize? option from the domain as the other actions do. Ash.Actions.Update.UpdateMany.run/5 (lib/ash/actions/update/update_many.ex) authorized its atomic path only when the caller passed authorize?: true. When the option was left out, a domain with authorize :by_default, authorize :always, or authorize :when_requested and an actor still wrote every target of the atomic path without the update policies. Targets that fall back to Ash.bulk_update/4 were authorized, so one call could authorize some records and not others. The fix for CVE-2026-82746 added authorization to this path, but only for an explicit authorize?: true.\n\nThis issue affects ash: from 3.29.0 before 3.41.0.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-137158",
+      "published": "2026-12-15T06:20:22.753",
+      "description": "Incorrect Authorization vulnerability in ash-project ash allows an actor to destroy records that their read policy hides, and to load related records through join records that their read policy hides.\n\nA read policy that can only be decided against the records, such as one under access_type :runtime, is attached by Ash.Can to the query as a hook that runs when the records are read through Ash. An atomic Ash.bulk_destroy/4, the default strategy and the one a code interface destroy given a primary key uses, hands the query to the data layer as a DELETE in Ash.Actions.Destroy.Bulk, so the hook never runs. Ash.Actions.Read.Relationships likewise authorizes the join resource of a many_to_many, and each step of a through: relationship, as part of a lateral join, where the hook never runs.\n\nThis issue affects ash: from 2.19.0 before 3.42.0.",
       "severity": "UNKNOWN",
       "score": null
     }
