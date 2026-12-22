@@ -1,143 +1,143 @@
 {
-  "totalResults": 4761,
+  "totalResults": 4688,
   "items": [
     {
-      "id": "CVE-2026-137717",
-      "published": "2026-12-15T06:20:23.500",
-      "description": "In MIT krb5 (aka Kerberos 5) 1.10 through 1.22.x before 1.22.4, an unauthenticated attacker can crash the KDC by exhausting its stack, by using many padata elements in an AS-REQ.",
+      "id": "CVE-2026-129701",
+      "published": "2026-12-15T12:19:46.407",
+      "description": "Improper Verification of Cryptographic Signature vulnerability in the encrypted JWT support of Apache Grails Spring Security REST from 7.0.0-M4 through 7.0.17, from 7.1.0 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0 allows an unauthenticated remote attacker who has the application's RSA public key to authenticate as any user via a JWT encrypted to that key, which the plugin accepted without a signature when grails.plugin.springsecurity.rest.token.storage.jwt.useEncryptedJwt is enabled. The plugin also deserialized the principal claim of such a token, so an attacker can execute code where a class usable for that is on the application's classpath. Applications that use the default signed JWTs are not affected.\n\n\n\n\nThis issue also affects org.grails.plugins:spring-security-rest from 1.5.0.M3 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.\n\n\n\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue. Tokens issued before the upgrade are no longer accepted, so users have to log in again.",
+      "severity": "CRITICAL",
+      "score": 9.8
+    },
+    {
+      "id": "CVE-2026-113634",
+      "published": "2026-12-15T12:19:43.650",
+      "description": "Incorrect Authorization (tenant isolation bypass) in GORM for Hibernate DISCRIMINATOR multi-tenancy (grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker who is a user of one tenant to read the instances of other tenants via an id that the application passes to load or proxy, or via a collection of a multi-tenant entity that the tenant filter did not restrict: one that Hibernate loaded lazily in a session where no query had restricted the tenant or after Tenants.withoutId, fetched by join with an instance loaded by id, fetched by join through another association or, on Hibernate 5, by a criteria query on an entity that isn't multi-tenant, or a many-to-many collection.\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.\n\nEarlier GORM for Hibernate releases distributed separately from Apache Grails, from GORM 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-113636",
+      "published": "2026-12-15T12:19:43.907",
+      "description": "Authorization Bypass Through User-Controlled Key (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy lookups by id (grails-datamapping-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker who is a user of one tenant to read the instances of other tenants and, where the application updates or deletes the instance it looked up, to change or delete them via an id passed to get, read, exists, load or proxy on GORM for MongoDB and the in-memory datastore, or to getAll on the in-memory datastore and, in 8.0.0-M6 through 8.0.0, GORM for Neo4j, which looked the instance up by its key without restricting it to the current tenant. GORM for Hibernate is not affected.\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.\n\nEarlier GORM releases distributed separately from Apache Grails, from GORM for MongoDB 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-118031",
+      "published": "2026-12-15T12:19:44.520",
+      "description": "Missing Authorization vulnerability in the security filter chain initialization in Apache Grails Spring Security from 7.0.0-M4 before 7.0.18, from 7.1.0 before 7.1.8, from 7.2.0 before 7.2.5, and from 8.0.0-M1 before 8.0.1 on embedded servlet containers allows an unauthenticated remote attacker to access endpoints protected by @Secured annotations, static rules or Requestmap entries via HTTP requests sent during application startup, before the plugin has built its security filter chains.\n\n\n\nThis issue also affects org.grails.plugins:spring-security-core from 5.0.0-RC1 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.\n\n\n\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-113467",
+      "published": "2026-12-15T12:19:43.513",
+      "description": "Incorrect Authorization (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy (grails-datamapping-core, grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows a remote attacker to read the data of every tenant through GORM for Hibernate and, where the application binds request data to a multi-tenant domain object, to create records in other tenants or move records there via a request that the application's TenantResolver resolves to the name of the default connection source, \"DEFAULT\" in Grails 7 and \"default\" in Grails 8, which GORM treated as running without a tenant, for example a request for the host DEFAULT.example.com (default.example.com in Grails 8) or for a host name without a dot with SubDomainTenantResolver. In 8.0.0-M6 through 8.0.0, with a numeric tenant id, GORM for MongoDB, GORM for Neo4j and the in-memory datastore read and wrote the tenant 0 instead.\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.\n\nEarlier GORM releases distributed separately from Apache Grails, from GORM 6.0.0 (Grails 3.2.0) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.",
       "severity": "HIGH",
-      "score": 8.6
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-111423",
-      "published": "2026-12-15T06:20:16.483",
-      "description": "MIT krb5 (aka Kerberos 5) 1.21 through 1.22.x before 1.22.3 can improperly treat PACs as verified due to a logic error when validating their cryptographic checksums.",
+      "id": "CVE-2026-113635",
+      "published": "2026-12-15T12:19:43.770",
+      "description": "Incorrect Authorization (tenant isolation bypass) in GORM DISCRIMINATOR multi-tenancy (grails-datamapping-core, grails-data-hibernate5-core and grails-data-hibernate7-core) in Apache Grails 7.0.0 through 7.0.17, 7.1.0-RC1 through 7.1.7, 7.2.0 through 7.2.4, and 8.0.0-M1 through 8.0.0 on all platforms allows an unauthenticated remote attacker to create records in any tenant where the application binds request data to a multi-tenant domain object and, in 8.0.0-M6 through 8.0.0 with GORM for MongoDB, GORM for Neo4j or the in-memory datastore, to read the data of every tenant via a request for which the application's TenantResolver returns null, as one that reads the tenant from the logged-in user does for an anonymous request, which GORM did not treat as a missing tenant.\n\nUsers are recommended to upgrade to version 7.0.18, 7.1.8, 7.2.5 or 8.0.1, which fix this issue.\n\nEarlier GORM releases distributed separately from Apache Grails, from GORM 6.0.4 (Grails 3.2.3) on, are end of life, also affected, and will not receive a fix; users should upgrade to a supported Grails line.",
       "severity": "HIGH",
-      "score": 8.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-107364",
-      "published": "2026-12-15T06:20:16.147",
-      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.3, an unauthenticated attacker can cause a KDC crash via an out-of-bounds memory read.",
+      "id": "CVE-2026-10541",
+      "published": "2026-12-15T12:19:42.477",
+      "description": "A SQL vulnerability exists in the MACH SCM server that may allow an attacker to submit a specially crafted SQL query using a malicious authenticated WCF client. Successful exploitation could lead to unauthorized database access and remote code execution.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-120742",
+      "published": "2026-12-15T12:19:45.117",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.21 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'AMP Takeover (Beta)' option to be enabled in the plugin settings (Admin → AMP → Settings → General) for the AMP comment rendering path to be active, and the injected comment must be approved by a moderator before the payload is served to visitors.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-126700",
+      "published": "2026-12-15T12:19:45.943",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.21 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the attacker's comment is auto-approved via WordPress's default 'previously approved comment author' policy, meaning the attacker must have had at least one prior approved comment on the site, and the targeted post must use the Page Builder Comments module.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-136892",
+      "published": "2026-12-15T12:19:50.407",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.22 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker to have had at least one previously approved comment under the same name and email address, satisfying WordPress's default comment moderation rule and allowing the payload comment to bypass the moderation queue.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-129108",
+      "published": "2026-12-15T12:19:46.273",
+      "description": "URL Redirection to Untrusted Site ('Open Redirect') vulnerability in the Apache Grails Spring Security REST plugin.\n\n\n\n\nWhen an application configures an OAuth provider, /oauth/authenticate/<provider> accepted any URL in its callback parameter. After the user completed the provider login, the plugin redirected the browser to that URL with a newly issued REST access token appended. A link to the endpoint could therefore send a user's access token to another site, which could then call the application's REST API as that user.\n\n\n\n\nUsers are recommended to upgrade to Grails 7.0.18, 7.1.8, 7.2.5 or 8.0.1, where the plugin redirects only to callback URLs of the origins listed in grails.plugin.springsecurity.rest.oauth.allowedCallbackOrigins. In the plugin versions released with Grails 7.0.14 to 7.0.17, 7.1.4 to 7.1.7, 7.2.x up to 7.2.4 and 8.0.0, the parameter fails before the URL is stored, so those versions are not affected.\n\n\n\n\nThis issue also affects org.grails.plugins:spring-security-rest from 1.2.4 through 7.0.0-M3, released before Grails joined the ASF, for which no fix will be released.",
       "severity": "MEDIUM",
-      "score": 6.8
+      "score": 6.1
     },
     {
-      "id": "CVE-2026-116549",
-      "published": "2026-12-15T06:20:17.067",
-      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Privilege Escalation in versions up to, and including, 0.9.2.8 via the `acf[<field_key>][<field_key>]` parameter of the `acfe_form` shortcode's User action. The vulnerability exists because `acfe_get_value_from_acf_values_by_key()` in `includes/acfe-helper-functions.php` walks the entire submitted `acf[]` array recursively and returns the last element whose key matches the target field key regardless of nesting depth, while ACF's select field validator only inspects the top-level `acf[field_role]` submission against the configured choice set and never descends into nested fields. This makes it possible for unauthenticated attackers to smuggle a privileged role (such as Editor) under a nested key — e.g., `acf[field_bio][field_role]=editor` — while satisfying choice validation with an allowed value at the top level, causing `wp_insert_user()` to create a new Editor-level account with capabilities including `edit_others_posts`, `publish_pages`, and `unfiltered_html`; authenticated Subscribers can exploit the same collision against a `{user}`-targeted `update_user` form to promote their own account to Editor. The escalation ceiling is capped below Administrator, as a separate `promote_users` capability check in `module-form-action-user.php` blocks `administrator` and `super_admin` role assignment, but Editor, Author, and Contributor roles are accepted unconditionally once the nested-key collision resolves them.",
-      "severity": "MEDIUM",
-      "score": 6.5
-    },
-    {
-      "id": "CVE-2026-136216",
-      "published": "2026-12-15T06:20:21.970",
-      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 0.9.2.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the target site to have ACFE Developer Mode enabled and an administrator with that mode active to visit the attacker's user profile or user-edit screen.",
-      "severity": "MEDIUM",
-      "score": 6.4
-    },
-    {
-      "id": "CVE-2026-133412",
-      "published": "2026-12-15T06:20:20.567",
-      "description": "The Extra Product Options for WooCommerce plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'epofw_field_*[value]' parameter in all versions up to, and including, 4.4.9.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The attacker can deliver the payload to arbitrary visitors without any interaction beyond sharing a crafted cart URL, because WooCommerce's Cart-Token mechanism (?session=&lt;Cart-Token&gt;) allows the attacker's poisoned cart session to be cloned into any visitor's browser upon viewing the shared link.",
-      "severity": "MEDIUM",
-      "score": 5.4
-    },
-    {
-      "id": "CVE-2026-131917",
-      "published": "2026-12-15T06:20:19.547",
-      "description": "MIT krb5 (aka Kerberos 5) before 1.22.4 is vulnerable to a ping-pong denial of service attack against kadmind via the password-change service.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-131918",
-      "published": "2026-12-15T06:20:19.707",
-      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.4, the KDC skips the TGS authenticator checksum validation if the request cannot be decoded by the KDC's simple ASN.1 DER decoder. Using this flaw, an attacker who records a TGS request can cause the KDC to issue tickets with parameters of the attacker's choosing for the next few minutes. The attacker will not obtain the issued tickets' session keys, and thus cannot authenticate to application servers using them. An attacker could use this vulnerability to falsify messages in the KDC log. An attacker with privileges under the traditional S4U2Proxy authorization model, but not the ok-to-auth-as-delegate privilege, could use this attack to create false evidence tickets.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-139940",
-      "published": "2026-12-15T06:20:23.670",
-      "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Sensitive Information Exposure in versions up to, and including, 7.8 via the 'user_name' parameter of the public guest-booking submission. This is due to the plugin running two independent placeholder engines back-to-back in EM_Booking::output(): the first engine substitutes the attacker-controlled booker name (#_BOOKINGNAME → EM_Person::get_name(), filtered only by wp_kses() / wp_kses_data(), neither of which strips the template metacharacters '#', '_', '{' and '}'), and the already-substituted output is then re-scanned by EM_Event::output(), which resolves any newly inserted tokens such as #_CONTACTUSERNAME, #_CONTACTEMAIL, #_CONTACTPHONE, #_ATTENDEESLIST, and #_CONTACTMETA{key} against the event owner. This makes it possible for unauthenticated attackers to extract the event owner's login name, email address, phone number, the event's attendee roster, and any non-protected scalar user meta value of the event owner — delivered to an attacker-controlled email address through the plugin's own booking-notification email, with no victim interaction.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-118380",
-      "published": "2026-12-15T06:20:17.280",
-      "description": "In MIT krb5 (aka Kerberos 5) 1.4 through 1.22.x before 1.22.3, an active network attacker can alter the arguments sent by a legitimate client to RPC services protected by RPCSEC_GSS, or cause return values to be sent in plain text. libgssrpc did not use the verified service type included in the RPC request to determine how to unwrap arguments and wrap return values, and instead used the unverified service type included during authentication.",
-      "severity": "MEDIUM",
-      "score": 4.7
-    },
-    {
-      "id": "CVE-2026-137353",
-      "published": "2026-12-15T06:20:23.130",
-      "description": "The Elessi - WooCommerce AJAX WordPress Theme - RTL support theme for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.6.4.2 This is due to the theme not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to overwrite the site's global sidebars_widgets option and all widget_* options with hardcoded demo widget fixtures, permanently destroying the administrator's custom widget layout.",
-      "severity": "MEDIUM",
-      "score": 4.3
-    },
-    {
-      "id": "CVE-2026-107884",
-      "published": "2026-12-15T06:20:16.313",
-      "description": "In MIT krb5 (aka Kerberos 5) 1.15 through 1.22.x before 1.22.3, a client with administrative privileges in kadmin can bypass the lockdown_keys attribute using the password change protocol.",
-      "severity": "MEDIUM",
-      "score": 4.1
-    },
-    {
-      "id": "CVE-2025-57736",
-      "published": "2026-12-15T06:20:14.560",
-      "description": "In MIT krb5 (aka Kerberos 5) before 1.22.1, GSS MIC verification is mishandled.",
-      "severity": "LOW",
-      "score": 3.1
-    },
-    {
-      "id": "CVE-2026-137354",
-      "published": "2026-12-15T06:20:23.313",
-      "description": "The Elessi - WooCommerce AJAX WordPress Theme - RTL support theme for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.6.4.2. This is due to the theme not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with subscriber-level access and above, to invoke an admin-only Slider Revolution import routine, writing zip files to wp-content/uploads/installer_temp/ and creating Slider Revolution slider records with associated media without authorization.",
-      "severity": "LOW",
-      "score": 3.1
-    },
-    {
-      "id": "CVE-2026-131910",
-      "published": "2026-12-15T06:20:19.260",
-      "description": "Improper Neutralization of Directives in Dynamically Evaluated Code (Eval Injection) vulnerability in ktn_code in inaka katana_code allows an attacker who controls text passed to ktn_code:consult/1 to run arbitrary code as the user of the calling application.\n\nktn_code:consult/1 in src/ktn_code.erl is documented as \"Like file:consult/1 but for strings and binaries\". It parses every dot-terminated form as Erlang expressions and evaluates them with erl_eval:exprs/2, so a call such as os:cmd/1 in the input runs. elvis_core passes each analysed rebar.config to this function in elvis_project:get_deps/1 for the no_branch_deps and protocol_for_deps rules of the rebar_config ruleset. A rebar.config in a linted project can thus run code during the lint, including through the elvis command line tool. The lint run completes normally.\n\nThis issue affects katana_code: from 0.0.1 before 2.6.0.",
+      "id": "CVE-2026-123728",
+      "published": "2026-12-15T12:19:45.503",
+      "description": "Improper limitation of a pathname to a restricted directory ('path traversal') in the ui.input_file file input in Posit Shiny for Python 0.2.1 before 1.10.0 allows a remote unauthenticated attacker to read any file readable by the application process via a crafted datapath value supplied in a WebSocket input message.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-133564",
-      "published": "2026-12-15T06:20:20.757",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in ash-project ash_admin allows an AshAdmin user to read, update and delete rows of database tables that no resource exposes.\n\nFor resources stored in several tables, AshAdmin takes the selected table from the table URL parameter and sets it as the data layer's table on the page's read query and on the create, update and destroy changesets its forms submit. AshAdmin.PageLive accepted any value instead of only the resource's declared polymorphic_tables, so on a data layer that honours the table context, such as ash_postgres, a dashboard user could point any shown resource at any table. Reads map that table's rows onto the resource's attributes by column name, and updates and destroys match rows by the resource's primary key, bypassing the policies of whichever resource normally guards that table.\n\nThis issue affects ash_admin: from 0.3.0-rc.0 before 1.5.2.",
+      "id": "CVE-2026-127144",
+      "published": "2026-12-15T12:19:46.133",
+      "description": "djangorestframework-datatables by default does not allowlist the model fields usable for filtering and its main backend also allows filtering and ordering across model relations. This permits remote attackers to obtain sensitive information from the database via crafted request parameters corresponding to arbitrary schema fields (e.g. author__password), using differential responses as a boolean indicator for blind ORM injection with pattern-matching predicates such as ^abc.\n\n\n\n\nThis issue was fixed in version 0.8.0.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-135702",
-      "published": "2026-12-15T06:20:21.510",
-      "description": "Use of Less Trusted Source vulnerability in Ueberauth.Strategy.Apple in ueberauth ueberauth_apple allows an attacker with any Apple account to sign in under another user's email address via a forged user callback parameter.\n\nhandle_callback!/1 in lib/ueberauth/strategy/apple.ex merges the user JSON parameter, which the browser sends unsigned, with the claims of the verified id_token. When the id_token has no email claim, the strategy keeps the email from the user parameter and returns it as auth.info.email, next to the attacker's own uid. The attacker gets such a token by signing in without the email scope. This is the default configuration, and the scope request parameter forces it otherwise. Applications that find or link accounts by auth.info.email sign the attacker in as the victim.\n\nThis issue affects ueberauth_apple: from 0.4.0 before 0.6.0 and from 0.6.1 before 0.8.0.",
+      "id": "CVE-2026-133722",
+      "published": "2026-12-15T12:19:48.213",
+      "description": "Exposure of sensitive information in Quantico Web Clibo Manager 1.25.8.13. The member list endpoint does not perform access control checks, allowing any authenticated user with a valid bearer token to obtain the names, email addresses, phone numbers and tax identification numbers of members of other clubs.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-137151",
-      "published": "2026-12-15T06:20:22.160",
-      "description": "Missing Authorization vulnerability in ash-project ash allows an actor to update or destroy, and with return_records?: true to read, records that the policies of a resource do not allow them to.\n\nWhen Ash.bulk_update/4 or Ash.bulk_destroy/4 is given a query that was already built with Ash.Query.for_read/4, Ash.Actions.Update.Bulk.run/6 and Ash.Actions.Destroy.Bulk.run/6 do not resolve the authorize? option: they take it neither from the domain nor from the query. When the call leaves the option out, the stream strategy reads the query without the read policies in a domain with authorize :by_default or authorize :when_requested, and the records are still checked against the policies of the update or destroy action. In a domain with authorize :when_requested, a call that has the actor only on the query applies neither the read policies nor the policies of the action, with every strategy.\n\nThis issue affects ash: from 2.19.0 before 3.42.1.",
+      "id": "CVE-2026-133723",
+      "published": "2026-12-15T12:19:48.337",
+      "description": "Insecure direct object reference (IDOR) in the single-member endpoint of Quantico Web Clibo Manager 1.25.8.13. An authenticated attacker could access other members' personal data, including password hashes, as well as the club's Redsys signing key, which could allow forged payment transactions.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-137156",
-      "published": "2026-12-15T06:20:22.490",
-      "description": "Missing Authorization vulnerability in ash-project ash allows an actor to update records that the update policies of a resource forbid them to update.\n\nAsh.update_many/4 did not take the authorize? option from the domain as the other actions do. Ash.Actions.Update.UpdateMany.run/5 (lib/ash/actions/update/update_many.ex) authorized its atomic path only when the caller passed authorize?: true. When the option was left out, a domain with authorize :by_default, authorize :always, or authorize :when_requested and an actor still wrote every target of the atomic path without the update policies. Targets that fall back to Ash.bulk_update/4 were authorized, so one call could authorize some records and not others. The fix for CVE-2026-82746 added authorization to this path, but only for an explicit authorize?: true.\n\nThis issue affects ash: from 3.29.0 before 3.41.0.",
+      "id": "CVE-2026-133724",
+      "published": "2026-12-15T12:19:48.463",
+      "description": "Exposure of sensitive information in the 'lastConversations' endpoint of Quantico Web Clibo Manager 1.25.8.13. An authenticated attacker could obtain other members' personal data and their private conversations with the club.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-137158",
-      "published": "2026-12-15T06:20:22.753",
-      "description": "Incorrect Authorization vulnerability in ash-project ash allows an actor to destroy records that their read policy hides, and to load related records through join records that their read policy hides.\n\nA read policy that can only be decided against the records, such as one under access_type :runtime, is attached by Ash.Can to the query as a hook that runs when the records are read through Ash. An atomic Ash.bulk_destroy/4, the default strategy and the one a code interface destroy given a primary key uses, hands the query to the data layer as a DELETE in Ash.Actions.Destroy.Bulk, so the hook never runs. Ash.Actions.Read.Relationships likewise authorizes the join resource of a many_to_many, and each step of a through: relationship, as part of a lateral join, where the hook never runs.\n\nThis issue affects ash: from 2.19.0 before 3.42.0.",
+      "id": "CVE-2026-133725",
+      "published": "2026-12-15T12:19:48.580",
+      "description": "Insecure direct object reference (IDOR) in the member documents functionality of Quantico Web Clibo Manager 1.25.8.13. An authenticated attacker could view and download documents belonging to other members.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-133726",
+      "published": "2026-12-15T12:19:48.703",
+      "description": "Insecure direct object reference (IDOR) in the membership wallet PDF endpoint of Quantico Web Clibo Manager 1.25.8.13. An authenticated attacker could download other members' membership QR codes using membership identifiers exposed by a paginated endpoint.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-133727",
+      "published": "2026-12-15T12:19:48.823",
+      "description": "Improper authorization in the API of Quantico Web Clibo Manager 1.25.8.13. An authenticated non-administrator user could manipulate the 'path' header to access administrative endpoints and take control of the platform.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-135887",
+      "published": "2026-12-15T12:19:49.090",
+      "description": "Improper neutralization of input during web page generation ('cross-site scripting') in the model-authored markdown processor in Posit shinychat for R 0.4.0 before 0.5.1 and shinychat for Python 0.3.0 through 0.7.2 allows a remote attacker to execute script in the application's origin in the browser of a user who views the message, via HTML the attacker induces the model to emit.",
       "severity": "UNKNOWN",
       "score": null
     }
