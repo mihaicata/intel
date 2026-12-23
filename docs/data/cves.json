@@ -1,145 +1,145 @@
 {
-  "totalResults": 5268,
+  "totalResults": 5067,
   "items": [
     {
-      "id": "CVE-2026-153100",
-      "published": "2026-12-16T00:23:32.767",
-      "description": "Use after free in BFCache in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "id": "CVE-2026-135648",
+      "published": "2026-12-16T04:17:45.887",
+      "description": "The User Frontend – Membership, User Registration, User Profile, User Directory & Content Restriction with Frontend Post Submission plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 4.3.15 This is due to an asymmetry between the protected-shortcode guard in the `submit_post` function — which uses `wpuf_normalize_for_shortcode_check()` to perform a literal `stripos()` search for `[wpuf-registration` — and the save path, which additionally calls `strip_shortcodes()` before persisting content via `wp_insert_post()`; a nested `post_content` payload such as `[wpuf-reg[caption]istration role=\"editor\"]` bypasses the guard's literal match, whereupon `strip_shortcodes()` collapses it into a live `[wpuf-registration role=\"editor\"]` shortcode that is stored and rendered unimpeded because the render-time safety net `wpuf_modify_shortcodes()` is never triggered (the frontend submission path does not write the `_edit_last` post meta it requires), and `is_role_allowed_for_registration()` accepts the Editor role by design since its forbidden-capability list omits `unfiltered_html`, `edit_others_posts`, `publish_pages`, `moderate_comments`, and other editor-level capabilities. This makes it possible for unauthenticated attackers to create a publicly accessible registration form that grants any registrant a full Editor account — with capabilities including `unfiltered_html`, `edit_others_posts`, `delete_others_posts`, `publish_pages`, and `moderate_comments` — by publishing a post that renders the attacker-controlled shortcode and completing the resulting registration. Authentication of Subscriber-level or above is required only when the targeted WPUF form does not have guest posting enabled. Successful exploitation gives the attacker control of a distinct, already-privileged editor account; it does not promote the attacker's original account. Exploitation by unauthenticated attackers requires that a WPUF submission form is configured with post_permission='guest_post' (non-default). On a default installation, where that is not configured, the vulnerability requires attackers with subscriber-level access and above.",
       "severity": "CRITICAL",
-      "score": 9.6
+      "score": 9.8
     },
     {
-      "id": "CVE-2026-153102",
-      "published": "2026-12-16T00:23:33.023",
-      "description": "Use after free in Contextual Tasks in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "id": "CVE-2026-145201",
+      "published": "2026-12-16T04:17:47.283",
+      "description": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.2.24 via the getTemplate function. This is due to missing capability checks on the media.dropupload and configuration.mailpreview AJAX tasks, combined with a bypassable pre-dispatch hook and a publicly leaked nonce. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. A valid nonce is publicly emitted on any page rendering the [vikappointments view=\"employeeslist\"] shortcode, and the capability-check callback can be silently skipped by setting option=other in the request, which rewrites the pre-dispatch hook name to an unregistered hook.",
       "severity": "CRITICAL",
-      "score": 9.6
+      "score": 9.8
     },
     {
-      "id": "CVE-2026-153105",
-      "published": "2026-12-16T00:23:33.377",
-      "description": "Use after free in Views in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "CRITICAL",
-      "score": 9.6
-    },
-    {
-      "id": "CVE-2026-153107",
-      "published": "2026-12-16T00:23:33.627",
-      "description": "Use after free in ServiceWorker in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted Chrome extension. (Chromium security severity: High)",
-      "severity": "CRITICAL",
-      "score": 9.6
-    },
-    {
-      "id": "CVE-2026-153096",
-      "published": "2026-12-16T00:23:32.267",
-      "description": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-141914",
+      "published": "2026-12-16T05:18:49.607",
+      "description": "An out-of-bounds read vulnerability exists in VT STUDIO Ver.8.56 and earlier. Opening a specially crafted VS4 file may lead to information exposure or arbitrary code execution on the affected product.",
       "severity": "HIGH",
-      "score": 8.8
+      "score": 7.8
     },
     {
-      "id": "CVE-2026-153099",
-      "published": "2026-12-16T00:23:32.657",
-      "description": "Use after free in Ruby in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-137055",
+      "published": "2026-12-16T04:17:46.323",
+      "description": "The FundEngine – Donation and Crowdfunding Platform plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'xs_donate_data_submit[additonal][receipt_note] (and any additonal key)' parameter in all versions up to, and including, 1.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The wp_rest nonce required by the REST endpoint is localized on any front-end page that loads the plugin's donation script and is valid for unauthenticated (user ID 0) requests, making the endpoint effectively public.",
       "severity": "HIGH",
-      "score": 8.8
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-153101",
-      "published": "2026-12-16T00:23:32.893",
-      "description": "Use after free in CSS in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-144219",
+      "published": "2026-12-16T04:17:47.097",
+      "description": "The Ultimate Gift Cards for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wps_wgm_message' parameter in all versions up to, and including, 3.2.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The add-to-cart handler is accessible to unauthenticated visitors because its only access gate is a nonce (wps_wgm_single_nonce) that the plugin itself emits on the public gift card product page, requiring no capability check to pass.",
       "severity": "HIGH",
-      "score": 8.8
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-153103",
-      "published": "2026-12-16T00:23:33.143",
-      "description": "Use after free in PDF in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "id": "CVE-2026-151679",
+      "published": "2026-12-16T04:17:49.493",
+      "description": "The CryptX plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (css_class attribute of [cryptx] inside comment body)' parameter in all versions up to, and including, 4.2.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. On block-based themes, CryptX processes shortcodes found inside rendered comment blocks via the render_block hook, meaning a crafted [cryptx] shortcode submitted in an unauthenticated comment is executed for all subsequent page viewers once the comment clears standard moderation.",
       "severity": "HIGH",
-      "score": 8.8
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-153104",
-      "published": "2026-12-16T00:23:33.260",
-      "description": "Use after free in Parser in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-153097",
-      "published": "2026-12-16T00:23:32.433",
-      "description": "Use after free in UI in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 8.3
-    },
-    {
-      "id": "CVE-2026-153098",
-      "published": "2026-12-16T00:23:32.547",
-      "description": "Use after free in Bluetooth in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 8.3
-    },
-    {
-      "id": "CVE-2026-153110",
-      "published": "2026-12-16T00:23:34.017",
-      "description": "Use after free in WebUI in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 8.3
-    },
-    {
-      "id": "CVE-2026-153111",
-      "published": "2026-12-16T00:23:34.130",
-      "description": "Concurrent execution using shared resource with improper synchronization in FileSystem in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 8.3
-    },
-    {
-      "id": "CVE-2026-153108",
-      "published": "2026-12-16T00:23:33.763",
-      "description": "Race condition in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-152981",
-      "published": "2026-12-16T00:23:31.920",
-      "description": "libEtPan through 2.0.1 contains an improper certificate validation vulnerability in mailstream_openssl.c that fails to verify server hostnames and skips certificate verification unless mailstream_ssl_set_server_certicate() is called. On-path attackers can present any certificate to intercept IMAP, POP3 and SMTP sessions and capture passwords, OAuth2 tokens and message contents.",
-      "severity": "HIGH",
-      "score": 7.4
-    },
-    {
-      "id": "CVE-2026-152982",
-      "published": "2026-12-16T00:23:32.097",
-      "description": "libEtPan through 2.0.1 contains an improper certificate validation vulnerability in the GnuTLS backend that accepts any server certificate because ssl_data_new() performs gnutls_handshake() without verifying the peer. On-path attackers can present a self-signed certificate for an unrelated host to intercept IMAP, POP3 and SMTP sessions, capturing passwords, OAuth2 tokens and messages.",
-      "severity": "HIGH",
-      "score": 7.4
-    },
-    {
-      "id": "CVE-2026-152980",
-      "published": "2026-12-16T00:23:31.223",
-      "description": "Internxt drive-server-wip before commit cdc7271 contains an improper authentication vulnerability in UserController.createUser that allows unauthenticated attackers to claim pre-created users without email verification. Attackers can sign up with an unregistered invitee's email to receive their pending sharing and workspace invitations, with encryption keys re-encrypted to the attacker's public key.",
+      "id": "CVE-2026-136217",
+      "published": "2026-12-16T04:17:46.107",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '{opt_name}[{field_id}][] (icon-picker select value array)' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site's Redux configuration to declare a Users profile containing a select field with an icon set data source configured as both multi and sortable, which is a documented but non-default configuration.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.4
     },
     {
-      "id": "CVE-2024-58411",
-      "published": "2026-12-16T00:18:59.267",
-      "description": "Afterlogic WebMail Lite before 9.7.7.build12 contains a stored cross-site scripting vulnerability in MailSo HtmlUtils::ClearHtml() because its event-handler denylist omits ontoggle. Unauthenticated attackers can send an HTML e-mail with a details open ontoggle payload that executes JavaScript when opened, stealing authentication tokens and acting as the victim.",
+      "id": "CVE-2026-142528",
+      "published": "2026-12-16T04:17:46.920",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '<opt_name>[<field_id>][gradient-angle] (e.g. acme_options[author-box-gradient][gradient-angle])' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires a theme or plugin to register two or more Redux profile boxes under the same opt_name, with a color_gradient field containing gradient-angle in any box other than the last registered, as the validator bug only leaves the final box's fields protected.",
       "severity": "MEDIUM",
-      "score": 6.1
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-153106",
-      "published": "2026-12-16T00:23:33.497",
-      "description": "Confused deputy in Mobile in Google Chrome on on Android prior to 159.0.8154.107 allowed a local attacker to obtain sensitive information via a co-installed app. (Chromium security severity: High)",
+      "id": "CVE-2026-146741",
+      "published": "2026-12-16T04:17:47.487",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '{opt_name}[{social_profiles_field_id}][0][data] (URL-encoded JSON) and {opt_name}[{media_field_id}][id]/[url]' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The bypass is effective because wp_kses_post() sees no raw HTML markup in the URL-encoded JSON payload on save, and the missing capability check in Redux_Options_Constructor::set() allows a Subscriber's poisoned user meta to be promoted to the site-wide option during their own admin_init request, without any administrator involvement.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-120121",
+      "published": "2026-12-16T05:18:45.113",
+      "description": "The GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'title (post_title via REST wp/v2/<achievement-type>)' parameter in all versions up to, and including, 8.2.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. A Contributor can craft a malicious achievement title via the REST API, embed the [gamipress_achievement] shortcode in a pending post, and trigger script execution in the browser of any editor or administrator who previews or publishes that post.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-147716",
+      "published": "2026-12-16T04:17:47.670",
+      "description": "The Redux Framework plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the '<opt_name>[<multi_text_field_id>][] (e.g. poc_opts[poc-links][])' parameter in all versions up to, and including, 4.5.19 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a theme or plugin has declared a Redux Users profile containing a multi_text field and a second user-changeable field sharing a required dependency, and that an administrator opens the attacker's user-edit.php profile page and interacts with that second parent control to trigger dependency re-evaluation. Successful exploitation additionally requires an action by an administrator — the attacker cannot trigger the vulnerability on their own.",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-153062",
+      "published": "2026-12-16T04:17:49.680",
+      "description": "A vulnerability has been found in 0x4m4 hexstrike-ai up to d689933ff579d839c676c82b231f8e98326c5f04. This issue affects the function _in_scope of the file hexstrike_server.py of the component HTTP Testing Framework. Such manipulation leads to incorrect authorization. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-153063",
+      "published": "2026-12-16T04:17:49.953",
+      "description": "A vulnerability was determined in jonschlinkert gray-matter up to 4.0.3. The affected element is the function parseMatter of the file index.js. Executing a manipulation can lead to inefficient regular expression complexity. The attack may be launched remotely. The pull request to fix this issue awaits acceptance.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-133399",
+      "published": "2026-12-16T04:17:45.317",
+      "description": "The ShortPixel Image Optimizer – Optimize Images, Convert WebP & AVIF plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_content (planted earlier via bbp_reply_content)' parameter in all versions up to, and including, 6.6.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires a two-step chain: a Subscriber-level attacker plants a Unicode-escaped payload (e.g. via a bbPress reply) that survives wp_kses as inert text, and the payload is activated only when an Author-or-higher user subsequently performs the legitimate ShortPixel 'Change Filename' action on an image referenced by that content. Successful exploitation additionally requires an action by an author — the attacker cannot trigger the vulnerability on their own.",
+      "severity": "MEDIUM",
+      "score": 4.4
+    },
+    {
+      "id": "CVE-2026-147789",
+      "published": "2026-12-16T04:17:47.887",
+      "description": "The Themify Builder plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 7.8.7. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with author-level access and above, to overwrite or create arbitrary post meta — including security-relevant keys such as _wp_page_template and _themify_builder_settings_json — on any post or page, including administrator-owned content, and re-parent uploaded attachments onto those posts. The upload_files capability and themify-plupload nonce checks required to reach the vulnerable handler are trivially satisfied by any Author, as the nonce is emitted on every post-edit screen that renders a Themify plupload field.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-153109",
-      "published": "2026-12-16T00:23:33.887",
-      "description": "Use after free in Loader in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to read memory inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "severity": "MEDIUM",
-      "score": 4.3
+      "id": "CVE-2026-134907",
+      "published": "2026-12-16T04:17:45.527",
+      "description": "Inefficient Algorithmic Complexity vulnerability in Phoenix.LiveView.UploadConfig in phoenixframework phoenix_live_view allows an attacker who can load a LiveView page with a file upload to exhaust server CPU and memory via upload messages that list a large number of entries.\n\nput_entries/2 in lib/phoenix_live_view/upload_config.ex registers every entry the client sends. For each entry it searches the registered entries linearly and appends to the end of the entry list, so registration takes time quadratic in the number of entries. The max_entries limit is checked only after all entries are registered, and Phoenix.LiveView.Upload.put_entries/4 keeps the over-limit entries in the LiveView state. Every LiveView that calls allow_upload/3 is affected, whatever its max_entries setting.\n\nThis issue affects phoenix_live_view: from 0.15.0 before 1.0.22, from 1.1.0-rc.0 before 1.1.36, and from 1.2.0-rc.0 before 1.2.17.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-139965",
+      "published": "2026-12-16T04:17:46.520",
+      "description": "Improper Validation of Specified Quantity in Input vulnerability in elixir-ecto postgrex allows an attacker to exhaust CPU time via a Decimal query parameter with a large exponent.\n\nPostgrex.Extensions.Numeric.encode_numeric/1 in lib/postgrex/extensions/numeric.ex computes the power of ten for the exponent and the full digit list of the value before it checks that the value fits a PostgreSQL numeric. The work grows quadratically with the exponent, and an out-of-range value raises DBConnection.EncodeError only after the work is done. An application is affected when it passes a Decimal struct with an attacker-controlled exponent as a query parameter. The parser of decimal 3.0 and later rejects such exponents, so the struct must come from an earlier decimal version or from code that builds the struct without the parser, such as a deserializer.\n\nThis issue affects postgrex: from 0.13.0-rc.0 before 0.23.1.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-149224",
+      "published": "2026-12-16T04:17:48.267",
+      "description": "Incorrect Authorization vulnerability in ash-project ash_phoenix lets a user who submits AshPhoenix.FilterForm params filter on attributes and aggregates hidden from them by Ash field policies, and learn their values from which rows come back.\n\nAshPhoenix.FilterForm built the reference for a filtered attribute or aggregate as a plain ref, without marking it as user input (input?: true), and applied the filter with Ash.Query.do_filter/2. Ash replaces fields the actor may not see with nil only in input refs, so FilterForm filters ran against the real values. Repeated greater_than, eq or contains probes recover a protected value exactly, for example a salary in about 25 requests. Calculations were already marked as input. The fix marks attribute and aggregate refs as input too.\n\nThis issue affects ash_phoenix: from 1.1.0 before 2.3.27.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-151446",
+      "published": "2026-12-16T04:17:49.360",
+      "description": "Missing Critical Step in Authentication vulnerability in elixir-ecto postgrex allows an attacker in the network path to impersonate a PostgreSQL server to a client that sets channel_binding: :require.\n\nWhen the server sends AuthenticationOk, Postgrex.Protocol.auth_recv/3 in lib/postgrex/protocol.ex checks only that the client selected SCRAM-SHA-256-PLUS. It does not check that the server sent AuthenticationSASLFinal and that Postgrex.SCRAM.verify_server/3 accepted the server signature. A server that answers the client final message with AuthenticationOk completes the handshake without proof that it knows the password verifier or the channel binding data. The client then sends its queries to that server and accepts the results. An application is affected when it relies on channel binding to authenticate the server, for example with ssl: [verify: :verify_none].\n\nThis issue affects postgrex: from 0.23.0 before 0.23.1.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-147604",
+      "published": "2026-12-16T05:18:50.570",
+      "description": "Authentication Bypass by Primary Weakness vulnerability in malach-it boruta allows an attacker who obtains an unexchanged OAuth authorization code to access protected resources as the resource owner, without the client secret or the PKCE code verifier.\n\nBoruta.Ecto.TokenStore caches authorization codes and access tokens under the same key, which it builds from the token value. On a cache hit, Boruta.Ecto.AccessTokens.get_by/1 and Boruta.Ecto.Codes.get_by/1 return the cached token and do not check its type. The database queries of both functions filter on the type. Boruta.Oauth.Authorization.AccessToken.authorize/1 therefore accepts a cached code as a bearer access token until the code is exchanged or expires. In the other direction, the token endpoint accepts a cached access token as an authorization code when the redirect_uri matches.\n\nThis issue affects boruta: from 1.0.0 before 2.3.9 and from 3.0.0-beta.1 onward.",
+      "severity": "UNKNOWN",
+      "score": null
     }
   ]
 }
