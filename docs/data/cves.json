@@ -1,5 +1,5 @@
 {
-  "totalResults": 4665,
+  "totalResults": 4765,
   "items": [
     {
       "id": "CVE-2023-54428",
@@ -30,11 +30,39 @@
       "score": 7.8
     },
     {
-      "id": "CVE-2026-154418",
-      "published": "2026-12-17T01:19:33.447",
-      "description": "A weakness has been identified in awinogrodzki next-firebase-auth-edge 1.12.0/1.12.1/1.13.0-canary.1. This issue affects the function setAuthCookies/getCustomIdAndRefreshTokens of the file src/next/cookies/index.ts of the component authMiddleware. This manipulation causes session expiration. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 1.13.0-canary.2 and 1.13.0 is capable of addressing this issue. Patch name: 05ac24e2ebf7c9f06456d6f41f8f6a1d19fbc228. It is advisable to upgrade the affected component.",
+      "id": "CVE-2025-71490",
+      "published": "2026-12-17T15:21:14.223",
+      "description": "Graphviz before 14.1.4 contains a use-after-free vulnerability in dot_position in lib/dotgen/position.c that ignores dot_concentrate failures and continues positioning with inconsistent rank lists. Attackers can supply a crafted DOT graph with concentrate=true and clusters to dereference freed pointers, crashing dot or corrupting heap memory.",
       "severity": "HIGH",
-      "score": 7.3
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2025-71493",
+      "published": "2026-12-17T15:21:14.840",
+      "description": "Graphviz through 16.1.3 contains a use-after-free vulnerability in the collapse_sets function in lib/dotgen/rank.c that mishandles ordering of clusters and rank sets sharing a node. Attackers can supply a crafted DOT graph whose cluster precedes a rank=same set containing the same node, causing mincross.c to read a freed rank leader and crash dot or corrupt heap memory.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2025-71496",
+      "published": "2026-12-17T15:21:15.430",
+      "description": "Graphviz before 16.1.1 contains a heap buffer overflow vulnerability in deriveClusters in lib/pack/ccomps.c that reuses an ordinary node when a cluster shares its name. Attackers can supply a crafted DOT graph with packmode set and a cluster named like an existing node, causing attachPos to write 8 bytes past a heap allocation during layout.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2025-71499",
+      "published": "2026-12-17T15:21:16.027",
+      "description": "Graphviz before 16.1.1 contains a heap-based buffer overflow vulnerability in the dot layout engine because make_aux_edge in lib/dotgen/position.c clamps overlong auxiliary edge lengths instead of failing. Attackers can supply a crafted DOT file with huge fontsize or height values to trigger integer overflow and out-of-bounds heap reads and writes, crashing the process with potential code execution.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2025-71500",
+      "published": "2026-12-17T15:21:16.227",
+      "description": "Graphviz before 16.1.1 contains a heap-based buffer overflow in the ortho edge router, where make_new_monotone_poly writes past fixed four-element vnext and vpos arrays. Attackers can supply a crafted DOT graph with splines=ortho and extremely large node height to corrupt heap memory, crashing the process or potentially executing code.",
+      "severity": "HIGH",
+      "score": 7.8
     },
     {
       "id": "CVE-2025-71485",
@@ -51,18 +79,11 @@
       "score": 6.1
     },
     {
-      "id": "CVE-2026-132405",
-      "published": "2026-12-17T00:18:33.877",
-      "description": "A memory initialization issue was addressed with improved memory handling. This issue is fixed in iPadOS 26.7.4, macOS Tahoe 26.7.4. Processing a maliciously crafted movie may result in the disclosure of process memory.",
+      "id": "CVE-2025-71497",
+      "published": "2026-12-17T15:21:15.637",
+      "description": "Graphviz before 16.1.2 contains a heap-based out-of-bounds read vulnerability because the dot command calls gvRenderJobs without checking whether gvLayoutJobs failed. Attackers can supply a crafted DOT file placing clustered nodes in a rank=same subgraph, causing init_bb_node to read past node records, crashing dot or leaking heap memory.",
       "severity": "MEDIUM",
-      "score": 5.5
-    },
-    {
-      "id": "CVE-2026-154417",
-      "published": "2026-12-17T00:18:46.670",
-      "description": "A security flaw has been discovered in awinogrodzki next-firebase-auth-edge 1.12.0/1.12.1/1.13.0-canary.1. This vulnerability affects unknown code. The manipulation results in improper handling of url encoding. The exploit has been released to the public and may be used for attacks. Upgrading to version 1.13.0-canary.2 and 1.13.0 is able to resolve this issue. The patch is identified as e50b5c42df52c8025bf02407fb51cfae0d0efc6f. Upgrading the affected component is advised.",
-      "severity": "MEDIUM",
-      "score": 5.5
+      "score": 6.1
     },
     {
       "id": "CVE-2025-71482",
@@ -72,67 +93,46 @@
       "score": 5.5
     },
     {
-      "id": "CVE-2026-154420",
-      "published": "2026-12-17T01:19:34.067",
-      "description": "A vulnerability was detected in langgenius dify up to 1.21.0. The affected element is the function check_workspace_member_invite_permission in the library api/libs/workspace_permission.py of the component Workspace Member Invitation Authorization. Performing a manipulation results in incorrect authorization. The attack can be initiated remotely. The pull request to fix this issue awaits acceptance.",
+      "id": "CVE-2025-71489",
+      "published": "2026-12-17T15:21:14.027",
+      "description": "Graphviz before 16.1.3 contains a NULL pointer dereference vulnerability in the flat_edges function in lib/dotgen/flat.c that assumes the rank-0 node array is NULL-terminated. Attackers can supply a crafted DOT graph combining clusters, subgraphs and nslimit1=0 to crash dot or libgvc-based applications, causing denial of service.",
       "severity": "MEDIUM",
-      "score": 4.7
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-145394",
-      "published": "2026-12-17T00:18:39.337",
-      "description": "A logic issue was addressed with improved checks. This issue is fixed in iPadOS 26.7.4. An attacker in physical proximity may be able to cause a denial-of-service.",
+      "id": "CVE-2025-71491",
+      "published": "2026-12-17T15:21:14.423",
+      "description": "Graphviz before 16.1.1 contains an integer overflow vulnerability in the tree_adjust function in lib/common/ns.c that allows attackers to corrupt node ranks by supplying an extreme nodesep value. Attackers can supply a crafted DOT graph that triggers a NULL pointer dereference in make_flat_adj_edges, crashing dot or libgvc-based applications for denial of service.",
       "severity": "MEDIUM",
-      "score": 4.6
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-154419",
-      "published": "2026-12-17T01:19:33.750",
-      "description": "A security vulnerability has been detected in vgmstream r2083/r2117/r2168. Impacted is the function init_vgmstream_wbnd_sdbk of the file src/meta/xwb.c of the component XWB Parser. Such manipulation leads to divide by zero. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The name of the patch is fdff0f485ca39658f19372eb298ac1eabc3e6210. It is advisable to implement a patch to correct this issue.",
+      "id": "CVE-2025-71492",
+      "published": "2026-12-17T15:21:14.647",
+      "description": "Graphviz before 16.1.1 contains a NULL pointer dereference vulnerability in set_ycoords in lib/dotgen/position.c that fails to verify the rank below contains a node. Attackers can supply a crafted DOT graph whose clusters and labeled self-loops leave an empty rank to crash dot or libgvc-based applications, causing denial of service.",
       "severity": "MEDIUM",
-      "score": 4.3
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-149332",
-      "published": "2026-12-17T00:18:41.103",
-      "description": "Joomla Extension - joomboost.com - Path traversal and unrestricted file upload in documents in JoomCRM extension 1.0.0-6.4.9 - The documents feature did not prevent path traversal, checked only a part of the file extension, allowed shared documents to be changed by other members and stored documents in a folder accessible by URL.",
-      "severity": "UNKNOWN",
-      "score": null
+      "id": "CVE-2025-71494",
+      "published": "2026-12-17T15:21:15.040",
+      "description": "Graphviz before 16.1.2 contains a NULL pointer dereference vulnerability in build_ranks in lib/dotgen/mincross.c, which walks an empty cluster node list unchecked. Attackers can supply a crafted DOT graph with nested clusters and a rank=same subgraph to crash dot or libgvc-based applications.",
+      "severity": "MEDIUM",
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-149333",
-      "published": "2026-12-17T00:18:41.223",
-      "description": "Joomla Extension - joomboost.com - Improper validation of lead form submissions in JoomCRM extension 1.0.0-6.4.9 - Lead form submissions could set the owner, status, source and type of a lead and unknown fields, skip the captcha check, redirect to external sites and link the lead to an existing Joomla account by email address.",
-      "severity": "UNKNOWN",
-      "score": null
+      "id": "CVE-2025-71495",
+      "published": "2026-12-17T15:21:15.233",
+      "description": "Graphviz before 16.1.1 contains a NULL pointer dereference vulnerability in straight_len in lib/dotgen/dotsplines.c that follows virtual node chains without checking for output edges. Attackers can supply a crafted DOT graph using invalid record ports with concentrate=true inside a cluster to crash dot or libgvc applications.",
+      "severity": "MEDIUM",
+      "score": 5.5
     },
     {
-      "id": "CVE-2026-149334",
-      "published": "2026-12-17T00:18:41.343",
-      "description": "Joomla Extension - joomboost.com - SQL injection in lead notifier in JoomCRM extension 1.0.0-6.4.9 - The lead notifier used form field values in SQL statements.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-149338",
-      "published": "2026-12-17T00:18:41.467",
-      "description": "Joomla Extension - joomboost.com - CSRF in data changing tasks in JoomCRM extension 1.0.0-6.4.9 - Tasks changing data in the site and administrator applications lacked a CSRF token check.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-149339",
-      "published": "2026-12-17T00:18:41.583",
-      "description": "Joomla Extension - joomboost.com - Stored XSS in names, descriptions, social links and custom fields in JoomCRM extension 1.0.0-6.4.9 - Names, descriptions and social links in item headers, lists, print views and reports and custom field names and values on company, contact and deal pages were output without escaping.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-14473",
-      "published": "2026-12-17T00:18:41.703",
-      "description": "Baserow 2.2.2 contains a stored cross-site scripting vulnerability in the Application Builder Text element when configured for Markdown. A user who can edit a Builder page can store a code-span payload whose content is inserted into generated HTML without escaping by the custom code_inline renderer. MarkdownIt.vue inserts that HTML into the page with v-html. When another user opens the affected preview or page, the attacker's JavaScript executes in that user's browser context.",
-      "severity": "UNKNOWN",
-      "score": null
+      "id": "CVE-2025-71498",
+      "published": "2026-12-17T15:21:15.830",
+      "description": "Graphviz before 16.1.2 contains a NULL pointer dereference vulnerability in conc_slope in lib/common/splines.c that reads edge lists without checking the node has edges. Attackers can supply a crafted DOT file with concentrate=true to crash dot or any application laying out the graph with libgvc.",
+      "severity": "MEDIUM",
+      "score": 5.5
     },
     {
       "id": "CVE-2024-8928",
