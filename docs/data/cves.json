@@ -1,143 +1,143 @@
 {
-  "totalResults": 3903,
+  "totalResults": 3809,
   "items": [
     {
-      "id": "CVE-2026-153640",
-      "published": "2026-12-18T18:19:14.720",
-      "description": "tecnick tcpdf <6.9.3 is vulnerable to Deserialization of Untrusted Data.",
+      "id": "CVE-2026-155716",
+      "published": "2026-12-19T06:41:31.747",
+      "description": "A vulnerability in HPE Integrated\nLights-Out 7 (iLO 7) Firmware Update Manager (FUM)  may allow an\nauthenticated privileged user  to cause memory corruption, potentially\nleading to arbitrary code\nexecution or denial of service through a specially crafted firmware\npackage.",
       "severity": "CRITICAL",
-      "score": 9.8
+      "score": 9.1
     },
     {
-      "id": "CVE-2026-151697",
-      "published": "2026-12-18T19:17:58.210",
-      "description": "A flaw was found in the Ansible Automation Platform (AAP) gateway. When an existing deployment is upgraded in place to AAP 2.6 or 2.7, the migration step that imports organization- and team-scoped role assignments does not record the stable object identifier for each assignment. During the subsequent periodic resource synchronization to downstream services, these assignments are matched by an ambiguous numeric key instead. As a result, affected users can lose their legitimate organization and team access, and—when numeric keys collide between the gateway and a downstream service—a user can be granted administrative control (for example, Organization Administrator) over an organization or team they were never assigned. This can result in unauthorized access to resources and denial of access for legitimate users.",
+      "id": "CVE-2026-155714",
+      "published": "2026-12-19T06:41:31.410",
+      "description": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) SSH configuration access controls may allow to potentially execute code\nwith elevated permissions.",
       "severity": "HIGH",
       "score": 8.8
     },
     {
-      "id": "CVE-2026-102528",
-      "published": "2026-12-18T19:17:46.787",
-      "description": "Justniffer is a network TCP packet sniffer and logging tool. Versions prior to 0.6.14 contain a buffer over-read vulnerability in its TCP/IP packet reassembly logic when handling undersized or malformed IP fragments. When processing specially crafted IP packets with invalid fragment sizes, the reassembly engine fails to properly validate memory boundaries, allowing out-of-bounds reads. This can be exploited by remote attackers to cause denial of service (application crash) or potentially disclose sensitive information from adjacent memory. The vulnerability exists in the core packet reconstruction functionality that rebuilds fragmented IP packets into coherent TCP flows. An attacker on the network can send malicious packets to trigger the vulnerability without authentication or user interaction. Version 0.6.14 contains a fix.",
+      "id": "CVE-2026-155715",
+      "published": "2026-12-19T06:41:31.583",
+      "description": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) in webserver privilege management may allow to potentially execute code with\nelevated permissions.",
       "severity": "HIGH",
-      "score": 8.2
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-102526",
-      "published": "2026-12-18T18:18:45.297",
-      "description": "Application ActivityPub is an implementation of the ActivityPub protocol for XWiki. Starting in version 1.5 and prior to version 1.7.5, it is possible to create a user with a crafter username, leading to a script injection in the Activity Pub dashboard. Version 1.7.5 contains a patch. As a workaround, apply the patch manually.",
+      "id": "CVE-2026-102575",
+      "published": "2026-12-20T20:07:59.603",
+      "description": "IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2, and IBM Sterling File Gateway 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2 could allow a remote authenticated attacker to execute arbitrary SQL commands due to improper neutralization of special elements used in an SQL command.",
+      "severity": "HIGH",
+      "score": 8.7
+    },
+    {
+      "id": "CVE-2026-100742",
+      "published": "2026-12-20T20:05:13.073",
+      "description": "The miniOrange OTP Login, Verification and SMS Notifications WordPress plugin before 5.5.8 does not require any password or one-time-code verification on one of its passwordless login flows, allowing unauthenticated attackers to log in as any user, including administrators, by supplying only a valid username. Exploitation requires the miniOrange OTP Login, Verification and SMS Notifications WordPress plugin before 5.5.8 to be configured for OTP-only login with its delayed-OTP option enabled, and the targeted user to have completed a legitimate OTP login within the configured delay window.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-155266",
-      "published": "2026-12-18T18:19:17.773",
-      "description": "hiyouga/llamafactory deserializes pickle objects insecurely, which can invoke any arbitrary Python callables named in the serialized object's reduce method. Loading a crafted pickle payload could result in arbitrary code execution with the privileges of the LlamaFactory process.",
+      "id": "CVE-2026-128977",
+      "published": "2026-12-19T06:07:42.990",
+      "description": "Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is built only when gcdENABLE_DRM is enabled, a setting\nintended for Android configurations of NXP i.MX SoCs that integrate a Vivante\nGPU. \n\nAffected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.",
       "severity": "HIGH",
       "score": 7.8
     },
     {
-      "id": "CVE-2026-153641",
-      "published": "2026-12-18T18:19:14.830",
-      "description": "tecnick tcpdf <6.9.1 is vulnerable to Directory Traversal.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-149359",
-      "published": "2026-12-18T19:17:54.010",
-      "description": "The request decoding engine of WAAP Gateway, applied\nbefore the filtering engine, does not decode content encoded using SQL\nhexadecimal literal notation. Attack payloads encoded this way therefore reach\nthe filtering engine in encoded form, are not matched by its detection\nsignatures, and are forwarded to the protected application. This applies to the\nSQL injection, PHP code injection and web shell upload payloads observed; once\nfully decoded, these payloads are correctly detected and blocked by the\nfiltering engine. Exploitation only requires network access to a protected\napplication; no authentication or user interaction is needed. Exploitation was\nobserved in production traffic of a customer and detected by the customer's own\nsecurity monitoring; the customer has since reported a compromise of two\napplications, whose link with the bypass is under analysis. The decoding engine\nis shared with UBIKA Cloud Protector, which is also affected.",
-      "severity": "HIGH",
-      "score": 7.2
-    },
-    {
-      "id": "CVE-2026-152331",
-      "published": "2026-12-18T18:19:07.620",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pepro Dev. Group PeproDev Ultimate Invoice pepro-ultimate-invoice allows Stored XSS.This issue affects PeproDev Ultimate Invoice: from n/a before 3.2.53.",
+      "id": "CVE-2026-105393",
+      "published": "2026-12-20T20:11:07.420",
+      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not escape a user-supplied asset handle before reflecting it into an admin-bar menu that is rendered as raw HTML, allowing unauthenticated attackers to run arbitrary web scripts in the session of a high privilege user, such as an administrator, who is tricked into opening a crafted link.",
       "severity": "HIGH",
       "score": 7.1
     },
     {
-      "id": "CVE-2026-152337",
-      "published": "2026-12-18T18:19:07.963",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Booknetic Booknetic booknetic allows Reflected XSS.This issue affects Booknetic: from n/a before 6.4.0.",
-      "severity": "HIGH",
-      "score": 7.1
+      "id": "CVE-2026-105200",
+      "published": "2026-12-20T20:10:52.417",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not sanitise or escape a department field submitted through one of its HR REST API routes before storing it and later outputting it on an administrative screen, allowing users with a ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0-specific HR management role to inject arbitrary web scripts that execute when any higher-privileged user, including an administrator, views that screen.",
+      "severity": "MEDIUM",
+      "score": 6.8
     },
     {
-      "id": "CVE-2026-146652",
-      "published": "2026-12-18T19:17:52.633",
-      "description": "In ConnectWise RMM™ scripting plugin versions prior to 1247, the plugin on Windows applied directory permissions that could allow an authenticated local user to gain elevated privilege. ConnectWise has addressed this issue in scripting plugin version 1247 which restricts access to the directory and adds safeguards before scripts are executed. The update is deployed automatically, and no partner action is required. Linux and macOS are not affected.",
-      "severity": "HIGH",
-      "score": 7
+      "id": "CVE-2026-105201",
+      "published": "2026-12-20T20:10:52.520",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not sanitise or escape a transaction field submitted through its accounting REST API before storing it and rendering it back in the accounting views, allowing users with the ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0's Accounting Manager role to inject arbitrary web scripts that execute when any user, including an administrator, opens the affected transaction.",
+      "severity": "MEDIUM",
+      "score": 6.8
     },
     {
-      "id": "CVE-2026-152332",
-      "published": "2026-12-18T18:19:07.793",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pepro Dev. Group PeproDev Ultimate Invoice pepro-ultimate-invoice allows Stored XSS.This issue affects PeproDev Ultimate Invoice: from n/a before 3.2.53.",
+      "id": "CVE-2026-103759",
+      "published": "2026-12-20T20:09:13.973",
+      "description": "FreeRDP from 3.32.0 before 3.34.0 contains an unbounded channel reassembly vulnerability in ChannelPduTracker for SHOW_PROTOCOL channels like cliprdr, rdpdr, and rail. Authenticated clients can send fragmented messages with FIRST but no LAST flag, causing the server to retain every byte until session end and exhaust memory.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-155765",
-      "published": "2026-12-18T18:19:19.803",
-      "description": "A flaw was found in Edinburgh Speech Tools (speech-tools). Waveform loaders in EST_wave_io.cc use unchecked header sample counts to size heap buffers, allowing a crafted audio file to trigger a heap out-of-bounds write when processed by ch_wave or linked applications.",
+      "id": "CVE-2026-155713",
+      "published": "2026-12-19T06:41:30.687",
+      "description": "A security vulnerability in HPE Integrated Lights-Out 7 (iLO 7) may allow an unauthorized access to protected firmware contents.",
       "severity": "MEDIUM",
-      "score": 5.5
+      "score": 6.2
     },
     {
-      "id": "CVE-2026-155736",
-      "published": "2026-12-18T18:19:19.203",
-      "description": "A flaw was found in Dogtag PKI within its Automated Certificate Management Environment (ACME) responder. Specific endpoints fail to validate JSON Web Signature (JWS) authentication tokens on incoming requests. An unauthenticated remote attacker who knows or derives an account or certificate identifier can exploit this issue to view account orders or download certificate chains. This flaw leads to information disclosure, exposing subject and domain details of certificates owned by other accounts.",
+      "id": "CVE-2026-150281",
+      "published": "2026-12-19T06:36:42.570",
+      "description": "a-template.js is a JavaScript template engine. In versions up to and including 0.8.1, the updateDataByString, remove, and removeDataByString helpers walk attacker-controlled paths from template data attributes without blocking prototype names such as __proto__, constructor, or prototype. When an application renders untrusted markup, this can modify Object.prototype or Function.prototype and affect later template updates and other code in the page. Version 0.8.2 fixes the issue.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 5.4
     },
     {
-      "id": "CVE-2026-155735",
-      "published": "2026-12-18T18:19:19.023",
-      "description": "A flaw was found in Dogtag PKI. An authenticated user with permissions to create user accounts can embed malicious script into a user identifier field. When a Certificate Authority (CA) administrator views the user-removal confirmation dialog in the administration console, the unescaped script executes within the administrator's web session. This can allow an attacker to perform unauthorized administrative actions with the privileges of the targeted administrator.",
+      "id": "CVE-2026-155940",
+      "published": "2026-12-19T06:41:38.533",
+      "description": "### Summary\n\nStarlette's router accepted request paths with a trailing newline (`%0A`), allowing a request such as `/admin%0A` to match the `/admin` route.\n\n### Impact\n\nApplications relying on an upstream reverse proxy, API gateway, ingress controller, or middleware to enforce exact path-based access controls can have those rules bypassed when the front layer forwards `/admin%0A` and Starlette dispatches it to `/admin` ([CWE-436](https://cwe.mitre.org/data/definitions/436.html)). Frameworks built on Starlette, such as FastAPI, are also affected.\n\nApplications that enforce authorization on endpoints or route dependencies rather than exact path matching are not affected.\n\n### Mitigation\n\nUpgrade to Starlette `1.11.1` or later. As defense in depth, do not rely solely on exact path-string comparisons in proxies or middleware for authorization.",
       "severity": "MEDIUM",
-      "score": 4.6
+      "score": 4.8
     },
     {
-      "id": "CVE-2026-155762",
-      "published": "2026-12-18T18:19:19.627",
-      "description": "Lexar F35 Pro exposes a user password in plaintext over USB. An attacker with physical possession of a drive can obtain the password and unlock the drive. Fixed in 6.8.3.",
-      "severity": "MEDIUM",
-      "score": 4.6
-    },
-    {
-      "id": "CVE-2026-155352",
-      "published": "2026-12-18T18:19:18.503",
-      "description": "A flaw was found in shim. When boot image loading fails, improper error handling leaves system protocol handlers registered while releasing their underlying memory allocations. A local attacker with administrative privileges could exploit this vulnerability to trigger a use-after-free condition, resulting in system instability and Denial of Service (DoS).",
+      "id": "CVE-2026-105395",
+      "published": "2026-12-20T20:11:07.617",
+      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not prevent user-submitted content from containing an internal marker string that it later searches for and strips from the whole rendered page, allowing unauthenticated users to remove legitimate page content for all visitors.",
       "severity": "LOW",
-      "score": 1.9
+      "score": 3.7
     },
     {
-      "id": "CVE-2026-130084",
-      "published": "2026-12-18T18:18:48.620",
-      "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. Reason: This candidate was issued in error. Notes: All references and descriptions in this candidate have been removed to prevent accidental usage.",
+      "id": "CVE-2026-105082",
+      "published": "2026-12-20T20:10:39.587",
+      "description": "FreeRDP from 2.0.0 before 3.34.0 contains a 32-bit integer overflow in remdesk_send_ctl_authenticate_pdu() that wraps the PDU allocation size. A malicious Remote Assistance server with a crafted .msrcIncident file can shrink the heap buffer and write attacker-controlled ticket data, corrupting the heap and crashing the client.",
+      "severity": "LOW",
+      "score": 3.6
+    },
+    {
+      "id": "CVE-2025-15704",
+      "published": "2026-12-20T18:54:16.100",
+      "description": "The Countdown Timer & CountUp, Sales Countdown for WooCommerce WordPress plugin before 3.1.0 does not sanitise and escape some of its widget settings, which could allow high privilege users such as administrators to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed, for example in a multisite setup.",
+      "severity": "LOW",
+      "score": 3.5
+    },
+    {
+      "id": "CVE-2026-105136",
+      "published": "2026-12-20T20:10:44.470",
+      "description": "FreeRDP before 3.34.0 contains an integer overflow in the cliprdr FILECONTENTS_RESPONSE length computation that leads to a heap buffer overflow. A malicious RDP server can send a FILECONTENTS_REQUEST with a large cbRequested value, wrapping the allocation size and writing roughly 4 GiB past the buffer to crash the client.",
+      "severity": "LOW",
+      "score": 3.3
+    },
+    {
+      "id": "CVE-2026-105202",
+      "published": "2026-12-20T20:10:52.617",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not perform capability or ownership checks before returning employee HR records, allowing any authenticated user holding its low-privilege staff role to read other employees' salary history and personal data by enumerating record identifiers.",
+      "severity": "LOW",
+      "score": 2.7
+    },
+    {
+      "id": "CVE-2026-152009",
+      "published": "2026-12-19T06:38:47.637",
+      "description": "Budibase is an open-source low-code platform. In affected versions before 4.0.0, the datasource plugin loader in packages/server/src/utilities/fileSystem/plugin.ts uses Node.js require() to load a plugin in the main server process after upload. An authenticated builder able to install a datasource plugin can cause its code to run with the server process's privileges, which may be root in the default container. Version 4.0.0 fixes the issue.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-132558",
-      "published": "2026-12-18T18:18:48.880",
-      "description": "Temporal Server authorizes the OperatorService operations AddSearchAttributes and RemoveSearchAttributes as namespace-scoped operations that require the administrator role in the request namespace, but with Elasticsearch visibility these operations change the custom search attribute definitions that every namespace on the visibility index reads. An authenticated caller who holds the administrator role in one namespace can therefore add or remove custom search attributes for every namespace in the cluster. Removing an attribute that another namespace uses makes the server reject that namespace's Workflow starts, signal-with-start requests, and schedules that set the attribute, fail its Workflow tasks that upsert the attribute until an operator re-adds it, and reject visibility queries that reference it. Adding an attribute can claim a name and type that another namespace needs. Re-adding a removed attribute with its original type restores service, and no indexed data is lost. AddSearchAttributes is affected when Elasticsearch is the primary or secondary visibility store, and RemoveSearchAttributes when Elasticsearch is the primary visibility store. Deployments that use only SQL visibility are not affected, because those operations change only the request namespace.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-137003",
-      "published": "2026-12-18T18:18:51.233",
-      "description": "Temporal Server does not apply its internode TLS settings to the HTTP API port of the internal frontend service, which allows a caller with network access to that port to bypass a configured client-certificate requirement and act as a system administrator. The internal frontend authorizes every request as a system administrator without requiring authentication information, and relies on the transport to authenticate its callers: its gRPC port uses the internode TLS settings, so when internode TLS sets requireClientAuth, only callers presenting a certificate from the internode CA can connect. Since release 1.29.0, the internal frontend also serves the HTTP API when its rpc.httpPort is non-zero, but that listener uses the public frontend's TLS settings instead of the internode settings. As a result, the HTTP port accepts a caller with no client certificate when the public frontend TLS settings do not require client authentication, accepts plaintext HTTP when no public frontend TLS settings are configured, and accepts a certificate issued by the public frontend's CA when that CA differs from the internode CA. In each case the gRPC port of the same service refuses the same caller during the TLS handshake. An accepted caller can list and register namespaces and perform any other operation the HTTP API exposes, in any namespace. The public frontend's HTTP API port is not affected, and deployments that do not run the internal frontend, or that leave its HTTP port at zero, are not exposed.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-155336",
-      "published": "2026-12-18T18:19:18.377",
-      "description": "Vim is an open source, command line text editor. Prior to 9.2.1543, a crafted spell file with a shared node reference whose byte value is zero makes Vim use the node index as a prefix condition number, reading a pointer beyond the end of an array and dereferencing it during ordinary spell checking.",
+      "id": "CVE-2026-103477",
+      "published": "2026-12-20T20:08:56.743",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
       "severity": "UNKNOWN",
       "score": null
     }
