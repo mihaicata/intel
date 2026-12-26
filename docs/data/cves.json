@@ -1,24 +1,17 @@
 {
-  "totalResults": 3876,
+  "totalResults": 3913,
   "items": [
     {
-      "id": "CVE-2026-155716",
-      "published": "2026-12-19T06:41:31.747",
-      "description": "A vulnerability in HPE Integrated\nLights-Out 7 (iLO 7) Firmware Update Manager (FUM)  may allow an\nauthenticated privileged user  to cause memory corruption, potentially\nleading to arbitrary code\nexecution or denial of service through a specially crafted firmware\npackage.",
+      "id": "CVE-2026-108370",
+      "published": "2026-12-20T20:14:21.467",
+      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote unauthenticated attacker to execute arbitrary code on the system due to the deserialization of untrusted data.",
       "severity": "CRITICAL",
-      "score": 9.1
+      "score": 9.8
     },
     {
-      "id": "CVE-2026-155714",
-      "published": "2026-12-19T06:41:31.410",
-      "description": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) SSH configuration access controls may allow to potentially execute code\nwith elevated permissions.",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-155715",
-      "published": "2026-12-19T06:41:31.583",
-      "description": "A security vulnerability in HPE Integrated Lights-Out\n7 (iLO 7) in webserver privilege management may allow to potentially execute code with\nelevated permissions.",
+      "id": "CVE-2026-107374",
+      "published": "2026-12-20T20:13:20.587",
+      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote authenticated attacker to read and write arbitrary files due to improper limitation of a pathname to a restricted directory.",
       "severity": "HIGH",
       "score": 8.8
     },
@@ -37,11 +30,32 @@
       "score": 8.1
     },
     {
-      "id": "CVE-2026-128977",
-      "published": "2026-12-19T06:07:42.990",
-      "description": "Use-after-free in the NXP Vivante/Galcore GPU kernel\ndriver's DRM/Galcore bridge may allow a local low-privileged attacker to\nrelease video memory prematurely through the DRM interface, potentially\nresulting in arbitrary kernel memory modification and privilege escalation. The\naffected code is built only when gcdENABLE_DRM is enabled, a setting\nintended for Android configurations of NXP i.MX SoCs that integrate a Vivante\nGPU. \n\nAffected versions: 6.4.11.p3 and before. Fixed in version\n6.4.11.p4.",
+      "id": "CVE-2026-107236",
+      "published": "2026-12-20T20:13:09.067",
+      "description": "The Backup and Staging by WP Time Capsule WordPress plugin before 1.22.30 does not prevent unauthenticated access to a restore helper it copies into the web root during a restore, and it builds a PHP configuration file from unsanitised request input which it then includes, allowing unauthenticated attackers to execute arbitrary code on sites where a restore has been performed.",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.1
+    },
+    {
+      "id": "CVE-2026-107499",
+      "published": "2026-12-20T20:13:29.887",
+      "description": "The Drag and Drop Multiple File Upload for Contact Form 7 WordPress plugin before 1.4.2 does not adequately restrict the file types that can be uploaded through one of its upload modes, relying on an incomplete blacklist of file extensions, which makes it possible for unauthenticated attackers to upload a file that the browser renders as active content from the site's own origin, leading to Stored Cross-Site Scripting that executes in the session of a logged-in user, such as an administrator, who opens it.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-108369",
+      "published": "2026-12-20T20:14:21.280",
+      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote attacker to obtain sensitive information due to improper authentication.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-105462",
+      "published": "2026-12-20T20:11:11.770",
+      "description": "IBM Sterling File Gateway 6.2.1.0 through 6.2.1.2_1 and 6.2.2.0 through 6.2.2.2, and IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.2_1 and 6.2.2.0 through 6.2.2.2 are vulnerable to persistent cross-site scripting.",
+      "severity": "HIGH",
+      "score": 7.2
     },
     {
       "id": "CVE-2026-105393",
@@ -72,25 +86,11 @@
       "score": 6.5
     },
     {
-      "id": "CVE-2026-155713",
-      "published": "2026-12-19T06:41:30.687",
-      "description": "A security vulnerability in HPE Integrated Lights-Out 7 (iLO 7) may allow an unauthorized access to protected firmware contents.",
+      "id": "CVE-2026-107741",
+      "published": "2026-12-20T20:13:46.827",
+      "description": "The Search & Replace WordPress plugin before 3.2.5 does not verify the origin of the database backup files it serves for download and names them identically for every site of a multisite network, allowing an administrator of one subsite to download another site's database backup, including the password hashes of all network users.",
       "severity": "MEDIUM",
-      "score": 6.2
-    },
-    {
-      "id": "CVE-2026-150281",
-      "published": "2026-12-19T06:36:42.570",
-      "description": "a-template.js is a JavaScript template engine. In versions up to and including 0.8.1, the updateDataByString, remove, and removeDataByString helpers walk attacker-controlled paths from template data attributes without blocking prototype names such as __proto__, constructor, or prototype. When an application renders untrusted markup, this can modify Object.prototype or Function.prototype and affect later template updates and other code in the page. Version 0.8.2 fixes the issue.",
-      "severity": "MEDIUM",
-      "score": 5.4
-    },
-    {
-      "id": "CVE-2026-155940",
-      "published": "2026-12-19T06:41:38.533",
-      "description": "### Summary\n\nStarlette's router accepted request paths with a trailing newline (`%0A`), allowing a request such as `/admin%0A` to match the `/admin` route.\n\n### Impact\n\nApplications relying on an upstream reverse proxy, API gateway, ingress controller, or middleware to enforce exact path-based access controls can have those rules bypassed when the front layer forwards `/admin%0A` and Starlette dispatches it to `/admin` ([CWE-436](https://cwe.mitre.org/data/definitions/436.html)). Frameworks built on Starlette, such as FastAPI, are also affected.\n\nApplications that enforce authorization on endpoints or route dependencies rather than exact path matching are not affected.\n\n### Mitigation\n\nUpgrade to Starlette `1.11.1` or later. As defense in depth, do not rely solely on exact path-string comparisons in proxies or middleware for authorization.",
-      "severity": "MEDIUM",
-      "score": 4.8
+      "score": 4.4
     },
     {
       "id": "CVE-2026-105395",
@@ -128,11 +128,11 @@
       "score": 2.7
     },
     {
-      "id": "CVE-2026-152009",
-      "published": "2026-12-19T06:38:47.637",
-      "description": "Budibase is an open-source low-code platform. In affected versions before 4.0.0, the datasource plugin loader in packages/server/src/utilities/fileSystem/plugin.ts uses Node.js require() to load a plugin in the main server process after upload. An authenticated builder able to install a datasource plugin can cause its code to run with the server process's privileges, which may be root in the default container. Version 4.0.0 fixes the issue.",
-      "severity": "UNKNOWN",
-      "score": null
+      "id": "CVE-2026-106467",
+      "published": "2026-12-20T20:12:37.133",
+      "description": "The Code Snippets WordPress plugin before 4.2.0 does not check whether the author of a post is allowed to manage snippets before rendering a snippet's source code through its shortcodes, allowing users with a role as low as Contributor to read the code of any snippet, including inactive ones and, on multisite, network-wide ones.",
+      "severity": "LOW",
+      "score": 2.7
     },
     {
       "id": "CVE-2026-103477",
