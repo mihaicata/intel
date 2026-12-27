@@ -1,145 +1,145 @@
 {
-  "totalResults": 4247,
+  "totalResults": 3870,
   "items": [
     {
-      "id": "CVE-2026-108370",
-      "published": "2026-12-20T20:14:21.467",
-      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote unauthenticated attacker to execute arbitrary code on the system due to the deserialization of untrusted data.",
+      "id": "CVE-2026-86036",
+      "published": "2026-12-20T23:05:27.320",
+      "description": "WeeChat (Wee Enhanced Environment for Chat) is a free chat client. In versions 4.3.0 through 4.9.3, WeeChat's relay password-hash handler has no case for the plain algorithm and returns its initial success result without checking a password. An unauthenticated attacker who can reach a password-protected relay using the affected authentication configuration can obtain an authenticated relay session without knowing the password. Version 4.9.4 is patched.",
+      "severity": "CRITICAL",
+      "score": 10
+    },
+    {
+      "id": "CVE-2026-91974",
+      "published": "2026-12-20T23:16:05.313",
+      "description": "xoa-updater before 0.53.0, the Xen Orchestra Appliance update service, lacks authentication on the /api/updater WebSocket endpoint because xo-server's setUpProxies() forwards WebSocket upgrades without checking the user's session. Unauthenticated attackers can call update() with an attacker-controlled URL serving a malicious npm package and its own SHA-1 digest to execute code as root.",
       "severity": "CRITICAL",
       "score": 9.8
     },
     {
-      "id": "CVE-2026-107374",
-      "published": "2026-12-20T20:13:20.587",
-      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote authenticated attacker to read and write arbitrary files due to improper limitation of a pathname to a restricted directory.",
+      "id": "CVE-2026-92292",
+      "published": "2026-12-20T23:16:29.330",
+      "description": "Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket.\n\nWhen a proxy is configured with $Net::SSLeay::proxyhost, make_socket interpolates the host name into the CONNECT request line without rejecting carriage return or line feed characters.\n\nAn attacker who controls the host name can make the proxy connect to arbitrary hosts and ports and send arbitrary data to them.",
+      "severity": "CRITICAL",
+      "score": 9.1
+    },
+    {
+      "id": "CVE-2026-91975",
+      "published": "2026-12-20T23:16:05.507",
+      "description": "xoa-updater before 0.53.0 in Xen Orchestra Appliance uses the vm-data/system-account-xoa-password XenStore entry to set the xoa SSH password, leaving it in cleartext in XenStore, which is accessible outside the guest and logged unmasked. Low-privileged users can retrieve it via the xo.getAllObjects JSON-RPC method, the web interface, or xenstored-access.log, then gain SSH access to the appliance and take over managed pools.",
       "severity": "HIGH",
       "score": 8.8
     },
     {
-      "id": "CVE-2026-102575",
-      "published": "2026-12-20T20:07:59.603",
-      "description": "IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2, and IBM Sterling File Gateway 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2 could allow a remote authenticated attacker to execute arbitrary SQL commands due to improper neutralization of special elements used in an SQL command.",
+      "id": "CVE-2026-85462",
+      "published": "2026-12-20T23:04:31.480",
+      "description": "A flaw was found in quay-operator. When the operator is installed in AllNamespaces mode, its permissions are elevated to a ClusterRole, granting excessive cluster-wide wildcard verbs on various resources such as secrets and pods. An attacker who has compromised the operator pod could exploit this to gain read and write access to all cluster secrets and schedule arbitrary workloads in any namespace. This effectively grants cluster-admin equivalent privileges for confidentiality and most integrity purposes.",
       "severity": "HIGH",
       "score": 8.7
     },
     {
-      "id": "CVE-2026-100742",
-      "published": "2026-12-20T20:05:13.073",
-      "description": "The miniOrange OTP Login, Verification and SMS Notifications WordPress plugin before 5.5.8 does not require any password or one-time-code verification on one of its passwordless login flows, allowing unauthenticated attackers to log in as any user, including administrators, by supplying only a valid username. Exploitation requires the miniOrange OTP Login, Verification and SMS Notifications WordPress plugin before 5.5.8 to be configured for OTP-only login with its delayed-OTP option enabled, and the targeted user to have completed a legitimate OTP login within the configured delay window.",
+      "id": "CVE-2026-85472",
+      "published": "2026-12-20T23:04:32.673",
+      "description": "A flaw was found in Quay. The proxy-cache client and repository mirror worker do not properly validate the WWW-Authenticate realm Uniform Resource Locator (URL) provided by an upstream registry. A remote attacker, by controlling or compromising an upstream registry, could redirect token requests to arbitrary internal network endpoints. This could lead to Server-Side Request Forgery (SSRF), allowing the attacker to bypass network restrictions and disclose user-stored registry credentials.",
+      "severity": "HIGH",
+      "score": 8.6
+    },
+    {
+      "id": "CVE-2026-91976",
+      "published": "2026-12-20T23:16:05.690",
+      "description": "Xen Orchestra xo-server-auth-ldap before 0.10.14 contains an authentication bypass vulnerability that allows remote attackers to sign in as any LDAP user by passing a null password to session.signIn. The null value skips empty-password checks and becomes an LDAP unauthenticated simple bind, letting attackers who know a login name gain that account's access, including XO administrator privileges.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-107236",
-      "published": "2026-12-20T20:13:09.067",
-      "description": "The Backup and Staging by WP Time Capsule WordPress plugin before 1.22.30 does not prevent unauthenticated access to a restore helper it copies into the web root during a restore, and it builds a PHP configuration file from unsanitised request input which it then includes, allowing unauthenticated attackers to execute arbitrary code on sites where a restore has been performed.",
+      "id": "CVE-2026-95681",
+      "published": "2026-12-20T23:20:02.663",
+      "description": "IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2, and IBM Sterling File Gateway 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2 are vulnerable to server-side request forgery (SSRF), caused by improper validation of user inputs.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 7.7
     },
     {
-      "id": "CVE-2026-107499",
-      "published": "2026-12-20T20:13:29.887",
-      "description": "The Drag and Drop Multiple File Upload for Contact Form 7 WordPress plugin before 1.4.2 does not adequately restrict the file types that can be uploaded through one of its upload modes, relying on an incomplete blacklist of file extensions, which makes it possible for unauthenticated attackers to upload a file that the browser renders as active content from the site's own origin, leading to Stored Cross-Site Scripting that executes in the session of a logged-in user, such as an administrator, who opens it.",
+      "id": "CVE-2026-85463",
+      "published": "2026-12-20T23:04:31.727",
+      "description": "A flaw was found in the quay-operator. A low-privileged user, by creating a QuayRegistry, can manipulate the operator to claim or contest a network route's hostname. This bypasses security mechanisms intended to prevent unauthorized hostname assignments. This vulnerability could enable traffic interception or denial of service for other services or tenants within the cluster.",
+      "severity": "HIGH",
+      "score": 7.6
+    },
+    {
+      "id": "CVE-2026-78035",
+      "published": "2026-12-20T22:51:39.457",
+      "description": "The Gitea Terraform state registry granted read access to a state to anyone who could see the state's owner. For public users and organizations, which is the default for new organizations, anonymous visitors could download the current and earlier Terraform states, which commonly contain credentials such as cloud access keys and database passwords; for owners with limited visibility, any signed-in user could. Writing and deleting states was not affected. Reading Terraform state now requires actual package access to the owner, and neither owner visibility nor `public-only` tokens grant it.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-108369",
-      "published": "2026-12-20T20:14:21.280",
-      "description": "IBM TRIRIGA Application Platform 5.0.0 through 5.0.10 could allow a remote attacker to obtain sensitive information due to improper authentication.",
+      "id": "CVE-2026-85461",
+      "published": "2026-12-20T23:04:31.250",
+      "description": "A flaw was found in quay-builder where a registration JSON Web Token (JWT), used for authenticating the builder, is logged at an informational level during startup. This sensitive token is printed verbatim in container logs, which can be accessed by users with namespace view permissions or log-platform operators. An attacker with such access could read the JWT from the logs and use it to impersonate the builder, potentially gaining unauthorized access to push and pull tokens, and SSH deploy keys. This could lead to unauthorized registry operations.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-105462",
-      "published": "2026-12-20T20:11:11.770",
-      "description": "IBM Sterling File Gateway 6.2.1.0 through 6.2.1.2_1 and 6.2.2.0 through 6.2.2.2, and IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.2_1 and 6.2.2.0 through 6.2.2.2 are vulnerable to persistent cross-site scripting.",
+      "id": "CVE-2026-85754",
+      "published": "2026-12-20T23:04:59.450",
+      "description": "Appcircle Cache Pull downloads cache from Appcircle and extracts files and folders to source locations. Prior to version 1.0.7, the cache pull component interpolates `AC_CACHE_LABEL` into shell command strings (`rm -rf`, `mkdir -p`, `unzip`, `curl`) executed via `system` / `run_command_with_log`. A cache label containing shell metacharacters results in OS command execution in the runner context. Version 1.0.7 contains a patch. As a workaround, restrict cache labels to `[A-Za-z0-9._/-]`.",
       "severity": "HIGH",
-      "score": 7.2
+      "score": 7.5
     },
     {
-      "id": "CVE-2026-105393",
-      "published": "2026-12-20T20:11:07.420",
-      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not escape a user-supplied asset handle before reflecting it into an admin-bar menu that is rendered as raw HTML, allowing unauthenticated attackers to run arbitrary web scripts in the session of a high privilege user, such as an administrator, who is tricked into opening a crafted link.",
+      "id": "CVE-2026-85755",
+      "published": "2026-12-20T23:04:59.627",
+      "description": "Appcircle Cache Pull downloads cache from Appcircle and extracts files and folders to source locations. Prior to version 1.0.7, the cache push component interpolates `AC_CACHE_LABEL` into shell command strings (`zip`, filesystem ops, `curl`) executed via `system` / `run_command_with_log`. A cache label containing shell metacharacters results in OS command execution in the runner context. Version 1.0.7 contains a patch. As a workaround, Restrict cache labels to `[A-Za-z0-9._/-]`.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-94553",
+      "published": "2026-12-20T23:19:20.693",
+      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions on the 1.7.x branch prior to 1.7.9, nfdump's nfcapd collector frees an exporter's IPFIX templates on a withdraw-all record without clearing its list and cache pointers. An unauthenticated exporter whose traffic the listener accepts can cause the collector to use the freed memory and crash. Version 1.7.9 is marked as patched.",
+      "severity": "HIGH",
+      "score": 7.5
+    },
+    {
+      "id": "CVE-2026-85470",
+      "published": "2026-12-20T23:04:32.370",
+      "description": "A flaw was found in quay/quay-builder-qemu. The entrypoint script incorrectly enables shell xtrace (`set -x`), which causes sensitive user data, including SSH keys and registry pull secrets, to be written to container logs. A local attacker with `pods/log` or node filesystem access could obtain this information. This vulnerability leads to unauthorized information disclosure.",
       "severity": "HIGH",
       "score": 7.1
     },
     {
-      "id": "CVE-2026-105200",
-      "published": "2026-12-20T20:10:52.417",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not sanitise or escape a department field submitted through one of its HR REST API routes before storing it and later outputting it on an administrative screen, allowing users with a ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0-specific HR management role to inject arbitrary web scripts that execute when any higher-privileged user, including an administrator, views that screen.",
-      "severity": "MEDIUM",
-      "score": 6.8
-    },
-    {
-      "id": "CVE-2026-105201",
-      "published": "2026-12-20T20:10:52.520",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not sanitise or escape a transaction field submitted through its accounting REST API before storing it and rendering it back in the accounting views, allowing users with the ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0's Accounting Manager role to inject arbitrary web scripts that execute when any user, including an administrator, opens the affected transaction.",
-      "severity": "MEDIUM",
-      "score": 6.8
-    },
-    {
-      "id": "CVE-2026-103759",
-      "published": "2026-12-20T20:09:13.973",
-      "description": "FreeRDP from 3.32.0 before 3.34.0 contains an unbounded channel reassembly vulnerability in ChannelPduTracker for SHOW_PROTOCOL channels like cliprdr, rdpdr, and rail. Authenticated clients can send fragmented messages with FIRST but no LAST flag, causing the server to retain every byte until session end and exhaust memory.",
+      "id": "CVE-2026-91977",
+      "published": "2026-12-20T23:16:05.903",
+      "description": "ZeroClaw through 0.9.0 contains a path traversal vulnerability in the shell tool's path check (SecurityPolicy::forbidden_path_argument_impl), which skips any argument containing '://' on the assumption that it is a URL. Attackers who can steer the agent can create a workspace directory such as 'x:' and run allowlisted commands like 'cat x://../../outside/o.txt' to read files outside the workspace or under forbidden_paths without an approval prompt.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-107741",
-      "published": "2026-12-20T20:13:46.827",
-      "description": "The Search & Replace WordPress plugin before 3.2.5 does not verify the origin of the database backup files it serves for download and names them identically for every site of a multisite network, allowing an administrator of one subsite to download another site's database backup, including the password hashes of all network users.",
+      "id": "CVE-2026-72504",
+      "published": "2026-12-20T22:44:22.350",
+      "description": "Gitea accepted a push mirror address with an `http:` scheme and no host name as a remote URL, but the LFS step of the mirror sync treated that address as a local filesystem path. On instances with the LFS server and push mirrors enabled, a registered user who owns a repository could point a push mirror at the temporary checkout created while a repository is generated from their own template, so that the LFS write followed a symbolic link in the template and overwrote the server-side `pre-receive` hook of their repository. Their next push then ran the replaced hook as the Gitea system user, giving command execution on the server; the attack depends on timing. Mirror and migration addresses now require a host name, and an LFS endpoint that is a local path requires permission to import local paths.",
       "severity": "MEDIUM",
-      "score": 4.4
+      "score": 6.3
     },
     {
-      "id": "CVE-2026-105395",
-      "published": "2026-12-20T20:11:07.617",
-      "description": "The Asset CleanUp: Page Speed Booster WordPress plugin before 1.4.0.7 does not prevent user-submitted content from containing an internal marker string that it later searches for and strips from the whole rendered page, allowing unauthenticated users to remove legitimate page content for all visitors.",
-      "severity": "LOW",
-      "score": 3.7
+      "id": "CVE-2026-91978",
+      "published": "2026-12-20T23:16:06.137",
+      "description": "FreeRDP 3.0.0 before 3.34.0 contains a heap-based buffer overflow in freerdp_dsp_encode_ima_adpcm() because the IMA ADPCM encoder reserves output space only for the input size while writing server-controlled packet_size bytes per packet. Malicious RDP servers can offer WAVE_FORMAT_DVI_ADPCM with crafted nBlockAlign and FramesPerPacket values over the microphone channel to corrupt heap memory and crash clients built with WITH_DSP_EXPERIMENTAL and without FFmpeg.",
+      "severity": "MEDIUM",
+      "score": 5.9
     },
     {
-      "id": "CVE-2026-105082",
-      "published": "2026-12-20T20:10:39.587",
-      "description": "FreeRDP from 2.0.0 before 3.34.0 contains a 32-bit integer overflow in remdesk_send_ctl_authenticate_pdu() that wraps the PDU allocation size. A malicious Remote Assistance server with a crafted .msrcIncident file can shrink the heap buffer and write attacker-controlled ticket data, corrupting the heap and crashing the client.",
-      "severity": "LOW",
-      "score": 3.6
+      "id": "CVE-2026-94556",
+      "published": "2026-12-20T23:19:21.060",
+      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. Prior to version 1.7.9, nfdump trusts counts and element lengths in NBAR array records without checking that the array fits inside the enclosing record. An attacker who supplies a malformed collector file that a user or job processes with nfdump can trigger out-of-bounds reads and crash the reader. Version 1.7.9 is marked as patched.",
+      "severity": "MEDIUM",
+      "score": 5.5
     },
     {
-      "id": "CVE-2025-15704",
-      "published": "2026-12-20T18:54:16.100",
-      "description": "The Countdown Timer & CountUp, Sales Countdown for WooCommerce WordPress plugin before 3.1.0 does not sanitise and escape some of its widget settings, which could allow high privilege users such as administrators to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed, for example in a multisite setup.",
-      "severity": "LOW",
-      "score": 3.5
-    },
-    {
-      "id": "CVE-2026-105136",
-      "published": "2026-12-20T20:10:44.470",
-      "description": "FreeRDP before 3.34.0 contains an integer overflow in the cliprdr FILECONTENTS_RESPONSE length computation that leads to a heap buffer overflow. A malicious RDP server can send a FILECONTENTS_REQUEST with a large cbRequested value, wrapping the allocation size and writing roughly 4 GiB past the buffer to crash the client.",
-      "severity": "LOW",
-      "score": 3.3
-    },
-    {
-      "id": "CVE-2026-105202",
-      "published": "2026-12-20T20:10:52.617",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.0 does not perform capability or ownership checks before returning employee HR records, allowing any authenticated user holding its low-privilege staff role to read other employees' salary history and personal data by enumerating record identifiers.",
-      "severity": "LOW",
-      "score": 2.7
-    },
-    {
-      "id": "CVE-2026-106467",
-      "published": "2026-12-20T20:12:37.133",
-      "description": "The Code Snippets WordPress plugin before 4.2.0 does not check whether the author of a post is allowed to manage snippets before rendering a snippet's source code through its shortcodes, allowing users with a role as low as Contributor to read the code of any snippet, including inactive ones and, on multisite, network-wide ones.",
-      "severity": "LOW",
-      "score": 2.7
-    },
-    {
-      "id": "CVE-2026-103477",
-      "published": "2026-12-20T20:08:56.743",
-      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
-      "severity": "UNKNOWN",
-      "score": null
+      "id": "CVE-2026-95677",
+      "published": "2026-12-20T23:20:02.133",
+      "description": "IBM Sterling B2B Integrator 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2, and IBM Sterling File Gateway 6.2.1.0 through 6.2.1.3 and 6.2.2.0 through 6.2.2.2 could allow a remote authenticated attacker to obtain sensitive information due to exposure of sensitive data in the B2B API.",
+      "severity": "MEDIUM",
+      "score": 4.9
     }
   ]
 }
