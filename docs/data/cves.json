@@ -1,145 +1,145 @@
 {
-  "totalResults": 3907,
+  "totalResults": 3753,
   "items": [
     {
-      "id": "CVE-2026-134176",
-      "published": "2026-12-21T15:35:49.593",
-      "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Roller 6.1.6 through 6.1.7. The installer took its page title from the request and looked it up as a message key, and the Struts framework evaluated part of an unknown key as an OGNL expression, so an unauthenticated attacker could run commands on the server with a single request to a site whose setup is complete. Logged-in weblog owners could do the same through other authoring pages. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-111799",
-      "published": "2026-12-21T15:35:40.440",
-      "description": "External Control of System or Configuration Setting in the multi-stage query (MSQ) task engine in Apache Druid 37.0.0 through 38.0.0 allows an authenticated user with read access to a datasource to execute arbitrary code as the Druid process user via query context parameters that the task runner applies as JVM options and system properties when launching MSQ worker tasks.\n\nUpgrade to Druid 39.0.0 or later if you are running an impacted version and allow clients to set query context parameters freely.\n\nShort term mitigation if you are not able to upgrade immediately:\n\nWe recommend you upgrade to Druid 39+, but if you can't upgrade right away, you can temporarily mitigate by turning on query context authorization and allowlist only the context parameters your users need. Add the following to the common runtime properties (at least on Brokers):\n\ndruid.auth.authorizeQueryContextParams=true\ndruid.auth.unsecuredContextKeys=...\n\nChange the unsecuredContextKeys list to fit your workload. Do not add druid.indexer.runner.javaOpts, druid.indexer.runner.javaOptsArray, or any key starting with druid.indexer.fork.property. With this setting on, a user who supplies a context key that isn't on the list must have WRITE permission on a QUERY_CONTEXT resource matching that key, or the query is rejected.\n\nAfter you enable it, check that no untrusted user or role has QUERY_CONTEXT permission with a wildcard resource name (for example .*). Such a grant lets that user set any context key, so they would still be exposed.\n\nUse the allowlist (unsecuredContextKeys), not druid.auth.securedContextKeys. The secured list only matches exact key names, so it can't block the druid.indexer.fork.property.* prefix.\n\n\nAction Item Summary\n  *  Upgrade to Druid 39.0.0 or later",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-126043",
-      "published": "2026-12-21T15:35:44.013",
-      "description": "SQL injection allowing an authenticated low-privileged user to read the Centreon databases through a blind boolean oracle",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-127022",
-      "published": "2026-12-21T15:35:44.437",
-      "description": "SQL injection allowing an authenticated user to read and modify the Centreon databases",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-128843",
-      "published": "2026-12-21T15:35:44.823",
-      "description": "Stored SQL injection in Centreon Web custom view widget preferences lets an authenticated user with low privileges read and modify the configuration database.",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-128844",
-      "published": "2026-12-21T15:35:45.000",
-      "description": "Stored SQL injection in the Centreon Web Host Monitoring widget export lets an authenticated user with low privileges read and modify the database.",
-      "severity": "HIGH",
-      "score": 8.8
-    },
-    {
-      "id": "CVE-2026-129145",
-      "published": "2026-12-21T15:35:45.417",
-      "description": "SQL injection allowing an unauthenticated attacker who controls a synchronized LDAP group name to execute arbitrary database statements during a user's first login.",
+      "id": "CVE-2026-114015",
+      "published": "2026-12-21T21:18:01.520",
+      "description": "A certificate validation issue was addressed with improved certificate validation. This issue is fixed in HomePod Software Version 27.3.1, HomeView Software Version 27.3.1, Safari 27.3.1, iOS 18.7.13 and iPadOS 18.7.13, iOS 27.3.1 and iPadOS 27.3.1, iPadOS 17.7.12, iPadOS 26.7.5, macOS Golden Gate 27.3.1, macOS Sequoia 15.8.5, macOS Sonoma 14.8.10, macOS Tahoe 26.7.5, tvOS 27.3.1, visionOS 27.3.1, watchOS 26.6.2, watchOS 27.3.1. An attacker in a privileged network position may be able to intercept network traffic.",
       "severity": "HIGH",
       "score": 8.1
     },
     {
-      "id": "CVE-2026-134184",
-      "published": "2026-12-21T15:35:50.000",
-      "description": "Improper Restriction of XML External Entity Reference vulnerability in Apache Roller 5.1.2 through 6.1.7. The OpenID login handler was active even when OpenID login was not enabled, and the OpenID library it used parsed discovery documents with external entities enabled, so an unauthenticated attacker could make the server read local files or send requests to other hosts. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "id": "CVE-2026-70625",
+      "published": "2026-12-21T21:18:11.910",
+      "description": "Teable self-hosted 1.7.0 through 1.10.0, including release build release.2026-12-19T13-35-10Z.4428, contains an insecure default initialization vulnerability in the backend authentication configuration that allows unauthenticated remote attackers to forge valid authentication tokens. When neither BACKEND_JWT_SECRET nor SECRET_KEY is set, the backend signs and verifies JWTs with a built-in secret that is published in the project's public source code, and the instance starts with only a log warning. The vendor's standalone Docker example ships with SECRET_KEY commented out. An attacker who knows a valid user ID or base ID can sign a token with the public secret to impersonate that user, including an instance administrator, or to obtain owner permissions on that base, allowing them to read, modify, and delete its data.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 8.1
     },
     {
-      "id": "CVE-2026-111104",
-      "published": "2026-12-21T15:35:40.250",
-      "description": "Unauthenticated path traversal in the Centreon AWIE module allows a remote attacker to read and write files on the server.",
+      "id": "CVE-2026-97695",
+      "published": "2026-12-21T21:18:13.370",
+      "description": "Scrumboy is self-hosted project management software for tracking work on boards, collaborating with teams, and automating workflows. In versions 3.22.5 and prior, Scrumboy's temporary-board claim handler checks an owner field that is unset at creation instead of checking the recorded creator. An authenticated user who knows another user's board identifier can claim it as a permanent project, take ownership, and lock the original creator out. The issue has been resolved in version 3.22.6.",
+      "severity": "HIGH",
+      "score": 8.1
+    },
+    {
+      "id": "CVE-2026-114592",
+      "published": "2026-12-21T22:19:14.840",
+      "description": "The ISO-TP receive path in subsys/canbus/isotp/isotp.c reassembles consecutive frames (CF) into a chain of fixed-size net_buf fragments from isotp_rx_pool. When CF data does not fit in the active fragment, receive_add_mem() writes the remainder into the next fragment without checking that fragment's tailroom. net_buf_add_mem() only asserts on tailroom (unless CONFIG_NET_BUF_HARDENING is enabled), so with assertions disabled the copy writes past the fragment's data slot. The fragment's len then exceeds its size, so net_buf_tailroom() wraps and later CFs keep writing past it. On the error path, process_cf() also ignored the failure and could move the context out of the error state.\n\nAny node on the CAN bus that can send frames with the bound ISO-TP receive ID can trigger the overflow. In released versions, a CF with a CAN DLC of 0 passes the length check in process_cf() through a signed/unsigned conversion, so the whole remaining message length is appended from that one frame and overruns the second fragment in the default configuration. That trigger is fixed by the companion commit a07880fee64. Separately, on CAN FD builds where CONFIG_ISOTP_RX_BUF_SIZE is set below the maximum CF payload (63 bytes), a well-formed 64-byte CF overflows the fragment with fully attacker-chosen bytes.\n\nThe result is an out-of-bounds write into the statically allocated receive buffer pool and adjacent memory. This can crash the device or corrupt kernel data. The fix checks the next fragment's tailroom, returns -ENOBUFS from receive_add_mem(), and stops CF processing so the context stays in the error state. Both this commit and a07880fee64 are needed to fully close the issue.",
+      "severity": "HIGH",
+      "score": 8.1
+    },
+    {
+      "id": "CVE-2026-144748",
+      "published": "2026-12-21T21:18:02.270",
+      "description": "A flaw was found in dnf5. The dnf5daemon-server D-Bus service, used by GNOME Software, performs no authorization when opening a session, accepts a caller-supplied repository variable, and skips the authorization check on download-only offline transactions. As a result, a local unprivileged user can make the root daemon load and store attacker-controlled repository metadata during an offline transaction. When libdnf5 stores environment group (comps) definitions from that metadata, it constructs the output file path from a group ID without validation and follows symlinks when writing, allowing arbitrary files to be overwritten with root privileges and resulting in local privilege escalation to root. The libdnf5 write can also be triggered by any repository whose comps metadata is loaded during an offline transaction, including in administrator-authorized updates. Systems shipping the affected dnf5 packages, including default Fedora Workstation installations, are affected.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-144981",
+      "published": "2026-12-21T21:18:02.460",
+      "description": "A flaw was found in dnf5. The dnf5daemon-server do_transaction D-Bus method skips authorization checks when the transaction is marked download-only, even when it stages an offline update, and the staged transaction is not bound to the user who prepared it. A local unprivileged user can exploit this to choose the packages that the next offline system update installs with root privileges at boot, without a password. When dnf5 executes the staged transaction, it installs the packages with OpenPGP signature checks disabled, so they are never signature-verified. This can lead to a full system compromise, for example by installing an older, vulnerable version of a package. Systems shipping the affected dnf5 packages, including default Fedora Workstation installations, are affected.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-114591",
+      "published": "2026-12-21T22:19:14.593",
+      "description": "The full-stack check in z_impl_k_stack_push() (kernel/stack.c) was written with the CHECKIF() macro. When CONFIG_NO_RUNTIME_CHECKS is selected, CHECKIF() expands to if (0) and the check is removed at compile time. When CONFIG_ASSERT_ON_ERRORS is selected, the check becomes an __ASSERT_NO_MSG(), which also compiles to nothing unless CONFIG_ASSERT is enabled. No other bound protects the push. The syscall verifier z_vrfy_k_stack_push() only validates the object, so *(stack->next) = data; stack->next++ keeps writing past stack->top on every push.\n\nk_stack_push() is a system call. With CONFIG_USERSPACE enabled, any user-mode thread that has been granted access to a k_stack object can push repeatedly to a full stack. Each push writes one caller-chosen word into kernel memory past the end of the stack's buffer. That buffer is either the static __noinit array created by K_STACK_DEFINE() or a kernel heap allocation from k_stack_alloc_init(). Because next passes top and the equality test never matches again, the overflow is linear, unbounded and fully attacker-controlled. Zephyr's system-call documentation says CONFIG_RUNTIME_ERROR_CHECKS is enforced when user mode is enabled, but Kconfig never enforces this, so both options can be combined with CONFIG_USERSPACE.\n\nA user-mode thread can corrupt adjacent kernel data and escalate to supervisor privilege. With CONFIG_ASSERT_ON_ERRORS and CONFIG_ASSERT both enabled, a user thread can instead trigger a kernel assertion failure and halt the system. Default configurations (CONFIG_RUNTIME_ERROR_CHECKS) are not affected. The fix replaces CHECKIF() with plain if conditions, so the push always returns -ENOMEM on a full stack. The same change also makes z_stack_cleanup() always refuse to free a stack's buffer while a thread is waiting on it.",
+      "severity": "HIGH",
+      "score": 7.8
+    },
+    {
+      "id": "CVE-2026-114589",
+      "published": "2026-12-21T22:19:14.137",
+      "description": "The NXP ADC12 driver (drivers/adc/adc_mcux_adc12.c) did not check that the caller-supplied struct adc_sequence buffer was large enough for the requested conversion. mcux_adc12_start_read() accepted any buffer_size, and the conversion-complete ISR mcux_adc12_isr() stored one 16-bit sample per active channel via *data->buffer++ = result, advancing further for every extra sampling requested through options->extra_samplings. With up to 32 channels and up to 65535 extra samplings, the driver could write far beyond the end of the buffer.\n\nadc_read() and adc_read_async() are system calls. When CONFIG_USERSPACE is enabled, the verification handler in drivers/adc/adc_handlers.c only confirms that the user thread can write buffer_size bytes at buffer, then hands the sequence to the driver, whose ISR writes in supervisor mode without MPU restriction. An unprivileged user-mode thread that has been granted access to the ADC device can therefore pass a small buffer with a large channel mask and extra-sampling count and cause the kernel to overwrite memory adjacent to its own buffer, including kernel or other threads' data.\n\nThe written values are ADC conversion results, so the attacker has limited control over the content, but the length is attacker-chosen; the realistic impact is kernel memory corruption and system crash, with possible integrity compromise across the user/kernel boundary. Builds without CONFIG_USERSPACE are not affected in a security sense, since only trusted kernel code can call the API. The fix validates buffer_size against the active channel count and extra_samplings with adc_sequence_validate_buffer() and returns -ENOMEM when it is too small.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-109690",
-      "published": "2026-12-21T15:35:38.290",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kriesi Enfold enfold allows Stored XSS.This issue affects Enfold: from n/a before 8.4.",
+      "id": "CVE-2026-114593",
+      "published": "2026-12-21T22:19:15.060",
+      "description": "The ISO-TP receive path in subsys/canbus/isotp/isotp.c does not check that a Consecutive Frame (CF) actually contains its address-extension and PCI bytes. In process_cf(), a CF with a DLC of 0 (or 1 with extended addressing) makes can_dl - index negative. In the comparison against the uint32_t remaining length, that negative value converts to a large unsigned number, so the CF length check passes and data_len is set to the entire remaining message length.\n\nreceive_add_mem() then copies that many bytes from the received struct can_frame into the receive net_buf chain. It spills into only one further fragment and does not check that fragment's capacity. The copy reads past the frame on the CAN driver's stack and writes past the end of an isotp_rx_pool buffer: by about 100 bytes with default settings and block size 0, and by up to several kilobytes when a non-zero flow-control block size is used.\n\nA node on the CAN bus can trigger this by sending a First Frame to a bound ISO-TP receive address and then a truncated CF. The out-of-range PCI byte must read as a valid CF with the expected sequence number. This happens with CAN controller drivers that copy whole mailbox data words regardless of DLC (for example STM32 bxCAN and NXP FlexCAN), where the bytes after the DLC keep earlier, attacker-primeable frame content. The impact is memory corruption in ISR context, which most likely causes a crash, plus disclosure of stack bytes in the reassembled message. Enabling CONFIG_ISOTP_REQUIRE_RX_PADDING blocks the path.",
+      "severity": "HIGH",
+      "score": 7.1
+    },
+    {
+      "id": "CVE-2026-145459",
+      "published": "2026-12-21T21:18:02.827",
+      "description": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+      "severity": "HIGH",
+      "score": 7
+    },
+    {
+      "id": "CVE-2026-145443",
+      "published": "2026-12-21T21:18:02.633",
+      "description": "An information disclosure issue was addressed with improved state management. This issue is fixed in HomeView Software Version 27.3.1, Safari 27.3.1, iOS 27.3.1 and iPadOS 27.3.1, macOS Golden Gate 27.3.1, visionOS 27.3.1. A website may be able to determine a user's IP address with Private Relay turned on.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-110973",
-      "published": "2026-12-21T15:35:39.867",
-      "description": "SQL injection in the Centreon Open Tickets module lets any authenticated user, even one with low privileges, run arbitrary SQL queries against the database.",
+      "id": "CVE-2026-156518",
+      "published": "2026-12-21T21:18:05.403",
+      "description": "A vulnerability was determined in Zalando postgres-operator up to 2.0.3. Affected is the function execCreateOrAlterExtension/execCreateOrAlterPublication/syncPublication of the file pkg/cluster/database.go of the component Database Handler. This manipulation causes sql injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
       "severity": "MEDIUM",
-      "score": 6.5
+      "score": 6.3
     },
     {
-      "id": "CVE-2026-129487",
-      "published": "2026-12-21T15:35:45.830",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Apache Roller 4.0.0 through 6.1.7. Tag names given to a weblog page in its request were not always checked against the weblog's tags and were included in the page without encoding, so an unauthenticated attacker could craft a link that runs script in the browser of a user who opens it. With the page cache on, the response could also be served to other visitors. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "id": "CVE-2026-119752",
+      "published": "2026-12-21T21:18:01.747",
+      "description": "NASA Trick through 25.2.0 contains a stack-based buffer overflow vulnerability in the JSON Variable Server, where Trick::JSONVariableServerThread::parse_request() parses data received from the network with sscanf(\"%s %s\") into fixed-size stack buffers of 32 and 512 bytes without field width limits. Unauthenticated remote attackers who can reach the JSON Variable Server port can send a single oversized request to overflow the stack buffers and crash the simulation, causing a denial of service. Only simulations built with TRICK_JSON_VARIABLE_SERVER defined in their S_define include the affected component.",
       "severity": "MEDIUM",
-      "score": 6.1
+      "score": 5.9
     },
     {
-      "id": "CVE-2026-129486",
-      "published": "2026-12-21T15:35:45.597",
-      "description": "Incorrect Authorization vulnerability in Apache Roller 5.0.1 through 6.1.7. When a site does not allow custom themes, the theme, stylesheet and template pages and the XML-RPC blogger.setTemplate method still let a weblog administrator change the weblog's templates. Where weblog administrators are not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4), this allows stored cross-site scripting against the weblog's visitors. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "id": "CVE-2026-75585",
+      "published": "2026-12-21T21:18:12.117",
+      "description": "NASA CryptoLib 1.4.3 through 1.5.2 contains a heap-based buffer overflow vulnerability in base64Decode() in the KMC crypto service client (src/crypto/kmc/base64.c), where the expected decoded length and the destination buffer size are stored in 16-bit unsigned integers, so the bounds check added as the fix for CVE-2026-22697 is computed on truncated values and the decode loop itself is not bounded by the buffer size. Attackers who control the KMC service response can supply base64ciphertext or base64cleartext values whose decoded length exceeds 65535 bytes to pass the check and write tens of kilobytes of attacker-controlled data past the end of a small heap buffer in cryptography_encrypt(), cryptography_decrypt(), cryptography_aead_encrypt() or cryptography_aead_decrypt(), crashing the process. The affected code is only compiled when CryptoLib is built with the non-default CRYPTO_KMC option, and exploitation requires an attacker who controls the KMC service HTTP response, such as a malicious or compromised KMC crypto service or a network attacker in deployments that disable TLS certificate and hostname verification.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-76064",
+      "published": "2026-12-21T21:18:12.313",
+      "description": "NASA CryptoLib 1.2.2 through 1.5.2 contains a heap-based buffer overflow vulnerability in base64urlDecode() in the KMC crypto service client (src/crypto/kmc/base64url.c), which decodes the initialVector value from the KMC encrypt response metadata into a heap buffer of (iv_len * 2 + 1) bytes without enforcing the buffer size. Versions before 1.5.1 have no destination size check at all, and the check added in 1.5.1 subtracts the count of trailing '=' characters a second time after stripping them, so appended padding lowers the expected length below the buffer size. Attackers who control the KMC service response can supply an oversized initialVector value to write over 100 bytes of attacker-controlled data past the end of the IV buffer in cryptography_encrypt() or cryptography_aead_encrypt(), crashing the process. The affected code is only compiled when CryptoLib is built with the non-default CRYPTO_KMC option, and exploitation requires an attacker who controls the KMC service HTTP response, such as a malicious or compromised KMC crypto service or a network attacker in deployments that disable TLS certificate and hostname verification.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-102602",
+      "published": "2026-12-21T22:19:13.457",
+      "description": "aiosonic is a Python asyncio http and websockets client. In versions 1.0.2 and earlier, aiosonic automatically decompresses gzip and deflate response bodies without bounding the decompressed size. A malicious or compromised server returning a highly compressed response can exhaust memory in an application that uses the client, causing denial of service. Version 1.0.3 fixes the issue.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-97704",
+      "published": "2026-12-21T21:18:13.547",
+      "description": "Alchemy is an open source content management system engine written in Ruby on Rails. In versions prior to 8.0.16, 8.1.15, 8.2.9 and 8.3.5, Alchemy CMS's PictureView marks stored captions as HTML-safe without sanitizing them, bypassing Rails' output escaping. An authenticated CMS author can store markup in a picture caption that runs script in visitors' browsers when they view the published page. This issue has been fixed in versions 8.0.16, 8.1.15, 8.2.9 and 8.3.5.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-134183",
-      "published": "2026-12-21T15:35:49.813",
-      "description": "Insufficient Session Expiration vulnerability in Apache Roller 5.1.2 through 6.1.7. After an administrator reset a user's password, the user changed it, or the account was disabled, a server thread that had handled an earlier login for that user could keep a stale copy of the account for a short time, so the old password, or a remember-me cookie issued before the change, could still be used to log in. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "id": "CVE-2026-156519",
+      "published": "2026-12-21T21:18:05.740",
+      "description": "A vulnerability was identified in NASA Core Flight System 7.0.0/7.0.1/7.0.2-rc1/7.0.2-rc2-oss. Affected by this vulnerability is the function CFE_TIME_TaskPipe of the file cfe/modules/time/fsw/src/cfe_time_dispatch.c of the component TONE_CMD Branch. Such manipulation leads to improper input validation. It is possible to launch the attack remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-114590",
+      "published": "2026-12-21T22:19:14.377",
+      "description": "The Ethernet bridge transmit handler bridge_iface_send_process() in subsys/net/l2/ethernet/bridge/bridge.c (named bridge_iface_process() in v4.3.x) counts the bridge ports it can forward a frame to. It frees the original packet only when it has sent clones. If no other port has NET_IF_UP set, nothing is sent and nothing is freed, so the packet leaks.\n\nFrames received on a bridge port that need flooding (broadcast, multicast, or unicast to an unknown MAC) are cloned from the RX packet pool by eth_bridge_forward() and queued to the bridge interface. An unauthenticated host on the segment of an up bridge port can therefore leak one RX packet and its data buffers per frame. This works while every other port of the bridge is administratively down, for example after net iface down or before a NET_IF_NO_AUTO_START port is brought up.\n\nWith the default CONFIG_NET_PKT_RX_COUNT a handful of frames exhausts the RX pool. The device then stops receiving on all network interfaces until it is rebooted. No memory corruption is involved. The fix frees the packet when no port takes it, and selects the forwarding ports once with a bitmask so the set cannot change between counting and sending.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-105419",
+      "published": "2026-12-21T22:19:13.673",
+      "description": "The Zephyr DNS resolver checked that an answer's RR type matched the outstanding query type only when the answer was itself classified as an address record (DNS_RESPONSE_IP) in dns_validate_msg() (subsys/net/lib/dns/resolve.c). A PTR answer to an A or AAAA query is classified as DNS_RESPONSE_DATA instead. dns_validate_record() then turns it into a synthetic NET_AF_LOCAL result whose ai_addrlen is the length of the PTR target name (up to DNS_MAX_NAME_SIZE, which is 46 bytes with IPv6 by default and 128 with CONFIG_DNS_SD), not the size of a socket address. This result is passed to the query callback and stored in the DNS cache.\n\nAn attacker who can supply the DNS response triggers the bug with a single crafted answer. This can be the configured or a compromised DNS server, an on-path attacker, an off-path attacker who wins the ID/port spoofing race, or, for mDNS/LLMNR lookups, any host on the local link. zsock_getaddrinfo() (dns_resolve_cb() in subsys/net/lib/sockets/getaddrinfo.c) passes the result to the caller as an ai_addr with an ai_addrlen larger than struct net_sockaddr_storage, and the bytes past the sockaddr are the attacker's name.\n\nCallers that copy res->ai_addr using res->ai_addrlen then write attacker-controlled bytes past their sockaddr buffer. In-tree, ftp_open() (subsys/net/lib/ftp/ftp_client.c) overflows client->remote into the adjacent fields of struct ftp_client, and applications using the same common pattern can suffer stack or heap overflows of up to DNS_MAX_NAME_SIZE minus the sockaddr size. Name resolution also returns a bogus NET_AF_LOCAL result for an address lookup and poisons the resolver cache. The fix rejects any answer to an A/AAAA query that is not the matching address record or a CNAME.",
       "severity": "MEDIUM",
       "score": 4.8
-    },
-    {
-      "id": "CVE-2026-129488",
-      "published": "2026-12-21T15:35:46.043",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Apache Roller 5.0.1 through 6.1.7. Entry titles submitted through AtomPub or XML-RPC were printed without encoding in the next/previous entry links and the large archive calendar, so a weblog author who is not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4) could store script that runs in visitors' browsers. AtomPub and XML-RPC are disabled by default. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
-      "severity": "MEDIUM",
-      "score": 4.4
-    },
-    {
-      "id": "CVE-2026-129489",
-      "published": "2026-12-21T15:35:46.290",
-      "description": "Improper Neutralization of Input During Web Page Generation vulnerability in Apache Roller 5.1.0 through 6.1.7. The weblog page template printed an entry's search description inside the description meta tag without encoding it for an attribute, so a weblog author who is not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4) could add attributes to that tag. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
-      "severity": "MEDIUM",
-      "score": 4.1
-    },
-    {
-      "id": "CVE-2026-89291",
-      "published": "2026-12-21T11:53:50.487",
-      "description": "In the Eclipse iceoryx dds gateway (iceoryx-gateway-dds: main, iceoryx: release_2.0), [DDS2IceoryxGateway::forward()](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/internal/gateway/dds_to_iox.inl#L61) consumes DDS samples only when the publisher loan call succeeds. When this call fails, for instance due to a corrupted DDS sample, the gateway runs an infinite busy-loop and effectively stops forwarding samples.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-133931",
-      "published": "2026-12-21T15:35:47.667",
-      "description": "ResourceSpace CMS is vulnerable to blind SQL injection in the /pages/team/team_report.php endpoint. Several POST parameters are not sanitized before being used in database queries. A remote authenticated attacker with high privileges can inject SQL commands through these parameters to extract and modify sensitive information stored in the database.\n\n\nThis issue was fixed in patch r29767.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-133932",
-      "published": "2026-12-21T15:35:47.880",
-      "description": "ResourceSpace CMS contains an open redirect in its login functionality. The /login.php endpoint does not properly validate the url parameter, so the redirect performed after a successful login can be changed to an attacker-controlled URL. An unauthenticated remote attacker can send a crafted link that, after the victim logs in, redirects them to such a site -  for example, a fake login page used to steal credentials and gain access to the system.\n\n\nThis issue was fixed in patch r30122.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-133933",
-      "published": "2026-12-21T15:35:48.287",
-      "description": "ResourceSpace CMS contains an authentication bypass in its API dispatcher (api/index.php). The authentication check and the code that runs the requested function read the function name from different parameters, so a remote unauthenticated attacker can send function=login, a value exempt from authentication, while placing the real function in the query parameter. This skips authentication entirely and lets the attacker call API functions without credentials, such as get_system_status and resource_file_readonly, to retrieve data.\n\n\nThis issue was fixed in patch r29770.",
-      "severity": "UNKNOWN",
-      "score": null
     }
   ]
 }
