@@ -1,143 +1,143 @@
 {
-  "totalResults": 3895,
+  "totalResults": 3907,
   "items": [
     {
-      "id": "CVE-2026-144471",
-      "published": "2026-12-21T09:37:40.833",
-      "description": "dcm4che through 5.35.2 contains a path traversal vulnerability in the StoreSCP tool (org.dcm4che3.tool.storescp.StoreSCP in dcm4che-tool-storescp) that, when no --filepath format is configured, uses the Affected SOP Instance UID from a C-STORE request as the file name under the storage directory without validating it. Remote unauthenticated attackers who can open a DICOM association to StoreSCP can send a C-STORE request whose Affected SOP Instance UID contains ../ sequences to create or overwrite arbitrary files with the privileges of the StoreSCP process.",
+      "id": "CVE-2026-134176",
+      "published": "2026-12-21T15:35:49.593",
+      "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Apache Roller 6.1.6 through 6.1.7. The installer took its page title from the request and looked it up as a message key, and the Struts framework evaluated part of an unknown key as an OGNL expression, so an unauthenticated attacker could run commands on the server with a single request to a site whose setup is complete. Logged-in weblog owners could do the same through other authoring pages. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
       "severity": "CRITICAL",
-      "score": 9.1
+      "score": 9.8
     },
     {
-      "id": "CVE-2026-149145",
-      "published": "2026-12-21T09:42:34.267",
-      "description": "Velociraptor allows a child org's administrator to impersonate any user in their own org. This allows the child org administrator to impersonate an org administrator, and then further escalate access to other orgs which this org administrator has access to.",
+      "id": "CVE-2026-111799",
+      "published": "2026-12-21T15:35:40.440",
+      "description": "External Control of System or Configuration Setting in the multi-stage query (MSQ) task engine in Apache Druid 37.0.0 through 38.0.0 allows an authenticated user with read access to a datasource to execute arbitrary code as the Druid process user via query context parameters that the task runner applies as JVM options and system properties when launching MSQ worker tasks.\n\nUpgrade to Druid 39.0.0 or later if you are running an impacted version and allow clients to set query context parameters freely.\n\nShort term mitigation if you are not able to upgrade immediately:\n\nWe recommend you upgrade to Druid 39+, but if you can't upgrade right away, you can temporarily mitigate by turning on query context authorization and allowlist only the context parameters your users need. Add the following to the common runtime properties (at least on Brokers):\n\ndruid.auth.authorizeQueryContextParams=true\ndruid.auth.unsecuredContextKeys=...\n\nChange the unsecuredContextKeys list to fit your workload. Do not add druid.indexer.runner.javaOpts, druid.indexer.runner.javaOptsArray, or any key starting with druid.indexer.fork.property. With this setting on, a user who supplies a context key that isn't on the list must have WRITE permission on a QUERY_CONTEXT resource matching that key, or the query is rejected.\n\nAfter you enable it, check that no untrusted user or role has QUERY_CONTEXT permission with a wildcard resource name (for example .*). Such a grant lets that user set any context key, so they would still be exposed.\n\nUse the allowlist (unsecuredContextKeys), not druid.auth.securedContextKeys. The secured list only matches exact key names, so it can't block the druid.indexer.fork.property.* prefix.\n\n\nAction Item Summary\n  *  Upgrade to Druid 39.0.0 or later",
       "severity": "HIGH",
-      "score": 8.7
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-151779",
-      "published": "2026-12-21T09:47:17.040",
-      "description": "Cache::FileCache versions before 2.00 for Perl allow local users to run shell commands as the cache's user via file names planted in the cache directory.\n\nCache::FileCache implements the Cache::Cache interface with entries stored as files.\n\nget_keys() lists every file in the namespace directory tree and reads each one with a two-argument open(), so a file name ending in | runs as a shell command. purge() and size() call get_keys(), as does every set() on a Cache::SizeAwareFileCache with a max_size. By default the cache is kept in the system temporary directory, and every directory in it is created world-writable.\n\nAny local user who can create a file in the cache tree can run commands as the account that uses the cache.",
+      "id": "CVE-2026-126043",
+      "published": "2026-12-21T15:35:44.013",
+      "description": "SQL injection allowing an authenticated low-privileged user to read the Centreon databases through a blind boolean oracle",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-156142",
-      "published": "2026-12-21T09:50:21.080",
-      "description": "Laminar before 0.3.5 contains an incorrect authorization vulnerability that allows unauthenticated attackers to run client-supplied SQL fragments through the public shared evaluation endpoints. Attackers holding a share link can inject SQL via columns[].sql, filterSql, or sortSql to read unshared evaluation datapoints, spans, and traces in the same project.",
+      "id": "CVE-2026-127022",
+      "published": "2026-12-21T15:35:44.437",
+      "description": "SQL injection allowing an authenticated user to read and modify the Centreon databases",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-128843",
+      "published": "2026-12-21T15:35:44.823",
+      "description": "Stored SQL injection in Centreon Web custom view widget preferences lets an authenticated user with low privileges read and modify the configuration database.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-128844",
+      "published": "2026-12-21T15:35:45.000",
+      "description": "Stored SQL injection in the Centreon Web Host Monitoring widget export lets an authenticated user with low privileges read and modify the database.",
+      "severity": "HIGH",
+      "score": 8.8
+    },
+    {
+      "id": "CVE-2026-129145",
+      "published": "2026-12-21T15:35:45.417",
+      "description": "SQL injection allowing an unauthenticated attacker who controls a synchronized LDAP group name to execute arbitrary database statements during a user's first login.",
+      "severity": "HIGH",
+      "score": 8.1
+    },
+    {
+      "id": "CVE-2026-134184",
+      "published": "2026-12-21T15:35:50.000",
+      "description": "Improper Restriction of XML External Entity Reference vulnerability in Apache Roller 5.1.2 through 6.1.7. The OpenID login handler was active even when OpenID login was not enabled, and the OpenID library it used parsed discovery documents with external entities enabled, so an unauthenticated attacker could make the server read local files or send requests to other hosts. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-156183",
-      "published": "2026-12-21T09:50:25.793",
-      "description": "pypdf through 7.4.2 contains an allocation without limits vulnerability that allows attackers to exhaust memory by caching decoded object streams, /ToUnicode CMaps and Type1 font programs in decoded_self. Attackers can supply a small crafted PDF with many highly compressed streams to exhaust memory during parsing or text extraction, causing denial of service.",
+      "id": "CVE-2026-111104",
+      "published": "2026-12-21T15:35:40.250",
+      "description": "Unauthenticated path traversal in the Centreon AWIE module allows a remote attacker to read and write files on the server.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.3
     },
     {
-      "id": "CVE-2026-156184",
-      "published": "2026-12-21T09:50:26.010",
-      "description": "Unstract before 0.207.0 uses a default INTERNAL_SERVICE_API_KEY that allows unauthenticated attackers to bypass authentication on internal API paths. Attackers can send the default bearer token with any X-Organization-ID header to internal views like /internal/v1/api-deployments/ and read other tenants' records.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-156186",
-      "published": "2026-12-21T09:50:26.420",
-      "description": "Kirby before 4.9.6 and 5.6.0 contains a missing authorization vulnerability in the files, pages and users Panel field value resolvers, which skip the isListable() access check. Authenticated Panel users with update permission can write arbitrary model IDs into these fields to read titles, UUIDs, emails and tokenized file URLs of restricted models.",
+      "id": "CVE-2026-109690",
+      "published": "2026-12-21T15:35:38.290",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kriesi Enfold enfold allows Stored XSS.This issue affects Enfold: from n/a before 8.4.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-156182",
-      "published": "2026-12-21T09:50:25.587",
-      "description": "GNOME libxml2 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlRegExecPushStringInternal() in xmlregexp.c that reads exec->inputStack before it is allocated. Attackers who supply a pattern like a negated Unicode property class with fixed count to xmlRegexpCompile() and push strings via xmlRegExecPushString2() can crash the application, causing denial of service.",
+      "id": "CVE-2026-110973",
+      "published": "2026-12-21T15:35:39.867",
+      "description": "SQL injection in the Centreon Open Tickets module lets any authenticated user, even one with low privileges, run arbitrary SQL queries against the database.",
       "severity": "MEDIUM",
-      "score": 5.5
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-156124",
-      "published": "2026-12-21T09:50:18.907",
-      "description": "Laminar before 0.3.5 contains an authorization bypass vulnerability that allows authenticated users to share private traces from other projects by supplying arbitrary trace UUIDs to the trace visibility endpoint. Attackers who know a victim trace UUID can create a shared_traces marker in their own project and read browser session replay events containing page content and user interactions.",
+      "id": "CVE-2026-129487",
+      "published": "2026-12-21T15:35:45.830",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Apache Roller 4.0.0 through 6.1.7. Tag names given to a weblog page in its request were not always checked against the weblog's tags and were included in the page without encoding, so an unauthenticated attacker could craft a link that runs script in the browser of a user who opens it. With the page cache on, the response could also be served to other visitors. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 6.1
     },
     {
-      "id": "CVE-2026-156185",
-      "published": "2026-12-21T09:50:26.210",
-      "description": "VoidAuth before 1.19.4 contains an observable response discrepancy vulnerability in the POST /api/public/send_password_reset handler that allows unauthenticated attackers to enumerate accounts. Attackers can submit candidate usernames or emails and distinguish HTTP 404 from HTTP 200 emailSent responses to identify valid accounts.",
+      "id": "CVE-2026-129486",
+      "published": "2026-12-21T15:35:45.597",
+      "description": "Incorrect Authorization vulnerability in Apache Roller 5.0.1 through 6.1.7. When a site does not allow custom themes, the theme, stylesheet and template pages and the XML-RPC blogger.setTemplate method still let a weblog administrator change the weblog's templates. Where weblog administrators are not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4), this allows stored cross-site scripting against the weblog's visitors. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 5.4
     },
     {
-      "id": "CVE-2026-142001",
-      "published": "2026-12-21T09:34:24.193",
-      "description": "The legacy TEI import format (dkpro-core-tei, \"TEI P5 XML (legacy)\") parsed uploaded XML without disabling DTDs and external entities. This format is enabled by default. A user who can import documents into a project (a project manager, which includes any user allowed to create projects) could upload a TEI file that references external entities. That gave them:\n\n\n\n- File disclosure: the server reads local files, including application configuration such as settings.properties, and they can be retrieved by exporting the document in another format.\n\n\n\n- Server-side request forgery (SSRF): the server fetches attacker-chosen URLs, for example internal services or cloud metadata endpoints.\n\n\n\n- Denial of service: through entity expansion.\n\n\n\nFixed in 42.4. Published as GitHub Security Advisory GHSA-wqjh-66mq-3fwh.",
+      "id": "CVE-2026-134183",
+      "published": "2026-12-21T15:35:49.813",
+      "description": "Insufficient Session Expiration vulnerability in Apache Roller 5.1.2 through 6.1.7. After an administrator reset a user's password, the user changed it, or the account was disabled, a server thread that had handled an earlier login for that user could keep a stale copy of the account for a short time, so the old password, or a remember-me cookie issued before the change, could still be used to log in. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "severity": "MEDIUM",
+      "score": 4.8
+    },
+    {
+      "id": "CVE-2026-129488",
+      "published": "2026-12-21T15:35:46.043",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Apache Roller 5.0.1 through 6.1.7. Entry titles submitted through AtomPub or XML-RPC were printed without encoding in the next/previous entry links and the large archive calendar, so a weblog author who is not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4) could store script that runs in visitors' browsers. AtomPub and XML-RPC are disabled by default. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "severity": "MEDIUM",
+      "score": 4.4
+    },
+    {
+      "id": "CVE-2026-129489",
+      "published": "2026-12-21T15:35:46.290",
+      "description": "Improper Neutralization of Input During Web Page Generation vulnerability in Apache Roller 5.1.0 through 6.1.7. The weblog page template printed an entry's search description inside the description meta tag without encoding it for an attribute, so a weblog author who is not trusted with script (weblogAdminsUntrusted=true, the default since 6.1.4) could add attributes to that tag. Users are recommended to upgrade to Apache Roller 6.1.8, which fixes the issue.",
+      "severity": "MEDIUM",
+      "score": 4.1
+    },
+    {
+      "id": "CVE-2026-89291",
+      "published": "2026-12-21T11:53:50.487",
+      "description": "In the Eclipse iceoryx dds gateway (iceoryx-gateway-dds: main, iceoryx: release_2.0), [DDS2IceoryxGateway::forward()](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/internal/gateway/dds_to_iox.inl#L61) consumes DDS samples only when the publisher loan call succeeds. When this call fails, for instance due to a corrupted DDS sample, the gateway runs an infinite busy-loop and effectively stops forwarding samples.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-151683",
-      "published": "2026-12-21T09:47:12.637",
-      "description": "In Eclipse Ditto versions 3.2.0 to 3.8.16 and 3.9.0 to 3.9.11, the things service can authorize commands on a Thing against the wrong policy. In versions 3.8.7 to 3.8.16 and 3.9.0 to 3.9.11, the policy ID of a rejected \"create Thing\" command for an already existing Thing stays cached and is used to authorize all subsequent commands on the Thing, and after a command which changes the Thing's policy, subsequent commands can still be authorized against the previous policy. In versions 3.2.0 and later, a rejected \"create Thing\" command can also trigger the rollback of a policy that was created by an earlier, successful creation of the same Thing, which deletes the Thing's policy. An authenticated user who knows a Thing's ID can thereby take full control of the Thing or lock out its legitimate users, and access revoked by changing a Thing's policy can remain in effect.",
+      "id": "CVE-2026-133931",
+      "published": "2026-12-21T15:35:47.667",
+      "description": "ResourceSpace CMS is vulnerable to blind SQL injection in the /pages/team/team_report.php endpoint. Several POST parameters are not sanitized before being used in database queries. A remote authenticated attacker with high privileges can inject SQL commands through these parameters to extract and modify sensitive information stored in the database.\n\n\nThis issue was fixed in patch r29767.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-151685",
-      "published": "2026-12-21T09:47:12.783",
-      "description": "In Eclipse Ditto versions 3.1.0 to 3.8.16 and 3.9.0 to 3.9.11, the Ditto Explorer UI inserts untrusted data unescaped into its HTML: in versions 3.5.0 and later, the attribute keys and feature IDs of the selected Thing in a filter dropdown; in versions 3.1.0 and later, the fields of an error response in an error notification, which for a message sent from the UI is the response of the device. A user who may write a single attribute or feature of a Thing, or who controls a device, can execute JavaScript in the Explorer UI of an operator who selects that Thing or sends a message to that device, allowing the attacker to steal the credentials configured in the UI (including DevOps credentials) and act with the operator's permissions.",
+      "id": "CVE-2026-133932",
+      "published": "2026-12-21T15:35:47.880",
+      "description": "ResourceSpace CMS contains an open redirect in its login functionality. The /login.php endpoint does not properly validate the url parameter, so the redirect performed after a successful login can be changed to an attacker-controlled URL. An unauthenticated remote attacker can send a crafted link that, after the victim logs in, redirects them to such a site -  for example, a fake login page used to steal credentials and gain access to the system.\n\n\nThis issue was fixed in patch r30122.",
       "severity": "UNKNOWN",
       "score": null
     },
     {
-      "id": "CVE-2026-152212",
-      "published": "2026-12-21T09:47:33.027",
-      "description": "In Eclipse Ditto versions 0.9.0 to 3.8.16 and 3.9.0 to 3.9.11, the things-search service does not apply the requester's field-level READ permissions to the sort option of a Thing search. An authenticated user who may read only part of a Thing can sort search results, via the HTTP API as well as the search protocol over WebSocket and connections, by a field the policy does not let them read and learn the order of its values. Sorting by a readable field holding an object also reveals fields inside the object that the user may not read. In addition, the paging cursor of an HTTP search, which is only compressed and base64url-encoded, contains the raw sort values of the last Thing of a page, so the user can read the values of such fields directly.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-152757",
-      "published": "2026-12-21T09:47:57.100",
-      "description": "In Eclipse Ditto versions 0.8.0 to 3.8.16 and 3.9.0 to 3.9.11, the things and policies services compute the entity tag (ETag) of a Thing or Policy sub-resource from the hash code of its complete value and evaluate the precondition headers If-Match, If-None-Match and if-equal against that value, also when the requester may not read the sub-resource completely. An authenticated user who may read only some fields of a sub-resource, or who may write but not read a field, can therefore confirm guessed values of fields the policy does not let them read: through the ETag of filtered responses and of PATCH responses, through 304 and 412 responses to conditional requests with a guessed hash, through the current entity tag contained in the 412 response of a failed If-Match, and through the 412 response of if-equal: skip for an equal value. This allows recovering low-entropy values such as PINs, states or small numbers.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-152786",
-      "published": "2026-12-21T09:47:57.720",
-      "description": "In Eclipse Ditto versions 0.3.0-M2 to 3.8.16 and 3.9.0 to 3.9.11, retrieved parts of a Thing and, in versions 3.9.0 to 3.9.11, Thing events contain values the requester may not read. Retrieving a part of a Thing only requires READ permission on its path or on any path below it, and the things service filters the response afterwards, but it only filtered values that are JSON objects. Arrays were returned unfiltered, including the fields of JSON objects in them on which READ is revoked or not granted (e.g. \"password\" fields of all objects in an \"users\" array, if READ is granted on the Thing and revoked on \"thing:/attributes/users/password\"), and strings, numbers, booleans and arrays were returned completely to requesters who may only read a path below them. If the memory-optimized policy evaluator is configured instead of the default one, even the view of the whole Thing contained such arrays unfiltered. In addition, fields named like the identity and metadata fields of a Thing (thingId, _namespace, _revision, _modified, _created) were returned from any retrieved part of a Thing to every requester who may read any part of it. In versions 3.9.0 to 3.9.11, Thing events delivered via WebSocket, Server-Sent Events and connections likewise contained the fields of JSON objects in arrays on which READ is revoked for the subscriber, as the revoked paths below arrays were neither calculated by the things service nor applied by the gateway and connectivity services. An authenticated subject with partial READ access to a Thing can thereby read data the policy does not grant it access to, via the HTTP API and the Ditto Protocol, for the twin and the live channel, and by subscribing to events.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-154918",
-      "published": "2026-12-21T09:49:19.813",
-      "description": "In the Eclipse iceoryx-gateway-dds repository (main), DDS->iceoryx data readers access the 4-element [EndianessString[]](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/dds/iox_chunk_datagram_header.hpp#L37) with an index coming from the deserialized [IoxChunkDatagramHeader](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/dds/iox_chunk_datagram_header.hpp#L43) without a range check. This can lead to a crash/minor info leak when the header originates from a corrupted DDS sample.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-155137",
-      "published": "2026-12-21T09:49:25.857",
-      "description": "In Eclipse Ditto versions 3.9.0 to 3.9.11, changes of a policy do not take effect for policies importing it through a \"transitiveImports\" chain of more than three levels (e.g. A imports B, B imports C, C imports D, with the template entries in D). The policy enforcer cache of the things and policies services only invalidates the cached enforcers of the direct importers of a changed policy and of policies listing it in their own \"transitiveImports\". When a subject is removed from (or permissions are revoked in) the template policy D, Things and policies using policy A keep enforcing the old permissions until the cached enforcer expires (by default after one hour). During that time, the removed subject keeps the access the template granted, e.g. READ or WRITE on Things using policy A.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-155500",
-      "published": "2026-12-21T09:49:43.600",
-      "description": "In Eclipse Ditto versions 2.2.0 to 3.8.16 and 3.9.0 to 3.9.11, the CommonJS require() function available to JavaScript payload mapping scripts of the connectivity service loads a module before checking whether it is located in the sandboxed module paths. A user who may create or test connections (by default, a user with DevOps credentials) can therefore make the connectivity service read any file it has access to (e.g. require(\"file:///etc/passwd\"), or absolute paths and \"..\" segments relative to a configured CommonJS module path) and send HTTP GET requests to any URL it can reach, including internal services. The source line of the resulting compile error is returned in the API error response, e.g. of a connection test (POST /api/2/connections?dry-run=true), disclosing the first line of the file or HTTP response - for files without line breaks, such as /proc/self/environ, the complete content. The environment of the connectivity service can contain secrets like database credentials and the key used to encrypt stored connection credentials.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-155502",
-      "published": "2026-12-21T09:49:43.757",
-      "description": "In Eclipse Ditto versions 3.2.0 to 3.8.16 and 3.9.0 to 3.9.11, an authenticated subject with READ permission on any part of a Thing or Policy can stream the persisted modification events (history) of that entity via the Ditto Protocol (WebSocket, connections), including values it may not read. The things and policies services only check READ permission on the resource path chosen by the requester in the subscription and do not filter the streamed events by the policy, so the requester receives all fields of the Thing including those on which READ is revoked, and the complete Policy including all entries and subjects, also their former values. In addition, in versions 3.9.0 to 3.9.11, the policies service does not check READ permission on the imported entries when the explicitly imported entries of an existing policy import are modified (PUT /api/2/policies/{policyId}/imports/{importedPolicyId}/entries), so a subject with WRITE permission on its own Policy can import entries of another Policy it may not read. In versions 3.9.0 to 3.9.11, references to entries of other Policies are validated before the command is authorized and answered with different errors depending on whether the referenced Policy or entry exists, whether the entry may be imported and whether the requester may read it, so any authenticated subject can find out which Policies and entry labels exist.",
+      "id": "CVE-2026-133933",
+      "published": "2026-12-21T15:35:48.287",
+      "description": "ResourceSpace CMS contains an authentication bypass in its API dispatcher (api/index.php). The authentication check and the code that runs the requested function read the function name from different parameters, so a remote unauthenticated attacker can send function=login, a value exempt from authentication, while placing the real function in the query parameter. This skips authentication entirely and lets the attacker call API functions without credentials, such as get_system_status and resource_file_readonly, to retrieve data.\n\n\nThis issue was fixed in patch r29770.",
       "severity": "UNKNOWN",
       "score": null
     }
