@@ -1,143 +1,143 @@
 {
-  "totalResults": 3733,
+  "totalResults": 3304,
   "items": [
     {
-      "id": "CVE-2026-11599",
-      "published": "2026-12-22T12:19:18.833",
-      "description": "A flaw was found in the Red Hat OpenShift AI (RHOAI) odh-model-controller. This controller processes a URL annotation from InferenceService resources without proper validation. A user with standard edit permissions can exploit this by setting the annotation to an attacker-controlled URL. This action causes the controller to send its Service Account (SA) bearer token to the attacker, enabling privilege escalation to cluster-admin with cluster-wide impact.",
+      "id": "CVE-2026-102738",
+      "published": "2026-12-22T21:18:02.463",
+      "description": "NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.",
       "severity": "CRITICAL",
-      "score": 9.9
+      "score": 10
     },
     {
-      "id": "CVE-2026-107233",
-      "published": "2026-12-22T12:19:18.163",
-      "description": "Improper Input Validation vulnerability in Apache Mynewt mcumgr device management subsystem.\n\nThe CBOR attribute decoder (cborattr) used by mcumgr did not limit the nesting depth of skipped values, did not check that string arrays fit in the destination buffer, could leave decoded strings unterminated or uninitialized, and accepted negative values for unsigned attributes. In addition, the shell command execution handler used uninitialized arguments for requests without arguments, and the serial (UART) transport asserted on back-to-back request lines and could overflow a stack buffer when sending some responses. Specially crafted management requests could lead to memory corruption, stack exhaustion, disclosure of device memory through the echo, statistics, file system and image upload commands, or a device reset (denial of service). Some of these issues require shell command execution over the management protocol (SHELL_BRIDGE) or the serial transport (SMP_UART) to be enabled.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-107235",
-      "published": "2026-12-22T12:19:18.473",
-      "description": "Stack-based Buffer Overflow vulnerability in Apache Mynewt configuration subsystem.\n\nThe configuration name parser did not limit the number of name components written to a fixed size stack array and did not reject names without components. A specially crafted configuration name in a mcumgr configuration read or write request, a shell command or stored configuration could overflow a stack buffer, leading to memory corruption or denial of service.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-125417",
-      "published": "2026-12-22T12:19:19.387",
-      "description": "Improper Authentication vulnerability in Apache NimBLE host security manager.\n\nWhen initiating LE legacy pairing with passkey or OOB authentication, the host accepted a pairing confirm value from the peer before sending its own. During key distribution the host also accepted keys that were not negotiated and did not validate the identity address distributed by the peer. In addition, the host reported a received Pairing Failed PDU with the reserved reason 0 to the application as a successful encryption change. A malicious pairing peer could complete pairing without knowledge of the passkey or OOB data, resulting in a bond flagged as authenticated (MITM protected) with keys known to the attacker, or, even using Just Works pairing, overwrite the stored bond of another, trusted device or replace the keys of a Secure Connections bond while the bond kept its security properties. A peer could also make the application treat a link as encrypted while it was not. Legacy pairing is enabled by default; overwriting bonds requires bonding to be enabled.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-125422",
-      "published": "2026-12-22T12:19:19.760",
-      "description": "Use After Free vulnerability in Apache NimBLE host Enhanced ATT (EATT).\n\nThe host freed the EATT bearer context while events referencing it were still queued, and when selecting an EATT bearer for sending ATT PDUs it did not check that the bearer was already connected, so a bearer whose L2CAP channel was still being established had no channel assigned. A connected peer disconnecting an EATT channel while such an event was pending, or not responding to the L2CAP Credit Based Connection Request, could cause a use after free and a double free of buffers, or a NULL pointer dereference when a GATT procedure or notification is sent, leading to memory corruption or a device crash (denial of service). This issue requires EATT (BLE_EATT_CHAN_NUM) to be enabled, which is disabled by default.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-125427",
-      "published": "2026-12-22T12:19:20.137",
-      "description": "Stack-based Buffer Overflow vulnerability in Apache Mynewt JSON decoder (encoding/json).\n\nThe decoder checked the length of decoded string values only for regular characters and not for escape sequences. A specially crafted JSON document containing a string with many escape sequences could write attacker controlled data past a buffer on the stack, leading to memory corruption, code execution or denial of service. This issue affects applications that use the JSON decoder to process untrusted input.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.8
-    },
-    {
-      "id": "CVE-2026-107760",
-      "published": "2026-12-22T12:19:18.707",
-      "description": "Out-of-bounds Read vulnerability in Apache NimBLE controller when processing received extended advertising PDUs.\n\nThe controller did not check that the extended header length of a received extended advertising PDU covers all header fields indicated as present. A specially crafted PDU sent by a nearby unauthenticated device could cause the controller to read beyond the received data. When active scanning is used, some of those bytes could be transmitted over the air in a scan request. This issue requires extended advertising support to be enabled and the device to be scanning.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-125428",
-      "published": "2026-12-22T12:19:20.250",
-      "description": "Improper Input Validation vulnerability in Apache NimBLE LE Audio broadcast sink and Broadcast Audio Scan Service (BASS).\n\nThe broadcast sink used the number of subgroups received in the Broadcast Audio Source Endpoint (BASE) without checking it against the size of the subgroups array. BASS looked up the handler for an opcode written to the Control Point characteristic using the size of the handler table in bytes instead of the number of entries, and stored the full length of Add Source and Modify Source metadata that was truncated to the metadata buffer. A nearby unauthenticated device broadcasting a specially crafted BASE could make a synchronizing sink write past the subgroups array, and a connected peer could make the host read beyond the BASS handler table and call a function pointer from out-of-bounds memory, or make the Receive State characteristic disclose memory beyond the metadata buffer, leading to memory corruption, information disclosure or denial of service. This issue requires the LE Audio broadcast sink (BLE_AUDIO_BROADCAST_SINK) or BASS (BLE_SVC_AUDIO_BASS, with a paired peer, which is possible with Just Works pairing) to be enabled.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 9.1
-    },
-    {
-      "id": "CVE-2026-125425",
-      "published": "2026-12-22T12:19:19.887",
-      "description": "Improper Input Validation vulnerability in Apache NimBLE Bluetooth Mesh provisioning.\n\nThe Total Length field of a received PB-ADV Transaction Start PDU was not validated against the receive buffer size, the received segment and the number of segments, a PB-ADV Transaction Continuation PDU with segment index 0 was accepted before Transaction Start was received, and buffers allocated for sending provisioning PDUs were never freed. A nearby unauthenticated device could make an unprovisioned device read beyond the PB-ADV receive buffer or write before it, use the provisioning acknowledgement as an oracle to disclose adjacent memory contents, or exhaust the shared buffer pool by repeatedly opening a provisioning link and sending malformed PDUs, resulting in memory corruption or denial of service. This issue requires Bluetooth Mesh provisioning to be enabled and the device to be unprovisioned.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
+      "id": "CVE-2026-102744",
+      "published": "2026-12-22T21:18:02.657",
+      "description": "Tcpreplay is a suite of pcap tools for *NIX and Windows. In versions 4.5.4 and earlier, and version 4.6.0-beta1, when tcprewrite processes IPv4 traffic with its ip_chaff Fragroute module enabled, the module passes a length one byte larger than the duplicated packet buffer to a fill routine. The resulting heap out-of-bounds write can crash tcprewrite. The write occurs before module subtype handling and does not require specially crafted packet content. Versions 4.5.5 and 4.6.0-beta2 fix the issue.",
       "severity": "HIGH",
-      "score": 8.1
+      "score": 8
     },
     {
-      "id": "CVE-2025-71487",
-      "published": "2026-12-22T12:19:16.647",
-      "description": "Qicosmos iguana before 1.2.0 contains an out-of-bounds read vulnerability in can_follow_number() and is_numeric() caused by sign-extending signed char lookup table indexes. Attackers can supply JSON with a byte of 0x80 or above following a number, parsed via iguana::from_json(), to trigger a wild read that crashes the application.",
+      "id": "CVE-2026-130389",
+      "published": "2026-12-22T21:18:05.247",
+      "description": "An attacker without a Grafana account can craft an Explore link that runs JavaScript in the browser session of any signed-in user with Explore access who opens it, by placing markup in a Node Graph node icon (cross-site scripting).",
+      "severity": "HIGH",
+      "score": 7.6
+    },
+    {
+      "id": "CVE-2026-102691",
+      "published": "2026-12-22T21:18:01.597",
+      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector can wrap a record-size counter while processing NBAR or interface/VRF option data from NetFlow v9 or IPFIX traffic. An unauthenticated sender who can reach the collector can corrupt an array record's header, disrupting processing and the integrity of resulting flow data. Array construction advances a fixed-width size field without checking for overflow. Version 1.7.9 fixes the issue.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2025-71504",
-      "published": "2026-12-22T12:19:17.767",
-      "description": "Qicosmos iguana before 1.2.0 contains a buffer under-read vulnerability in yaml_skip_till() in iguana/yaml_util.hpp that reads *(it - 2) without bounds checking. Attackers can supply a YAML document with ':' at the first key position to iguana::from_yaml() to trigger a heap read before the buffer, crashing the application.",
+      "id": "CVE-2026-102694",
+      "published": "2026-12-22T21:18:01.787",
+      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector accepts IPFIX sub-template field types in NetFlow v9 templates and dispatches them to a sequencer that expects links NetFlow v9 does not initialize. An unauthenticated sender who can reach the collector can cause a null-pointer dereference and stop flow collection. The circular sequencer list is initialized only on the IPFIX path. Version 1.7.9 fixes the issue.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2025-71505",
-      "published": "2026-12-22T12:19:17.967",
-      "description": "iguana before 1.2.0 contains an out-of-bounds read vulnerability in parse_escape_str() and yaml_parse_value() in iguana/yaml_reader.hpp that fail to check iterator bounds and quoted scalar length. Attackers can supply a YAML document with a crafted quoted string, such as a lone double quote, to iguana::from_yaml() to trigger a heap read past the input buffer and crash the application.",
+      "id": "CVE-2026-102733",
+      "published": "2026-12-22T21:18:02.140",
+      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector can overflow a field-length accumulator while parsing NetFlow v9 option templates, leaving record strides inconsistent with stored field offsets. An unauthenticated sender who can reach the collector can cause heap out-of-bounds reads that can crash the collector or persist unintended memory contents in flow records. The vulnerable option-data paths include NBAR and interface/VRF records. Version 1.7.9 fixes the issue.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-107234",
-      "published": "2026-12-22T12:19:18.337",
-      "description": "Improper Input Validation vulnerability in Apache Mynewt OIC (CoAP) implementation.\n\nThe CoAP option parser did not validate extended option lengths against the remaining message length, the CoAP engine kept a pointer to a freed transaction after sending a non-confirmable message, and the OIC representation parser truncated array element counts, did not check array element types and sizes, ignored CBOR decoding errors and allocation failures, and did not validate the type of discovery response values. A specially crafted CoAP message sent by an unauthenticated network peer, or a response sent by a malicious OIC server, could make the device loop forever, free memory twice, or corrupt heap memory, leading to denial of service or memory corruption. This issue requires OIC support (net/oic) to be enabled; some of these issues require OIC server (OC_SERVER) or client (OC_CLIENT) support.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
+      "id": "CVE-2026-130388",
+      "published": "2026-12-22T21:18:05.060",
+      "description": "A user with the Editor role who can edit a dashboard can move it into a folder they administer, gain Admin on it and grant themselves lasting permission to manage it, even after moving it back (improper privilege management).",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.1
     },
     {
-      "id": "CVE-2026-107749",
-      "published": "2026-12-22T12:19:18.593",
-      "description": "Reachable Assertion vulnerability in Apache NimBLE controller when synchronizing to periodic advertising.\n\nThe controller did not validate the channel map received in SyncInfo, either in an extended advertising PDU or in a Periodic Advertising Sync Transfer from a connected device, and stored the channel map received in a Channel Map Update Indication in periodic advertising data before validating it. It also left a chained PDU scheduled when the additional controller data of a periodic advertising PDU was invalid. A specially crafted PDU could trigger an assertion, resulting in a device reset (denial of service). If assertions are disabled, the controller may instead listen on an incorrect channel or corrupt its scheduler state. This issue requires periodic advertising support to be enabled and the device to be synchronizing or synchronized to a periodic advertising train, or accepting periodic advertising sync transfer.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-125413",
-      "published": "2026-12-22T12:19:19.040",
-      "description": "Out-of-bounds Read vulnerability in Apache Mynewt lwIP socket adaptation layer (lwip_mn).\n\nThe TCP and UDP receive handlers copied chained packet buffers using the length of the first buffer for every element of the chain, reading beyond shorter buffers and exposing heap memory in data delivered to the application. The TCP receive handler also asserted when no buffers were available for received data. A remote network peer could cause disclosure of device memory or a device reset (denial of service). This issue requires the lwIP network stack to be used.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-125416",
-      "published": "2026-12-22T12:19:19.233",
-      "description": "Improper Input Validation vulnerability in Apache NimBLE host L2CAP credit based channels.\n\nThe host did not validate channel identifiers received in an L2CAP Credit Based Reconfigure Request, did not check the channel when handling a Reconfigure Response, did not enforce credits on credit based channels, did not check that a buffer for the received SDU was available, and checked the length of SDU continuation frames incorrectly. A connected, unauthenticated peer could make the host overwrite the ATT MTU of a fixed channel and call a NULL callback, dereference a NULL pointer or receive data beyond the channel MTU, resulting in a device crash or buffer exhaustion (denial of service). This issue requires L2CAP connection oriented channels (BLE_L2CAP_COC_MAX_NUM) or enhanced credit based flow control (BLE_L2CAP_ENHANCED_COC, also enabled with EATT) to be enabled.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-125420",
-      "published": "2026-12-22T12:19:19.517",
-      "description": "Out-of-bounds Read vulnerability in Apache NimBLE host advertising data parser.\n\nAn advertising data field with zero length caused an integer underflow of the field value length. A nearby unauthenticated advertiser could make host advertising data consumers read up to 255 bytes beyond the received data, exposing memory contents to the application. This issue requires the device to be scanning.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-125421",
-      "published": "2026-12-22T12:19:19.640",
-      "description": "Missing Release of Memory after Effective Lifetime vulnerability in Apache NimBLE host ATT server.\n\nThe host leaked a buffer for every malformed ATT Multiple Handle Value Notification. A connected, unauthenticated peer could exhaust the shared buffer pool, stopping communication on all connections (denial of service). This issue requires support for Multiple Handle Value Notifications (BLE_ATT_SVR_NOTIFY_MULTI, enabled by default with BLE_VERSION 52 or newer).\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-125426",
-      "published": "2026-12-22T12:19:20.007",
-      "description": "Improper Input Validation vulnerability in Apache Mynewt TinyUSB mass storage drivers (msc_flash and msc_fat_view).\n\nThe mass storage flash driver did not check the logical block address of READ10 and WRITE10 commands against the exported flash area, computed flash addresses with 32-bit arithmetic, and erased whole flash sectors, including flash outside of the exported area, when writing a single block. The FAT view driver parsed long file name entries, FAT chains and root directory entries written by the host without checking the size of fixed size buffers, and did not handle transfers that were not a multiple of the sector size. A USB host could read, erase and overwrite any part of the flash, including the bootloader and firmware images, write past buffers on the stack and in static memory, or make the device hang or reset. This issue requires one of the USB mass storage drivers to be enabled and the attacker to have access to the device USB port.\n\nThis issue affects Apache Mynewt: through 1.15.0.\n\nUsers are recommended to upgrade to version 1.16.0, which fixes the issue.",
+      "id": "CVE-2026-113623",
+      "published": "2026-12-22T21:18:03.610",
+      "description": "A flaw was found in glib-networking. A remote attacker acting as a Transport Layer Security (TLS) peer can keep a connection in an active handshake state while continuously sending application data. Because incoming data buffered during the handshake is not size-limited, an attacker can cause unbounded memory growth, leading to process memory exhaustion and a denial of service.",
       "severity": "MEDIUM",
-      "score": 6.6
+      "score": 5.9
     },
     {
-      "id": "CVE-2026-151692",
-      "published": "2026-12-22T12:19:20.387",
-      "description": "Improper Input Validation vulnerability in Apache NimBLE controller in the central role.\n\nThe controller answered an LL_PAUSE_ENC_RSP PDU that it did not request and, during key refresh, accepted other PDUs after LL_PAUSE_ENC_RSP was received, which could schedule an encryption restart while no encryption procedure was in progress. It also stored the parameters of a received LL_CONNECTION_PARAM_REQ before validating them, so a request rejected later could change a connection update that was already queued, including setting the connection interval to 0. A connected peer could trigger an assertion or make the link layer stop progressing, resulting in a device reset or hang (denial of service). No pairing is required. This issue requires the controller to be used in the central role.\n\nThis issue affects Apache NimBLE: through 1.10.0.\n\nUsers are recommended to upgrade to version 1.11.0, which fixes the issue.",
+      "id": "CVE-2026-111023",
+      "published": "2026-12-22T21:18:03.413",
+      "description": "In Grafana's file provisioning feature, a user with the Organization Admin role could create a local repository on a directory outside the configured permitted_provisioning_paths, provided the directory name begins with a permitted path (for example /data/provisioning-other when /data/provisioning is permitted), and then list the files in that directory, read its Markdown and Grafana resource files, and create, modify or delete Grafana resource files in it (path traversal).",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-130404",
+      "published": "2026-12-22T21:18:05.433",
+      "description": "An Editor can start a Git Sync fixFolderMetadata job without permission on the repository's folders. The job gives those folders new UIDs, and the next sync recreates them with default permissions, exposing dashboards in restricted folders (incorrect authorization).",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-102696",
+      "published": "2026-12-22T21:18:01.960",
+      "description": "Open Energy Dashboard is  simple interface for displaying energy information from smart energy meters or uploaded via CSV files. In versions 1.0.0 and earlier, Open Energy Dashboard's raw readings export does not enforce authentication or the export role on the server. An unauthenticated caller can retrieve a meter's timestamped energy-consumption history, which may reveal occupancy and usage patterns. The route uses optional authentication middleware that does not reject anonymous requests. The issue did not have a patch at the time of publication.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-157090",
+      "published": "2026-12-22T21:18:09.710",
+      "description": "A weakness has been identified in Four-Faith FNR100 2.0. The affected element is the function do_ej of the file applyconn.cgi of the component Configuration Handler. Executing a manipulation of the argument next_page can lead to path traversal. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "MEDIUM",
+      "score": 5.3
+    },
+    {
+      "id": "CVE-2026-111019",
+      "published": "2026-12-22T21:18:03.220",
+      "description": "A user with Viewer permissions can make the Loki data source send requests, carrying the data source's credentials, to paths outside the Loki API on the configured backend host through the label suggestions resource, because the fix for CVE-2026-42129 did not cover that code path (path traversal).",
+      "severity": "MEDIUM",
+      "score": 5
+    },
+    {
+      "id": "CVE-2026-113626",
+      "published": "2026-12-22T21:18:03.810",
+      "description": "A flaw was found in glib2. A time-of-check to time-of-use (TOCTOU) race condition exists in temporary file creation when replacing files. A local attacker can exploit a brief window where temporary files are created with overly permissive file modes before permissions are restricted, allowing the attacker to open the file and read sensitive data written by another user.",
+      "severity": "MEDIUM",
+      "score": 4.7
+    },
+    {
+      "id": "CVE-2026-110329",
+      "published": "2026-12-22T21:18:03.017",
+      "description": "The Grafana Plugin Frontend Sandbox could be escaped by a sandboxed plugin. The sandbox's interception of the DOM insertion methods append(), prepend(), before() and after() filtered only <iframe> elements and did not route <script> elements through the sandboxed loader the way appendChild() does. Because the sandbox intentionally exposes the live document.head element, a sandboxed (including unsigned) plugin could insert a <script> via document.head.append() and have it execute in the Grafana host-page realm, escaping the sandbox and running arbitrary JavaScript with the privileges of the current user's session. The Plugin Frontend Sandbox is an opt-in public-preview hardening feature; it must be explicitly enabled for a plugin, and a non-sandboxed plugin already executes in the host realm by design.",
+      "severity": "MEDIUM",
+      "score": 4.6
+    },
+    {
+      "id": "CVE-2026-119063",
+      "published": "2026-12-22T21:18:04.410",
+      "description": "In Grafana's Git Sync provisioning feature, any signed-in user, including a Viewer, could learn whether paths exist on the Grafana host through the file move endpoint of a local repository created by an Org Admin, because the source path of the move was not checked to stay inside the repository root (path traversal).",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-157091",
+      "published": "2026-12-22T21:18:09.977",
+      "description": "A security vulnerability has been detected in mozman ezdxf up to 1.4.5. The impacted element is the function _decompress of the file src/ezdxf/addons/acadctb.py of the component Addon. The manipulation leads to highly compressed data. It is possible to initiate the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-155826",
+      "published": "2026-12-22T21:18:09.490",
+      "description": "Dozzle 11.1.0 prior to 11.6.5 contains a server-side request forgery vulnerability in the OIDC avatar proxy, where refuseNonPublicAddress in internal/web/profile.go does not extract and check the IPv4 address embedded in IPv6 transition addresses such as NAT64 (64:ff9b::/96), 6to4 (2002::/16), Teredo (2001::/32) and IPv4-compatible addresses. Authenticated OIDC users who can set their picture claim to such an address can make the Dozzle server connect to internal IPv4 hosts that the guard is meant to refuse, giving an internal reachability and timing oracle and, when the internal service presents a trusted certificate and returns an image, its content. Exploitation requires OIDC authentication with an identity provider that lets users set arbitrary picture URLs, avatars enabled, and a Dozzle host that can route the transition prefix.",
+      "severity": "LOW",
+      "score": 3.1
+    },
+    {
+      "id": "CVE-2026-102736",
+      "published": "2026-12-22T21:18:02.330",
+      "description": "LibSSH.jl is a Julia wrapper for libssh. In versions before 1.1.0, LibSSH.jl's SftpFile write method confuses element count with byte count when writing a vector whose elements occupy more than one byte. Such a write can send adjacent process memory to the SFTP server or cause the client to crash. Bytes preceding the input vector are potentially disclosed. Version 1.2.0 fixes the issue.",
+      "severity": "UNKNOWN",
+      "score": null
+    },
+    {
+      "id": "CVE-2026-142621",
+      "published": "2026-12-22T21:18:08.613",
+      "description": "A race condition in Grafana's SQL expressions feature could corrupt memory in the Grafana server. A user with the Viewer role, or an anonymous visitor where anonymous access with the Viewer role is enabled, could submit a crafted SQL expression using a recursive common table expression in a grouped query, which could crash the Grafana server and could be used to execute arbitrary code as the Grafana process.\n\nSQL expressions are enabled by default from Grafana 13.1.0. Earlier affected versions are vulnerable only when the sqlExpressions feature toggle is enabled. Disabling the sqlExpressions feature toggle prevents the issue.",
       "severity": "UNKNOWN",
       "score": null
     }
