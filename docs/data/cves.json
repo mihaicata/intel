@@ -1,143 +1,143 @@
 {
-  "totalResults": 3304,
+  "totalResults": 3327,
   "items": [
     {
-      "id": "CVE-2026-102738",
-      "published": "2026-12-22T21:18:02.463",
-      "description": "NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.",
-      "severity": "CRITICAL",
-      "score": 10
-    },
-    {
-      "id": "CVE-2026-102744",
-      "published": "2026-12-22T21:18:02.657",
-      "description": "Tcpreplay is a suite of pcap tools for *NIX and Windows. In versions 4.5.4 and earlier, and version 4.6.0-beta1, when tcprewrite processes IPv4 traffic with its ip_chaff Fragroute module enabled, the module passes a length one byte larger than the duplicated packet buffer to a fill routine. The resulting heap out-of-bounds write can crash tcprewrite. The write occurs before module subtype handling and does not require specially crafted packet content. Versions 4.5.5 and 4.6.0-beta2 fix the issue.",
+      "id": "CVE-2026-118520",
+      "published": "2026-12-23T03:18:18.357",
+      "description": "The Bookster – Appointment Booking Management System plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 3.3.0 via the '<any JSON key with sanitize_callback>' parameter parameter. This is due to missing allow-list validation of the attacker-supplied sanitize_callback key in QueryBuilder::sanitize_value() before passing it to call_user_func_array(). This makes it possible for authenticated attackers, with subscriber-level access and above, to execute code on the server. A subscriber-level user can satisfy the ownership precondition by first creating their own Bookster customer record via POST /wp-json/bookster/v1/as-customer/profile, after which no additional configuration or interaction is required.",
       "severity": "HIGH",
-      "score": 8
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-130389",
-      "published": "2026-12-22T21:18:05.247",
-      "description": "An attacker without a Grafana account can craft an Explore link that runs JavaScript in the browser session of any signed-in user with Explore access who opens it, by placing markup in a Node Graph node icon (cross-site scripting).",
+      "id": "CVE-2026-104482",
+      "published": "2026-12-23T04:17:50.007",
+      "description": "A web page that contains unusual WebGL content loaded into the GPU GLES render process can trigger an out-of-bounds write in the GPU DDK GLES user-space shared library.\n\n\n\nThe product writes data past the end, or before the beginning, of the intended buffer. This can result in corruption of data, a crash, or code execution.",
       "severity": "HIGH",
-      "score": 7.6
+      "score": 8.8
     },
     {
-      "id": "CVE-2026-102691",
-      "published": "2026-12-22T21:18:01.597",
-      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector can wrap a record-size counter while processing NBAR or interface/VRF option data from NetFlow v9 or IPFIX traffic. An unauthenticated sender who can reach the collector can corrupt an array record's header, disrupting processing and the integrity of resulting flow data. Array construction advances a fixed-width size field without checking for overflow. Version 1.7.9 fixes the issue.",
+      "id": "CVE-2026-158483",
+      "published": "2026-12-23T03:18:21.883",
+      "description": "llama.cpp through b13656 contains a heap out-of-bounds read and write vulnerability in rpc_server::deserialize_tensor() that allows unauthenticated attackers to bypass buffer bounds checks by supplying undersized nb[0] tensor strides. Attackers can send GRAPH_COMPUTE requests placing crafted tensors at buffer ends so GGML_OP_DUP, GGML_OP_RMS_NORM, or GGML_OP_GET_ROWS access past the heap buffer, corrupting memory or crashing the server.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 8.6
     },
     {
-      "id": "CVE-2026-102694",
-      "published": "2026-12-22T21:18:01.787",
-      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector accepts IPFIX sub-template field types in NetFlow v9 templates and dispatches them to a sequencer that expects links NetFlow v9 does not initialize. An unauthenticated sender who can reach the collector can cause a null-pointer dereference and stop flow collection. The circular sequencer list is initialized only on the IPFIX path. Version 1.7.9 fixes the issue.",
+      "id": "CVE-2026-126702",
+      "published": "2026-12-23T03:18:18.770",
+      "description": "The Advanced Spoiler plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (shortcode `show` attribute inside the comment body)' parameter in all versions up to, and including, 2.02 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's \"Simple\" mode to be enabled, as the vulnerable onclick interpolation path in _replace() is only active in that mode; the default mode is \"jquery\".",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-102733",
-      "published": "2026-12-22T21:18:02.140",
-      "description": "nfdump is a suite of tools for collecting, processing, and analyzing NetFlow, IPFIX, and sFlow data from network devices. In versions 1.7.8 and earlier, the nfdump suite's nfcapd collector can overflow a field-length accumulator while parsing NetFlow v9 option templates, leaving record strides inconsistent with stored field offsets. An unauthenticated sender who can reach the collector can cause heap out-of-bounds reads that can crash the collector or persist unintended memory contents in flow records. The vulnerable option-data paths include NBAR and interface/VRF records. Version 1.7.9 fixes the issue.",
+      "id": "CVE-2026-144256",
+      "published": "2026-12-23T03:18:19.227",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.23 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the plugin's 'Convert AMP to WP theme (Beta)' option to be enabled (disabled by default) and the malicious comment to be approved past moderation.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-130388",
-      "published": "2026-12-22T21:18:05.060",
-      "description": "A user with the Editor role who can edit a dashboard can move it into a folder they administer, gain Admin on it and grant themselves lasting permission to manage it, even after moving it back (improper privilege management).",
+      "id": "CVE-2026-144396",
+      "published": "2026-12-23T03:18:19.637",
+      "description": "The Breeze Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.6.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the \"Cross-origin Safe Links\" feature to be enabled (disabled by default) and the attacker's comment to pass moderation, though WordPress auto-approves subsequent comments from an author with a previously approved comment.",
       "severity": "HIGH",
-      "score": 7.1
+      "score": 7.2
     },
     {
-      "id": "CVE-2026-113623",
-      "published": "2026-12-22T21:18:03.610",
-      "description": "A flaw was found in glib-networking. A remote attacker acting as a Transport Layer Security (TLS) peer can keep a connection in an active handshake state while continuously sending application data. Because incoming data buffered during the handshake is not size-limited, an attacker can cause unbounded memory growth, leading to process memory exhaustion and a denial of service.",
+      "id": "CVE-2026-151954",
+      "published": "2026-12-23T03:18:20.227",
+      "description": "The Subscriptions for WooCommerce – Membership & Recurring Billing plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'payload (inputs.<text_element_id>)' parameter in all versions up to, and including, 2.1.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce required to reach the vulnerable endpoint is embedded in every public subscription box product page, making it trivially obtainable by any unauthenticated visitor without any prior account or privilege.",
+      "severity": "HIGH",
+      "score": 7.2
+    },
+    {
+      "id": "CVE-2026-135634",
+      "published": "2026-12-23T03:18:18.977",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'ampforwp_filtered_post_ids' parameter in all versions up to, and including, 1.1.23 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's Facebook Instant Articles option (fb-instant-article-switch) to be enabled for Contributor-level attackers to obtain a valid nonce; Editor-level and above can exploit this regardless of that setting.",
       "severity": "MEDIUM",
-      "score": 5.9
+      "score": 6.4
     },
     {
-      "id": "CVE-2026-111023",
-      "published": "2026-12-22T21:18:03.413",
-      "description": "In Grafana's file provisioning feature, a user with the Organization Admin role could create a local repository on a directory outside the configured permitted_provisioning_paths, provided the directory name begins with a permitted path (for example /data/provisioning-other when /data/provisioning is permitted), and then list the files in that directory, read its Markdown and Grafana resource files, and create, modify or delete Grafana resource files in it (path traversal).",
+      "id": "CVE-2026-146704",
+      "published": "2026-12-23T03:18:19.830",
+      "description": "The Business Directory Plugin – Easy Listing & Member Directories for WordPress plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'images_meta[<img_id>][caption]' parameter in all versions up to, and including, 6.4.31 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the ThickBox/lightbox feature to be enabled via the plugin's appearance settings (use-thickbox=1) and a visitor to click the affected gallery image on the injected listing.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-147575",
+      "published": "2026-12-23T03:18:20.030",
+      "description": "The Booking and Rental Manager for Bike | Car | Resort | Appointment | Dress | Equipment plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'rbfw_feature_category[*][cat_features][*][icon]' parameter in all versions up to, and including, 2.8.10 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. A Contributor-level attacker can store the payload via the modern editor, then deliver the classic meta box rendering path to a privileged user via a crafted URL containing the rbfw_classic=1 parameter, triggering execution of the injected script.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-100183",
+      "published": "2026-12-23T04:17:49.740",
+      "description": "The Pods – Custom Content Types and Fields plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'pods_field_website' parameter in all versions up to, and including, 3.3.9.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "severity": "MEDIUM",
+      "score": 6.4
+    },
+    {
+      "id": "CVE-2026-158087",
+      "published": "2026-12-23T02:19:14.053",
+      "description": "A vulnerability has been found in NASA CryptoLib up to 1.5.2. This issue affects the function sa_create of the file src/sa/internal/sa_interface_inmemory.template.c of the component SDLS Extended Procedures SA interface. The manipulation leads to out-of-bounds write. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "MEDIUM",
+      "score": 6.3
+    },
+    {
+      "id": "CVE-2026-158088",
+      "published": "2026-12-23T03:18:20.980",
+      "description": "A vulnerability was found in NASA CryptoLib 1.5.0/1.5.1/1.5.2. Impacted is the function Crypto_Key_verify of the file src/core/crypto_key_mgmt.c of the component SDLS Extended Procedures Key Management. The manipulation results in out-of-bounds write. The attack can be launched remotely. The exploit has been made public and could be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "MEDIUM",
+      "score": 6.3
+    },
+    {
+      "id": "CVE-2026-120682",
+      "published": "2026-12-23T03:18:18.573",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.23 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The attack requires only that a submitted comment passes routine admin moderation, as WordPress core comment kses permits the crafted payload — a kses-legal abbr element with an entity-encoded img onerror sibling — and does not govern the plugin's render-time transformation that ultimately promotes the payload to live HTML.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-130404",
-      "published": "2026-12-22T21:18:05.433",
-      "description": "An Editor can start a Git Sync fixFolderMetadata job without permission on the repository's folders. The job gives those folders new UIDs, and the next sync recreates them with default permissions, exposing dashboards in restricted folders (incorrect authorization).",
+      "id": "CVE-2026-144257",
+      "published": "2026-12-23T03:18:19.427",
+      "description": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.23 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the plugin's 'Optimize CSS (beta)' option to be enabled and the malicious comment to be approved by a moderator.",
       "severity": "MEDIUM",
       "score": 5.4
     },
     {
-      "id": "CVE-2026-102696",
-      "published": "2026-12-22T21:18:01.960",
-      "description": "Open Energy Dashboard is  simple interface for displaying energy information from smart energy meters or uploaded via CSV files. In versions 1.0.0 and earlier, Open Energy Dashboard's raw readings export does not enforce authentication or the export role on the server. An unauthenticated caller can retrieve a meter's timestamped energy-consumption history, which may reveal occupancy and usage patterns. The route uses optional authentication middleware that does not reject anonymous requests. The issue did not have a patch at the time of publication.",
+      "id": "CVE-2026-158120",
+      "published": "2026-12-23T03:18:21.240",
+      "description": "A vulnerability has been found in kurtmckee feedparser up to 6.0.14. Affected is the function startElementNS/endElementNS/convert_to_utf8 of the file feedparser/parsers/strict.py. The manipulation leads to improper check for unusual conditions. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used. The pull request to fix this issue awaits acceptance.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-157090",
-      "published": "2026-12-22T21:18:09.710",
-      "description": "A weakness has been identified in Four-Faith FNR100 2.0. The affected element is the function do_ej of the file applyconn.cgi of the component Configuration Handler. Executing a manipulation of the argument next_page can lead to path traversal. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "id": "CVE-2026-104997",
+      "published": "2026-12-23T04:17:50.177",
+      "description": "The Shopping Cart & eCommerce Store (WP EasyCart) plugin for WordPress is vulnerable to authentication bypass leading to account takeover in versions up to, and including, 6.0.1 This is due to two logic flaws in the User Sync workflow enabled by the vendor-documented wp_easycart_sync_wordpress_users filter: (1) process_register() checks only whether the submitted email collides with an existing ec_user row and never with the wp_users table, so an unauthenticated visitor may open an EasyCart session bound to an existing Administrator's email address, and the ensuing WP_Error from wp_insert_user() is discarded, and (2) process_update_password() calls wp_set_password() on any WordPress account matched by the session email — with no ownership pairing, no role check, and BEFORE it inspects the return value of ec_db::update_password(), which had rejected the wrong EasyCart current password. This makes it possible for unauthenticated attackers to reset the password of an arbitrary WordPress user, including an Administrator, on sites that have enabled the documented User Sync callback, granting complete account takeover.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-111019",
-      "published": "2026-12-22T21:18:03.220",
-      "description": "A user with Viewer permissions can make the Loki data source send requests, carrying the data source's credentials, to paths outside the Loki API on the configured backend host through the label suggestions resource, because the fix for CVE-2026-42129 did not cover that code path (path traversal).",
-      "severity": "MEDIUM",
-      "score": 5
-    },
-    {
-      "id": "CVE-2026-113626",
-      "published": "2026-12-22T21:18:03.810",
-      "description": "A flaw was found in glib2. A time-of-check to time-of-use (TOCTOU) race condition exists in temporary file creation when replacing files. A local attacker can exploit a brief window where temporary files are created with overly permissive file modes before permissions are restricted, allowing the attacker to open the file and read sensitive data written by another user.",
-      "severity": "MEDIUM",
-      "score": 4.7
-    },
-    {
-      "id": "CVE-2026-110329",
-      "published": "2026-12-22T21:18:03.017",
-      "description": "The Grafana Plugin Frontend Sandbox could be escaped by a sandboxed plugin. The sandbox's interception of the DOM insertion methods append(), prepend(), before() and after() filtered only <iframe> elements and did not route <script> elements through the sandboxed loader the way appendChild() does. Because the sandbox intentionally exposes the live document.head element, a sandboxed (including unsigned) plugin could insert a <script> via document.head.append() and have it execute in the Grafana host-page realm, escaping the sandbox and running arbitrary JavaScript with the privileges of the current user's session. The Plugin Frontend Sandbox is an opt-in public-preview hardening feature; it must be explicitly enabled for a plugin, and a non-sandboxed plugin already executes in the host realm by design.",
-      "severity": "MEDIUM",
-      "score": 4.6
-    },
-    {
-      "id": "CVE-2026-119063",
-      "published": "2026-12-22T21:18:04.410",
-      "description": "In Grafana's Git Sync provisioning feature, any signed-in user, including a Viewer, could learn whether paths exist on the Grafana host through the file move endpoint of a local repository created by an Org Admin, because the source path of the move was not checked to stay inside the repository root (path traversal).",
+      "id": "CVE-2026-137310",
+      "published": "2026-12-23T02:19:13.663",
+      "description": "The Quiz and Survey Master (QSM) – Quiz Maker & Survey Maker plugin for WordPress is vulnerable to unauthorized access due to a missing capability check on the qsm_load_all_quiz_questions_ajax AJAX handler in all versions up to, and including, 11.1.2. This makes it possible for authenticated attackers, with Subscriber-level access and above, to dump all quiz questions.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-157091",
-      "published": "2026-12-22T21:18:09.977",
-      "description": "A security vulnerability has been detected in mozman ezdxf up to 1.4.5. The impacted element is the function _decompress of the file src/ezdxf/addons/acadctb.py of the component Addon. The manipulation leads to highly compressed data. It is possible to initiate the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
-      "severity": "MEDIUM",
-      "score": 4.3
-    },
-    {
-      "id": "CVE-2026-155826",
-      "published": "2026-12-22T21:18:09.490",
-      "description": "Dozzle 11.1.0 prior to 11.6.5 contains a server-side request forgery vulnerability in the OIDC avatar proxy, where refuseNonPublicAddress in internal/web/profile.go does not extract and check the IPv4 address embedded in IPv6 transition addresses such as NAT64 (64:ff9b::/96), 6to4 (2002::/16), Teredo (2001::/32) and IPv4-compatible addresses. Authenticated OIDC users who can set their picture claim to such an address can make the Dozzle server connect to internal IPv4 hosts that the guard is meant to refuse, giving an internal reachability and timing oracle and, when the internal service presents a trusted certificate and returns an image, its content. Exploitation requires OIDC authentication with an identity provider that lets users set arbitrary picture URLs, avatars enabled, and a Dozzle host that can route the transition prefix.",
+      "id": "CVE-2026-158121",
+      "published": "2026-12-23T03:18:21.503",
+      "description": "A vulnerability was found in Opixido OCMS up to b7c15660aba83d96677c1a9abaa69c082a24f21c. Affected by this vulnerability is an unknown functionality of the component Admin Panel. The manipulation results in cross site scripting. The attack may be launched remotely. The exploit has been made public and could be used. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The vendor was contacted early about this disclosure but did not respond in any way.",
       "severity": "LOW",
-      "score": 3.1
+      "score": 3.5
     },
     {
-      "id": "CVE-2026-102736",
-      "published": "2026-12-22T21:18:02.330",
-      "description": "LibSSH.jl is a Julia wrapper for libssh. In versions before 1.1.0, LibSSH.jl's SftpFile write method confuses element count with byte count when writing a vector whose elements occupy more than one byte. Such a write can send adjacent process memory to the SFTP server or cause the client to crash. Bytes preceding the input vector are potentially disclosed. Version 1.2.0 fixes the issue.",
-      "severity": "UNKNOWN",
-      "score": null
-    },
-    {
-      "id": "CVE-2026-142621",
-      "published": "2026-12-22T21:18:08.613",
-      "description": "A race condition in Grafana's SQL expressions feature could corrupt memory in the Grafana server. A user with the Viewer role, or an anonymous visitor where anonymous access with the Viewer role is enabled, could submit a crafted SQL expression using a recursive common table expression in a grouped query, which could crash the Grafana server and could be used to execute arbitrary code as the Grafana process.\n\nSQL expressions are enabled by default from Grafana 13.1.0. Earlier affected versions are vulnerable only when the sqlExpressions feature toggle is enabled. Disabling the sqlExpressions feature toggle prevents the issue.",
+      "id": "CVE-2026-153412",
+      "published": "2026-12-23T02:19:13.910",
+      "description": "Use of hard-coded cryptographic key in ASUS ProArt PA32UCX allows remote users to obtain an HDCP 2.x receiver private key from the publicly available firmware update image. \nRefer to the 'Security Update for ASUS ProArt PA32UCX ' section on the ASUS Security Advisory for more information.",
       "severity": "UNKNOWN",
       "score": null
     }
