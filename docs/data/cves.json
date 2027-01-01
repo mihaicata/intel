@@ -1,145 +1,145 @@
 {
-  "totalResults": 3291,
+  "totalResults": 3365,
   "items": [
     {
-      "id": "CVE-2026-158688",
-      "published": "2026-12-24T21:18:02.737",
-      "description": "Net::Netmask versions before 3.000 for Perl create 0.0.0.0/0 from a malformed hexadecimal netmask.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nA netmask passed as a separate argument is treated as hexadecimal when \"0x\" and a hexadecimal digit appear anywhere in it. The whole string is then converted, and a string that does not start with a hexadecimal number converts to 0, the netmask of 0.0.0.0/0. safe_new('10.1.2.3', 'x0xffffff00') returns 0.0.0.0/0 without an error.\n\nA rule built from such a netmask covers every IPv4 address.",
+      "id": "CVE-2026-159629",
+      "published": "2026-12-25T03:18:12.523",
+      "description": "The ccsds CFDP module 0.4.0 through 1.0.8 contains a path traversal vulnerability in FilesystemBasedFilestore.constructTarget() that allows unauthenticated remote CFDP entities to escape the filestore root. Attackers can send Metadata PDUs or filestore requests with '../' or '..\\' file names to create, overwrite, rename, or delete files outside the configured root directory.",
       "severity": "CRITICAL",
       "score": 9.1
     },
     {
-      "id": "CVE-2026-124757",
-      "published": "2026-12-24T20:19:24.250",
-      "description": "A flaw was found in needrestart. An unprivileged local attacker can exploit this vulnerability to achieve privilege escalation and execute arbitrary commands with root privileges. The issue stems from unanchored control group (cgroup) path matching, which allows a local user to spoof process ownership to appear as part of an administrative session. When automated notification hooks process these forged sessions, attacker-controlled process names are unsafely evaluated within a root shell command.",
+      "id": "CVE-2026-159625",
+      "published": "2026-12-25T03:18:11.727",
+      "description": "Kamailio through 6.1.6 contains a stack-based buffer overflow vulnerability in imc_inv_callback() of the imc module that copies room URIs into 256-byte buffers without length checks. Remote attackers can send SIP MESSAGE requests to create a room with an overlong name via #create, then trigger a failed #invite to crash the SIP worker process.",
       "severity": "HIGH",
-      "score": 7.8
+      "score": 8.2
     },
     {
-      "id": "CVE-2021-4483",
-      "published": "2026-12-24T21:17:59.287",
-      "description": "Net::Netmask versions before 2.0000 for Perl accept IPv4 octets that are not decimal numbers in match, findNetblock and range2cidrlist.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nEach dot-separated field only has to end in a digit and is converted as a Perl number, so \"1e1\", \" 10\" and \"+10\" all become octet 10, and 10.0.0.0/8 matches \"1e1.0.0.1\". The constructors reject the same text. CVE-2021-29424 covers leading zeros in the same fields.\n\nAn application that range-checks a string with these functions and then uses that string accepts text that is not an IPv4 address.",
+      "id": "CVE-2026-159626",
+      "published": "2026-12-25T03:18:11.910",
+      "description": "HAProxy 3.5.0 before 3.5.2 contains a heap-based buffer overflow in ssl_ocsp_create_request_details() that serializes OCSP requests into a fixed-size buffer without length checks. Remote attackers can present a client certificate with an oversized serialNumber to a TLS frontend running do-ocsp-request, overflowing the heap and crashing the worker process.",
       "severity": "HIGH",
-      "score": 7.5
+      "score": 8.2
     },
     {
-      "id": "CVE-2026-157853",
-      "published": "2026-12-24T21:18:01.773",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl accept malformed IPv6 addresses and match them against network blocks.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe constructors accept any run of hexadecimal digits and colons that contains two colons. An address with fewer than eight groups and no \"::\" is padded with zero groups, so safe_new returns 2001:db8:1::/128 for \"2001:db8:1\". match and findNetblock do not validate the address and read each group up to its first character that is not a hexadecimal digit, so \"2001:db8:1::1 any text\" matches as 2001:db8:1::1.\n\nAn application that validates or range-checks an address from an untrusted source with the module accepts text that is not an IPv6 address.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-157855",
-      "published": "2026-12-24T21:18:01.993",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl report uppercase IPv6 addresses as outside a block in contains, allowing a deny rule to be bypassed.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe constructor accepts only lowercase hexadecimal digits in an IPv6 address. contains builds a block from a string argument with the constructor and does not check the result for an error, so an address the constructor cannot parse is reported as not contained. For 2001:db8::/32, contains is true for 2001:db8::1 and false for 2001:DB8::1, the same address. match accepts both.\n\nAn attacker who controls the text of an address can pass a deny rule tested with contains by writing the address in uppercase.",
+      "id": "CVE-2026-159624",
+      "published": "2026-12-25T03:18:11.533",
+      "description": "Kamailio 6.1.0 through 6.1.6 contains a stack-based buffer overflow in the auth module that allows unauthenticated remote attackers to corrupt stack memory via SHA-512 digest responses. Attackers can send a SIP request with a Digest Authorization header carrying a 128-character response, overflowing 65-byte buffers in auth_check_response() and post_auth() to crash SIP worker processes.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-157856",
-      "published": "2026-12-24T21:18:02.100",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl convert IPv6 addresses with a dotted-quad tail to a different address, so match and findNetblock give wrong results.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe pattern that splits off the dotted quad leaves all but the last digit of its first octet attached to the preceding group. Those digits are read as hexadecimal and the group grows to five or six digits, which shifts the groups before it left by 4 or 8 bits. Only an address with a one-digit first octet is converted correctly. findOuterNetblock, findAllNetblock and range2cidrlist use the same conversion.\n\nA rule for ::ffff:0:0/96 does not match ::ffff:203.0.113.7, the form in which a dual-stack socket reports an IPv4 peer. An address outside a block can also match it.",
+      "id": "CVE-2026-159630",
+      "published": "2026-12-25T03:18:12.710",
+      "description": "@libp2p/kad-dht before 16.4.16 contains an allocation of resources without limits vulnerability that allows unauthenticated remote peers to exhaust memory by sending unbounded repeated protobuf fields. Attackers can send 4 MiB /ipfs/kad/1.0.0 messages packed with empty closer entries over several DHT streams to block the event loop and crash DHT server nodes.",
       "severity": "HIGH",
       "score": 7.5
     },
     {
-      "id": "CVE-2026-158683",
-      "published": "2026-12-24T21:18:02.207",
-      "description": "Net::Netmask versions from 2.0001 before 3.000 for Perl remove the 0.0.0.0/0 entry from a block table when deleteNetblock is called on an invalid block.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nnew returns an object for input it cannot parse and records the error in it. That object has the base address and prefix length of 0.0.0.0/0, and deleteNetblock does not check for the error. safe_new and new2 return undef for the same input.\n\nUntrusted text passed through new to deleteNetblock deletes a stored 0.0.0.0/0 block. Lookups that matched only that block then find nothing.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-158686",
-      "published": "2026-12-24T21:18:02.527",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl report stored IPv6 blocks as absent in checkNetblock, so a deny list check never matches them.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nstoreNetblock stores an IPv6 block under its base address with a \"0\" prefix. checkNetblock looks the block up without the prefix and returns false for every IPv6 block. findNetblock uses the prefix and finds the same block.\n\nA deny list tested with checkNetblock lets every listed IPv6 block through.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-158687",
-      "published": "2026-12-24T21:18:02.637",
-      "description": "Net::Netmask versions before 3.000 for Perl allow memory exhaustion because checkNetblock adds a table entry for each block it does not find.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nLooking up a block with a base address that is not in the table creates an empty entry for that address. Nothing removes these entries.\n\nAn attacker who can cause lookups of many distinct blocks grows the table until memory runs out.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-158691",
-      "published": "2026-12-24T21:18:02.950",
-      "description": "Net::Netmask versions before 3.000 for Perl accept IPv4 addresses with trailing dots in match, findNetblock and range2cidrlist.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe address is split on dots and trailing empty fields are dropped, so \"10.0.0.1.\" and \"10.0.0.1....\" are read as 10.0.0.1. The constructors reject the same text.\n\nAn application that range-checks a string with these functions and then uses that string accepts text that is not an IPv4 address.",
-      "severity": "HIGH",
-      "score": 7.5
-    },
-    {
-      "id": "CVE-2026-159594",
-      "published": "2026-12-24T20:19:30.677",
-      "description": "A flaw was found in bluez. An integer overflow exists in encode_pdu() within src/shared/att.c when calculating the outgoing Attribute Protocol (ATT) PDU size for signed writes. When processing a large payload length, the uint16_t accumulator wraps, causing memory allocation based on the undersized result. The att->mtu check evaluates against the wrapped value, causing a subsequent memcpy() operation to copy the original payload length into the smaller heap buffer, resulting in a heap-based buffer overflow.",
-      "severity": "HIGH",
-      "score": 7.4
-    },
-    {
-      "id": "CVE-2026-159283",
-      "published": "2026-12-24T20:19:30.393",
-      "description": "A vulnerability was identified in Canner WrenAI GenBI Classic up to 0.29.2. Affected by this vulnerability is the function saveDataSource of the file wren-ui/src/apollo/server/resolvers/projectResolver.ts of the component wren-ui. The manipulation leads to missing authentication. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. Vendor's public security policy explicitly states that the historical WrenAI GenBI app preserved on the legacy/v1 branch (tag v1-final) is not receiving security updates beyond the freeze, so no fix is planned for the affected legacy product line.",
+      "id": "CVE-2026-159341",
+      "published": "2026-12-25T02:19:17.400",
+      "description": "A security flaw has been discovered in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. Affected by this vulnerability is an unknown functionality of the file project_file.php. The manipulation of the argument ID results in sql injection. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
       "severity": "HIGH",
       "score": 7.3
     },
     {
-      "id": "CVE-2026-158689",
-      "published": "2026-12-24T21:18:02.847",
-      "description": "Net::Netmask versions before 3.000 for Perl accept addresses and network blocks with a trailing newline.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe patterns that validate input end in \"$\", which also matches before a newline at the end of the string. safe_new(\"10.0.0.0/8\\n\") returns 10.0.0.0/8 and match(\"10.0.0.1\\n\") is true. Text on a further line is rejected.\n\nAn application that validates a string with the module and then uses that string keeps the newline.",
+      "id": "CVE-2026-159342",
+      "published": "2026-12-25T02:19:17.663",
+      "description": "A weakness has been identified in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. Affected by this issue is some unknown functionality of the file project_file_upload.php. This manipulation causes unrestricted upload. The attack can be initiated remotely. The exploit has been made available to the public and could be used for attacks. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "HIGH",
+      "score": 7.3
+    },
+    {
+      "id": "CVE-2026-159345",
+      "published": "2026-12-25T03:18:09.950",
+      "description": "A flaw has been found in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This issue affects the function addEvent of the file calender_functions.php. Executing a manipulation of the argument title/date/from/id can lead to sql injection. The attack may be launched remotely. The exploit has been published and may be used. This product operates on a rolling release basis, ensuring continuous delivery. Consequently, there are no version details for either affected or updated releases. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "HIGH",
+      "score": 7.3
+    },
+    {
+      "id": "CVE-2026-159343",
+      "published": "2026-12-25T02:19:17.920",
+      "description": "A security vulnerability has been detected in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This affects an unknown part of the file project_delete.php. Such manipulation of the argument ID leads to missing authorization. The attack can be launched remotely. The exploit has been disclosed publicly and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable. The project was informed of the problem early through an issue report but has not responded yet.",
       "severity": "MEDIUM",
       "score": 6.5
     },
     {
-      "id": "CVE-2026-159595",
-      "published": "2026-12-24T20:19:30.867",
-      "description": "A flaw was found in BlueZ's Service Discovery Protocol (SDP) record serializer (sdp_gen_record_pdu()). The two-pass serializer underallocates the destination heap buffer for SDP records whose first attribute is a scalar or string. The initial sizing pass omits the outer sequence header, whereas the subsequent write pass adds this header after performing its capacity check before copying the attribute. This discrepancy leads to a 2-byte heap out-of-bounds write, or a 3-byte heap out-of-bounds write if the record size requires promotion from a SEQ8 to a SEQ16 header.",
+      "id": "CVE-2026-159344",
+      "published": "2026-12-25T03:18:09.707",
+      "description": "A vulnerability was detected in PENTAMIS MIS-Final-Project up to 700fdefad283a7778efce8ee5d40ada43cf7543a. This vulnerability affects unknown code of the file project_file_delete.php. Performing a manipulation of the argument del results in path traversal. The attack may be initiated remotely. The exploit is now public and may be used. This product uses a rolling release model to deliver continuous updates. As a result, specific version information for affected or updated releases is not available. The project was informed of the problem early through an issue report but has not responded yet.",
       "severity": "MEDIUM",
-      "score": 5.8
+      "score": 6.5
     },
     {
-      "id": "CVE-2026-159282",
-      "published": "2026-12-24T20:19:30.110",
-      "description": "A vulnerability was determined in Canner WrenAI GenBI Classic up to 0.29.2. Affected is the function handler of the file wren-ui/src/pages/api/v1/run_sql.ts of the component wren-ui. Executing a manipulation can lead to missing authentication. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized. Vendor's public security policy explicitly states that the historical WrenAI GenBI app preserved on the legacy/v1 branch (tag v1-final) is not receiving security updates beyond the freeze, so no fix is planned for the affected legacy product line.",
+      "id": "CVE-2026-159583",
+      "published": "2026-12-25T03:18:10.730",
+      "description": "PrivateBin 2.0.6 before 2.1.1 contains a stored cross-site scripting vulnerability in the SVG attachment preview in js/privatebin.js, caused by byte truncation after DOMPurify sanitization. Unauthenticated attackers can upload a crafted SVG using characters like U+013C and U+013E that truncate to angle brackets, executing JavaScript when victims open the preview in a new tab.",
+      "severity": "MEDIUM",
+      "score": 6.1
+    },
+    {
+      "id": "CVE-2026-159622",
+      "published": "2026-12-25T03:18:11.123",
+      "description": "Docutils through 0.23.2 contains a TeX injection vulnerability in LaTeXTranslator.visit_reference() that allows attackers to inject TeX macros through insufficiently escaped external reference URIs. Attackers can supply reStructuredText with URIs containing unbalanced braces or ^^ notation to inject macros like \\input, embedding local files even with raw_enabled and file_insertion_enabled disabled.",
+      "severity": "MEDIUM",
+      "score": 5.9
+    },
+    {
+      "id": "CVE-2026-159628",
+      "published": "2026-12-25T03:18:12.343",
+      "description": "Dropbear 2024.84 before 2026.95 contains an incorrect authorization vulnerability in newstreamlocal() that never applies the authorized_keys permitopen option to direct-streamlocal@openssh.com channels. Authenticated users whose keys are restricted by permitopen to specific TCP destinations can open channels to any Unix-domain socket the account can reach.",
+      "severity": "MEDIUM",
+      "score": 5.4
+    },
+    {
+      "id": "CVE-2026-159621",
+      "published": "2026-12-25T03:18:10.937",
+      "description": "MStore API before 4.24.1 contains a missing authorization vulnerability in the blog/dynamic REST route that allows unauthenticated attackers to read private or draft posts. Attackers can supply a url parameter resolving to a private or draft post ID, which get_blog_from_dynamic_link() returns without read permission checks, exposing its title and content.",
       "severity": "MEDIUM",
       "score": 5.3
     },
     {
-      "id": "CVE-2026-157854",
-      "published": "2026-12-24T21:18:01.883",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl report IPv4 addresses as contained in IPv6 blocks, and the reverse, because contains does not compare the address family.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe base address and prefix length of the two blocks are compared as integers. The IPv6 block ::/0 contains every IPv4 address, and 10.0.0.0/8 contains the IPv6 address ::a00:1. match returns false across address families.\n\nAn access list that tests peers with contains admits every IPv4 peer once it holds a rule for all of IPv6, such as any6 or ::/0.",
+      "id": "CVE-2026-159346",
+      "published": "2026-12-25T03:18:10.220",
+      "description": "A vulnerability has been found in Dominik-developer CorelyPHP 1.1.0/1.2.0. Impacted is an unknown function of the file admin/algo/new.alg.php. The manipulation of the argument photoUpload/new_photo leads to unrestricted upload. Remote exploitation of the attack is possible. The project was informed of the problem early through an issue report but has not responded yet.",
       "severity": "MEDIUM",
-      "score": 5.3
+      "score": 4.7
     },
     {
-      "id": "CVE-2026-158684",
-      "published": "2026-12-24T21:18:02.310",
-      "description": "Net::Netmask versions before 3.000 for Perl allow memory exhaustion when enumerate is called on an invalid block.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nnew returns an object for input it cannot parse and records the error in it. That object has a prefix length of 0. enumerate does not check for the error and builds a list of 2**32 addresses. safe_new and new2 return undef for the same input.\n\nAn application that builds a block from untrusted text with new and enumerates it runs out of memory.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-158685",
-      "published": "2026-12-24T21:18:02.420",
-      "description": "Net::Netmask versions from 1.9104 before 3.000 for Perl accept malformed IPv6 addresses in range2cidrlist and return blocks that cover unintended addresses.\n\nNet::Netmask parses, manipulates and looks up IP network blocks.\n\nThe endpoints are not validated. An IPv6 endpoint with fewer than eight groups and no \"::\" is padded with zero groups, so range2cidrlist('1:2:3', '1:2:4') returns 1:2:3::/48 and 1:2:4::/128.\n\nAn access list built from untrusted range endpoints matches addresses the endpoints did not name.",
-      "severity": "MEDIUM",
-      "score": 5.3
-    },
-    {
-      "id": "CVE-2026-159275",
-      "published": "2026-12-24T20:19:29.840",
-      "description": "A vulnerability has been found in bwyxy xy-service-out up to 12da270da8358a5cf6caf64dd705342cfa979692. This affects the function testConnection of the file xy-system/src/main/java/com/xy/system/dispatch/adapter/AbstractTemplateDispatchAdapter.java of the component Blog Dispatch Platform Module. Such manipulation of the argument probeUrl leads to server-side request forgery. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. This product does not use versioning. This is why information about affected and unaffected releases are unavailable.",
+      "id": "CVE-2026-159339",
+      "published": "2026-12-25T02:19:15.937",
+      "description": "A vulnerability was determined in DataTables Stock Management System 1.0. This impacts an unknown function of the file getOrderReport.php. Executing a manipulation of the argument client_name can lead to cross site scripting. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized.",
       "severity": "MEDIUM",
       "score": 4.3
     },
     {
-      "id": "CVE-2026-159600",
-      "published": "2026-12-24T20:19:31.063",
-      "description": "A missing authorization check in the Ops Manager Performance Advisor component may allow an authenticated user with read-only access to one project to view stored Performance Advisor results that belong to another project. This only applies when the Performance Advisor feedback setting, which is off by default, has been turned on by an administrator. It may result in unintended disclosure of database names, index suggestions and sample query information.",
+      "id": "CVE-2026-159627",
+      "published": "2026-12-25T03:18:12.153",
+      "description": "Dropbear 2026.90 through 2026.95 contains an incorrect authorization vulnerability in svr_remotestreamlocalreq() that allows authenticated users to bypass authorized_keys permitlisten restrictions on streamlocal-forward@openssh.com requests. Attackers with keys restricted to specific TCP listen ports can create Unix-domain socket listeners at any writable path, replacing unlinkable files and relaying connections through SSH.",
+      "severity": "MEDIUM",
+      "score": 4.3
+    },
+    {
+      "id": "CVE-2026-159623",
+      "published": "2026-12-25T03:18:11.340",
+      "description": "FreeScout 1.8.215 before 1.8.255 contains an authorization bypass vulnerability in ConversationsController::processReplyAttachments() that allows authenticated agents to delete other agents' thread-less attachments. Attackers can submit another agent's encrypted pending upload id in attachments_all[] via send_reply or save_draft requests to permanently delete the attachment and its stored file.",
+      "severity": "MEDIUM",
+      "score": 4.2
+    },
+    {
+      "id": "CVE-2026-159686",
+      "published": "2026-12-25T02:19:18.187",
+      "description": "A flaw was found in GCC's implementation of Cortex-M Security Extensions (CMSE) for Armv8.0-M and Armv8.1-M architectures. When code compiled with -mcmse makes a non-secure function call (BLXNS) across the TrustZone-M Secure/Non-secure boundary, GCC generates code that fails to properly save, scrub, and restore the Floating-point Status and Control Register (FPSCR). Because FPSCR is a unbanked register shared between Secure (S) and Non-secure (NS) states, an attacker in the Non-secure world can manipulate configuration bits (such as floating-point rounding modes) to alter subsequent secure floating-point calculations, or observe uncleared condition and exception flags on Armv8.1-M to infer side-channel information about secure-world operations.",
       "severity": "LOW",
-      "score": 3.1
+      "score": 3.6
+    },
+    {
+      "id": "CVE-2026-159347",
+      "published": "2026-12-25T03:18:10.473",
+      "description": "A vulnerability was found in Dominik-developer CorelyPHP 1.1.0/1.2.0. The affected element is the function all_articles/all/editArticle of the file public/handlers/functions.php. The manipulation of the argument title/new_title/new_text results in cross site scripting. The attack can be executed remotely. The project was informed of the problem early through an issue report but has not responded yet.",
+      "severity": "LOW",
+      "score": 2.4
     }
   ]
 }
